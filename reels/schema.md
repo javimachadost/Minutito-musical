@@ -6,7 +6,7 @@ Un guion es un JSON con esta forma:
 {
   "id": "2026-11-28-acordes-disminuidos",
   "topic": "Acordes disminuidos",
-  "label": "Armonía",                     // sección del canal, arriba del vídeo (máx. 28 caracteres): Armonía, Teoría, Lectura, Guitarra, Estilos…
+  "label": "Armonía",                     // sección del canal, arriba del vídeo (máx. 28 caracteres): Acordes, Armonía, Cifrado, Lectura, Ritmo, Guitarra, Estilos… (nunca "Teoría")
   "ig_caption": "Texto del post de Instagram (sin hashtags). Puede tener saltos de línea y viñetas •.",
   "hashtags": ["teoriamusical", "acordes"],  // sin '#', máximo 8
   "scenes": [ ... ]
@@ -47,16 +47,20 @@ Un guion es un JSON con esta forma:
  "segs": [{"say": "...", "cap": "...", "item": -1}, {"say": "...", "cap": "...", "item": 0}]}
 ```
 
+Con `"acumular": true` en la escena grid, las notas se van sumando en el teclado (útil para construir un acorde nota a nota).
+Para progresiones, usa items con `"chord"` y un seg `{"play_items": [0, 1, 2, 3], "cap": "Escuchá la progresión"}`:
+cada acorde suena en orden mientras se ilumina (opcional `"dur"`, segundos por acorde, por defecto 1.1).
+
 **summary**: tabla resumen. Cada fila se ilumina y su acorde suena bajito.
 ```json
 {"type": "summary", "rows": [{"symbol": "Cdim", "text": "menor + 5ª disminuida"}],
  "segs": [{"say": "Resumen.", "cap": "Resumen"}, {"say": "...", "cap": "...", "row": 0}]}
 ```
 
-**cta**: cierre con el tema de mañana. El canal se llama **Minutito Musical** (@minutitomusical): el último `say`
+**cta**: cierre anunciando un próximo tema con «Próximamente», sin fecha. Nunca prometas frecuencia ni fechas («mañana», «un Reel por día», «todos los días»…). El canal se llama **Minutito Musical** (@minutitomusical): el último `say`
 termina siempre con «Seguí a Minutito Musical para no perdértelo.» y su `cap` con «Seguí a @minutitomusical».
 ```json
-{"type": "cta", "sub": "Mañana", "headline": "Inversiones: C/E",
+{"type": "cta", "sub": "Próximamente", "headline": "Inversiones: C/E",
  "segs": [{"say": "...", "cap": "..."}]}
 ```
 

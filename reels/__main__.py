@@ -94,7 +94,9 @@ def cmd_todos(a):
     guiones = sorted(glob.glob(os.path.join(ROOT, "episodios", "*.json")))
     for i, g in enumerate(guiones, 1):
         spec = json.load(open(g, encoding="utf-8"))
-        out = os.path.join(dest, f"{spec['topic']}{sufijo}.mp4".replace("/", "-").replace(":", " -"))
+        num = os.path.basename(g)[:2]
+        pref = f"{num} - " if num.isdigit() else ""
+        out = os.path.join(dest, f"{pref}{spec['topic']}{sufijo}.mp4".replace("/", "-").replace(":", " -"))
         if os.path.exists(out) and not a.rehacer:
             print(f"[{i}/{len(guiones)}] Ya existe, lo salto: {os.path.basename(out)}"); continue
         print(f"\n[{i}/{len(guiones)}] {spec['topic']}", flush=True)

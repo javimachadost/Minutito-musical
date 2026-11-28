@@ -1,0 +1,166 @@
+{
+  "id": "como-se-construye-una-triada",
+  "topic": "Cómo se construye una tríada",
+  "label": "Acordes",
+  "ig_caption": "Todos los acordes salen de una idea muy simple: la tríada 🎹\n\n• Tomá una nota: la fundamental (1)\n• Sumale la tercera (3) y la quinta (5)\n• 1 + 3 + 5 = tríada mayor\n• Si la tercera baja medio tono, es menor\n\nGuardalo y contame desde qué nota armaste tu primera tríada.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "acordes",
+    "aprendemusica",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "C",
+        "Cm"
+      ],
+      "headline": "¿Qué es una tríada?",
+      "segs": [
+        {
+          "say": "Todos los acordes que tocás salen de una idea muy simple: la tríada.",
+          "cap": "Todo empieza en la tríada"
+        },
+        {
+          "say": "Te la explico en un minutito.",
+          "cap": "En un minutito"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "1",
+          "bottom": "Do",
+          "note": "C"
+        },
+        {
+          "top": "3",
+          "bottom": "Mi",
+          "note": "E"
+        },
+        {
+          "top": "5",
+          "bottom": "Sol",
+          "note": "G"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Tomá una nota: [Do]. Esa es la fundamental.",
+          "cap": "Fundamental: Do",
+          "item": 0
+        },
+        {
+          "say": "Saltá una nota y sumá la tercera: [Mi].",
+          "cap": "Tercera: Mi",
+          "item": 1
+        },
+        {
+          "say": "Saltá otra más y llegás a la quinta: [Sol].",
+          "cap": "Quinta: Sol",
+          "item": 2
+        }
+      ],
+      "acumular": true
+    },
+    {
+      "type": "chord",
+      "symbol": "C",
+      "name": "Do mayor",
+      "segs": [
+        {
+          "say": "Esas tres notas juntas forman una tríada: {C}.",
+          "cap": "1 + 3 + 5 = tríada"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "Cm",
+      "name": "Do menor",
+      "compare_to": "C",
+      "segs": [
+        {
+          "say": "Si la tercera baja medio tono, la tríada se vuelve menor: {Cm}.",
+          "cap": "3ª ½ tono abajo → menor",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "Am",
+      "name": "La menor",
+      "segs": [
+        {
+          "say": "Y funciona desde cualquier nota. Desde [La]: {Am}.",
+          "cap": "Funciona desde cualquier nota"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "C",
+          "text": "1 · 3 · 5 → mayor"
+        },
+        {
+          "symbol": "Cm",
+          "text": "3ª baja → menor"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen.",
+          "cap": "Resumen"
+        },
+        {
+          "say": "Fundamental, tercera y quinta: tríada mayor.",
+          "cap": "1 · 3 · 5 → mayor",
+          "row": 0
+        },
+        {
+          "say": "Bajás la tercera: tríada menor.",
+          "cap": "3ª ½ tono abajo → menor",
+          "row": 1
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "Acordes relativos",
+      "segs": [
+        {
+          "say": "Próximamente: por qué {C} y {Am} son parientes. Seguí a Minutito Musical para no perdértelo.",
+          "cap": "Próximamente: acordes relativos\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

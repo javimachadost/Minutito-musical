@@ -1,6 +1,6 @@
 """Genera el guion de un episodio con Claude y lo valida antes de renderizar."""
 import os, json, re
-from .theory import Chord, BRACE_RE
+from .theory import Chord, BRACE_RE, expand_say
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")
@@ -36,12 +36,12 @@ def load_topics():
 
 def build_prompt(topic, next_topic, ep_id, label):
     schema = open(os.path.join(os.path.dirname(__file__), "schema.md"), encoding="utf-8").read()
-    example = open(os.path.join(ROOT, "episodios", "ejemplo-dim-sus.json"), encoding="utf-8").read()
+    example = open(os.path.join(os.path.dirname(__file__), "ejemplo_guion.json"), encoding="utf-8").read()
     return f"""Escribe el guion del episodio de hoy.
 
 Tema: {topic['title']}
 Indicaciones: {topic['notes'] or '(ninguna)'}
-Tema de mañana (para la escena cta): {next_topic['title'] if next_topic else 'otro concepto de armonía'}
+Próximo tema (para la escena cta, anúncialo con «Próximamente», sin fechas): {next_topic['title'] if next_topic else 'otro concepto de armonía'}
 id: {ep_id}
 label: {label}
 
@@ -62,6 +62,7 @@ def validate(spec):
     if sc[-1].get("type") != "cta": errs.append("La última escena debe ser 'cta'.")
     if len(spec["hashtags"]) > 8: errs.append("Máximo 8 hashtags.")
     if len(spec.get("label", "")) > 28: errs.append("label: máximo 28 caracteres.")
+    if "teor" in spec.get("label", "").lower(): errs.append("label: no uses la palabra «Teoría»; elige una sección concreta (Acordes, Armonía, Cifrado…).")
     words = 0
     def chk_sym(s, where):
         try: Chord(s)
@@ -91,6 +92,8 @@ def validate(spec):
                 if it.get("note") and not re.fullmatch(r"[A-G][#b]?", it["note"]): errs.append(f"{w}: nota inválida {it['note']}.")
             for g in s["segs"]:
                 if not -1 <= g.get("item", -1) < n: errs.append(f"{w}: item fuera de rango.")
+                for it in g.get("play_items") or []:
+                    if not 0 <= it < n or not s["items"][it].get("chord"): errs.append(f"{w}: play_items debe apuntar a items con 'chord'.")
         if t == "summary":
             rows = s.get("rows", [])
             if not 2 <= len(rows) <= 6: errs.append(f"{w}: summary necesita 2–6 filas.")
@@ -98,8 +101,12 @@ def validate(spec):
             for g in s["segs"]:
                 if not -1 <= g.get("row", -1) < len(rows): errs.append(f"{w}: row fuera de rango.")
         for g in s["segs"]:
+            if g.get("notes") and t == "chord":
+                try: words += len(Chord(s["symbol"]).say_notes().split())
+                except Exception: pass
             if "say" in g:
-                words += len(g["say"].split())
+                try: words += len(expand_say(g["say"]).split())
+                except Exception: words += len(g["say"].split())
                 for sym in BRACE_RE.findall(g["say"]): chk_sym(sym.strip(), w)
                 if WRITTEN_SYM.search(BRACE_RE.sub("", g["say"])):
                     errs.append(f"{w}: 'say' contiene un cifrado sin llaves ({g['say']!r}); escribe los acordes entre llaves, p. ej. {{Cmaj7}}.")
@@ -109,10 +116,14 @@ def validate(spec):
                     if n not in VALID_NOTES: errs.append(f"{w}: [{n}] no es una nota válida.")
                 if len(g["say"].split()) > 22: errs.append(f"{w}: frase demasiado larga ({g['say'][:40]}…).")
             if max(map(len, g.get("cap", "").split("\n"))) > 45: errs.append(f"{w}: subtítulo de más de 45 caracteres ({g['cap']!r}).")
-            if not ("say" in g or g.get("notes") or g.get("play")): errs.append(f"{w}: seg vacío.")
+            if not ("say" in g or g.get("notes") or g.get("play") or g.get("play_items")): errs.append(f"{w}: seg vacío.")
+    textos = " ".join([spec.get("ig_caption", "")] + [g.get("say", "") + " " + g.get("cap", "") for s_ in sc for g in s_.get("segs", [])]
+                      + [s_.get("headline", "") + " " + s_.get("sub", "") for s_ in sc])
+    if re.search(r"mañana|por d[ií]a|cada d[ií]a|todos los d[ií]as|diari[oa]|semanal|cada semana", textos, re.I):
+        errs.append("No prometas fechas ni frecuencia (mañana, un Reel por día, todos los días…): usa «Próximamente».")
     last = sc[-1]["segs"][-1] if sc and sc[-1].get("segs") else {}
     if "Minutito Musical" not in last.get("say", ""): errs.append("El cierre (cta) debe terminar con «Seguí a Minutito Musical para no perdértelo.».")
-    if not 90 <= words <= 200: errs.append(f"El texto hablado tiene {words} palabras; debe tener 110–190.")
+    if not 95 <= words <= 210: errs.append(f"El texto hablado tiene {words} palabras (contando acordes y notas); debe tener 100–200.")
     return errs
 
 def generate(topic, next_topic, ep_id, label="Música", max_tries=3):

@@ -1,0 +1,171 @@
+{
+  "id": "los-cuatro-acordes-del-pop",
+  "topic": "Los cuatro acordes del pop",
+  "label": "Armonía",
+  "ig_caption": "Cuatro acordes, miles de canciones 🎶\n\n• En Do: C · G · Am · F\n• En números: I – V – vi – IV\n• Funciona en cualquier tonalidad: en Sol es G · D · Em · C\n\nGuardalo y contame qué canción te vino a la cabeza.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "acordes",
+    "aprendemusica",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "C",
+        "G",
+        "Am"
+      ],
+      "headline": "Miles de canciones",
+      "segs": [
+        {
+          "say": "Hay cuatro acordes que suenan en miles de canciones.",
+          "cap": "4 acordes, miles de canciones"
+        },
+        {
+          "say": "Seguro ya los escuchaste.",
+          "cap": "Seguro ya los escuchaste"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "C",
+          "bottom": "I",
+          "chord": "C"
+        },
+        {
+          "top": "G",
+          "bottom": "V",
+          "chord": "G"
+        },
+        {
+          "top": "Am",
+          "bottom": "vi",
+          "chord": "Am"
+        },
+        {
+          "top": "F",
+          "bottom": "IV",
+          "chord": "F"
+        }
+      ],
+      "segs": [
+        {
+          "say": "En la tonalidad de [Do] son {C}, {G}, {Am} y {F}.",
+          "cap": "C · G · Am · F",
+          "item": -1
+        },
+        {
+          "play_items": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cap": "Escuchá la progresión"
+        },
+        {
+          "say": "En números: uno, cinco, seis menor y cuatro.",
+          "cap": "I – V – vi – IV",
+          "item": -1
+        },
+        {
+          "say": "El seis menor, {Am}, le da ese toque melancólico.",
+          "cap": "Am: el toque melancólico",
+          "item": 2
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "G",
+          "bottom": "I",
+          "chord": "G"
+        },
+        {
+          "top": "D",
+          "bottom": "V",
+          "chord": "D"
+        },
+        {
+          "top": "Em",
+          "bottom": "vi",
+          "chord": "Em"
+        },
+        {
+          "top": "C",
+          "bottom": "IV",
+          "chord": "C"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Y funciona en cualquier tonalidad. En [Sol]: {G}, {D}, {Em} y {C}.",
+          "cap": "En Sol: G · D · Em · C",
+          "item": -1
+        },
+        {
+          "play_items": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cap": "Misma receta, otra tonalidad"
+        },
+        {
+          "say": "Cambian los acordes, pero la sensación es la misma.",
+          "cap": "Misma sensación",
+          "item": -1
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "C",
+          "text": "I"
+        },
+        {
+          "symbol": "G",
+          "text": "V"
+        },
+        {
+          "symbol": "Am",
+          "text": "vi"
+        },
+        {
+          "symbol": "F",
+          "text": "IV"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen: uno, cinco, seis menor y cuatro. La receta de miles de canciones pop.",
+          "cap": "I – V – vi – IV = pop"
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "El dominante",
+      "segs": [
+        {
+          "say": "Próximamente: por qué {G7} siempre quiere ir a {C}. Seguí a Minutito Musical para no perdértelo.",
+          "cap": "Próximamente: el acorde dominante\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

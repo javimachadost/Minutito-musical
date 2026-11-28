@@ -1,0 +1,131 @@
+{
+  "id": "inversiones-la-barra",
+  "topic": "Inversiones: la barra en C/E",
+  "label": "Cifrado de acordes",
+  "ig_caption": "¿C/E? ¿G/B? La barra es más simple de lo que parece 🎹\n\n• Lo que va antes de la barra es el acorde\n• Lo que va después es la nota del bajo\n• C/E = Do mayor con Mi en el bajo\n\nGuardalo para tu próxima partitura.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "acordes",
+    "aprendemusica",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "C/E",
+        "G/B"
+      ],
+      "headline": "¿Y la barra?",
+      "segs": [
+        {
+          "say": "¿Qué significa la barra en un acorde como {C/E}?",
+          "cap": "¿Qué significa la barra?"
+        },
+        {
+          "say": "Es más fácil de lo que parece.",
+          "cap": "Más fácil de lo que parece"
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "C",
+      "name": "Do mayor",
+      "segs": [
+        {
+          "say": "Primero, {C}, con la fundamental en el bajo.",
+          "cap": "Do mayor, con Do abajo"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "C/E",
+      "name": "Do mayor con bajo en Mi",
+      "segs": [
+        {
+          "say": "Lo que va después de la barra es la nota más grave: el bajo.",
+          "cap": "Después de la barra: el bajo",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        },
+        {
+          "say": "Mismo acorde, pero con [Mi] abajo: suena más liviano.",
+          "cap": "Mismo acorde, otro bajo",
+          "show": "chord"
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "C/G",
+      "name": "Do mayor con bajo en Sol",
+      "segs": [
+        {
+          "say": "Y {C/G} pone el [Sol] en el bajo.",
+          "cap": "C/G: Sol en el bajo"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "C",
+          "text": "bajo: Do"
+        },
+        {
+          "symbol": "C/E",
+          "text": "bajo: Mi"
+        },
+        {
+          "symbol": "C/G",
+          "text": "bajo: Sol"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen.",
+          "cap": "Resumen"
+        },
+        {
+          "say": "La barra no cambia el acorde: solo dice qué nota va abajo.",
+          "cap": "La barra solo cambia el bajo",
+          "row": 1
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "Cdim · Csus4",
+      "segs": [
+        {
+          "say": "Próximamente: acordes disminuidos y suspendidos. Seguí a Minutito Musical para no perdértelo.",
+          "cap": "Próximamente: dim y sus\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

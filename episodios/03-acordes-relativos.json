@@ -1,0 +1,154 @@
+{
+  "id": "acordes-relativos",
+  "topic": "Acordes relativos: C y Am",
+  "label": "Armonía",
+  "ig_caption": "Do mayor y La menor suenan distinto… pero son parientes 👀\n\n• Comparten dos de sus tres notas: Do y Mi\n• El relativo menor está una tercera menor más abajo\n• C ↔ Am · G ↔ Em · F ↔ Dm\n\nGuardalo para cuando quieras cambiar un acorde por su pariente.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "acordes",
+    "aprendemusica",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "C",
+        "Am"
+      ],
+      "headline": "¿Parientes?",
+      "segs": [
+        {
+          "say": "{C} y {Am} suenan muy distintos… pero son parientes.",
+          "cap": "C y Am: ¿parientes?"
+        },
+        {
+          "say": "Te muestro por qué.",
+          "cap": "Te muestro por qué"
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "C",
+      "name": "Do mayor",
+      "segs": [
+        {
+          "say": "Mirá las notas de {C}.",
+          "cap": "Do mayor"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "Am",
+      "name": "La menor",
+      "compare_to": "C",
+      "diff_color": "verde",
+      "diff_label": "la única nota nueva",
+      "segs": [
+        {
+          "say": "Ahora {Am}.",
+          "cap": "La menor",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "say": "Comparten dos notas, [Do] y [Mi]. Solo cambia una.",
+          "cap": "Comparten Do y Mi",
+          "show": "chord"
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "C",
+          "bottom": "Am",
+          "chord": "Am"
+        },
+        {
+          "top": "G",
+          "bottom": "Em",
+          "chord": "Em"
+        },
+        {
+          "top": "F",
+          "bottom": "Dm",
+          "chord": "Dm"
+        }
+      ],
+      "segs": [
+        {
+          "say": "El relativo menor siempre está una tercera menor más abajo.",
+          "cap": "Relativo = 3ª menor abajo",
+          "item": -1
+        },
+        {
+          "say": "{G} y {Em}.",
+          "cap": "G ↔ Em",
+          "item": 1
+        },
+        {
+          "say": "{F} y {Dm}.",
+          "cap": "F ↔ Dm",
+          "item": 2
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "C",
+          "text": "relativo: Am"
+        },
+        {
+          "symbol": "G",
+          "text": "relativo: Em"
+        },
+        {
+          "symbol": "F",
+          "text": "relativo: Dm"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen.",
+          "cap": "Resumen"
+        },
+        {
+          "say": "Como comparten casi todo, muchas veces podés usar uno en lugar del otro.",
+          "cap": "Podés cambiar uno por otro",
+          "row": 0
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "La barra: C/E",
+      "segs": [
+        {
+          "say": "Próximamente: qué significa la barra en un acorde como {C/E}. Seguí a Minutito Musical para no perdértelo.",
+          "cap": "Próximamente: la barra en C/E\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

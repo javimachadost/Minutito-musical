@@ -113,11 +113,27 @@ def compile_spec(spec):
             allk = ch.midi + (cmp_.midi if cmp_ else [])
             out["range"] = kb_range(allk)
         elif t == "grid":
+            # "play_items": [0, 1, 2, 3] -> cada acorde suena en secuencia mientras se ilumina
+            expanded = []
             for g in sc["segs"]:
+                if g.get("play_items") is not None:
+                    for k, it in enumerate(g["play_items"]):
+                        expanded.append(dict(item=it, play=True, dur=g.get("dur", 1.1), cap=g.get("cap", "") if k == 0 else ""))
+                else:
+                    expanded.append(g)
+            for g in expanded:
                 r = dict(say=g.get("say"), cap=g.get("cap", ""), item=g.get("item", -1))
-                if r["item"] >= 0:
+                if g.get("play"): r["dur"] = g.get("dur", 1.9)
+                if r["item"] >= 0 and sc.get("acumular"):  # las notas se van sumando (1, 1+3, 1+3+5)
+                    ks = []
+                    for it in sc["items"][:r["item"] + 1]:
+                        if it.get("note"): ks.append(60 + NATURAL[it["note"][0]] + {"#": 1, "b": -1}.get(it["note"][1:], 0))
+                    r["keys"] = ks
+                elif r["item"] >= 0:
                     it = sc["items"][r["item"]]
-                    if it.get("chord"): r["keys"] = Chord(it["chord"]).midi
+                    if it.get("chord"):
+                        r["keys"] = Chord(it["chord"]).midi
+                        if g.get("play"): r["sound"] = Chord(it["chord"]).midi
                     elif it.get("note"): r["keys"] = [60 + NATURAL[it["note"][0]] + {"#": 1, "b": -1}.get(it["note"][1:], 0)]
                 if r["say"] is None: del r["say"]
                 segs.append(r)
@@ -302,7 +318,7 @@ def build(spec, out_path, workdir, preview_times=None):
         for gi, g in enumerate(sc["segs"]):
             if g.get("say"):
                 clips[(si, gi)] = voice.speak(g["say"], cache); dur = len(clips[(si, gi)]) / SR + 0.28
-            elif g.get("sound"): dur = 1.9
+            elif g.get("sound"): dur = g.get("dur", 1.9)
             else: dur = 1.2
             segs_t.append((t, dur)); t += dur
         t += 0.25; tl.append(dict(start=st, end=t, segs=segs_t))
@@ -324,7 +340,7 @@ def build(spec, out_path, workdir, preview_times=None):
             if (si, gi) in clips:
                 c = clips[(si, gi)]; o = int((st + 0.08) * SR); aud[o:o + len(c)] += c
             if g.get("sound"):
-                c = chord_audio(g["sound"], 1.9); o = int(st * SR); aud[o:o + len(c)] += c
+                c = chord_audio(g["sound"], max(1.0, du + 0.3)); o = int(st * SR); aud[o:o + len(c)] += c
             if g.get("under"):
                 c = chord_audio(g["under"], du + 0.4, vel=0.14); o = int(st * SR); aud[o:o + len(c)] += c
     if jazz:
@@ -334,7 +350,7 @@ def build(spec, out_path, workdir, preview_times=None):
             for gi, g in enumerate(sc["segs"]):
                 st, du = tl[si]["segs"][gi]
                 if (si, gi) in clips: voice_sp.append((st + 0.08, st + 0.08 + len(clips[(si, gi)]) / SR))
-                if g.get("sound"): chord_sp.append((st, st + 2.1))
+                if g.get("sound"): chord_sp.append((st, st + du + 0.3))
                 if g.get("under"): soft_sp.append((st, st + du + 0.4))
                 if g.get("cap") and g["cap"] != prev_cap:  # se escribe un subtítulo nuevo: tiza
                     sonido._add(aud, sonido.chalk(0.5, 0.05, si * 31 + gi), st); prev_cap = g["cap"]

@@ -1,0 +1,154 @@
+{
+  "id": "la-progresion-ii-v-i",
+  "topic": "La progresión ii–V–I del jazz",
+  "label": "Armonía",
+  "ig_caption": "La progresión que define al jazz: ii–V–I 🎷\n\n• En Do: Dm7 · G7 · Cmaj7\n• De Dm7 a G7 se mantienen Re y Fa\n• En Cmaj7, el Fa baja a Mi y todo descansa\n• Es la de la intro de nuestros vídeos 😉\n\nGuardalo y practicala en todas las tonalidades.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "jazz",
+    "acordes",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "Dm7",
+        "G7",
+        "Cmaj7"
+      ],
+      "headline": "El ii–V–I",
+      "segs": [
+        {
+          "say": "Si hay una progresión que define al jazz, es esta.",
+          "cap": "La progresión del jazz"
+        },
+        {
+          "say": "La escuchás en la intro de cada vídeo.",
+          "cap": "Es la de nuestra intro"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "Dm7",
+          "bottom": "ii",
+          "chord": "Dm7"
+        },
+        {
+          "top": "G7",
+          "bottom": "V",
+          "chord": "G7"
+        },
+        {
+          "top": "Cmaj7",
+          "bottom": "I",
+          "chord": "Cmaj7"
+        }
+      ],
+      "segs": [
+        {
+          "say": "En [Do] son tres acordes: {Dm7}, {G7} y {Cmaj7}.",
+          "cap": "Dm7 · G7 · Cmaj7",
+          "item": -1
+        },
+        {
+          "play_items": [
+            0,
+            1,
+            2
+          ],
+          "dur": 1.4,
+          "cap": "Escuchá"
+        },
+        {
+          "say": "Se llaman así por los grados de la escala: dos, cinco y uno.",
+          "cap": "ii – V – I",
+          "item": -1
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "G7",
+      "name": "Sol séptima",
+      "compare_to": "Dm7",
+      "diff_color": "verde",
+      "diff_label": "las notas que cambian",
+      "segs": [
+        {
+          "say": "De {Dm7} a {G7} se mantienen dos notas: [Re] y [Fa].",
+          "cap": "Re y Fa se quedan",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "Cmaj7",
+      "name": "Do séptima mayor",
+      "compare_to": "G7",
+      "diff_color": "verde",
+      "diff_label": "las notas que cambian",
+      "segs": [
+        {
+          "say": "Y en {Cmaj7}, el [Fa] baja a [Mi] y todo descansa.",
+          "cap": "Fa → Mi: llegamos a casa",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "Dm7",
+          "text": "ii · preparación"
+        },
+        {
+          "symbol": "G7",
+          "text": "V · tensión"
+        },
+        {
+          "symbol": "Cmaj7",
+          "text": "I · reposo"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen: dos, cinco, uno. Preparación, tensión y reposo.",
+          "cap": "ii – V – I",
+          "row": -1
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "Tensiones",
+      "segs": [
+        {
+          "say": "Próximamente: qué notas no conviene agregarle a un acorde. Seguí a Minutito Musical para no perdértelo.",
+          "cap": "Próximamente: tensiones prohibidas\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

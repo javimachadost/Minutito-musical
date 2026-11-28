@@ -1,0 +1,148 @@
+{
+  "id": "el-acorde-dominante",
+  "topic": "El acorde dominante: por qué G7 quiere ir a C",
+  "label": "Armonía",
+  "ig_caption": "¿Por qué G7 siempre quiere ir a C? 🧲\n\n• G7 tiene un tritono: Si y Fa\n• Esas dos notas chocan y generan tensión\n• Al ir a C, Si sube a Do y Fa baja a Mi: reposo\n\nGuardalo y probalo en tu instrumento.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "acordes",
+    "aprendemusica",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "G7",
+        "C"
+      ],
+      "headline": "¿Por qué resuelve?",
+      "segs": [
+        {
+          "say": "¿Por qué {G7} siempre quiere ir a {C}?",
+          "cap": "¿Por qué G7 quiere ir a C?"
+        },
+        {
+          "say": "Escuchá esto.",
+          "cap": "Escuchá esto"
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "G7",
+      "name": "Sol séptima",
+      "compare_to": "Gsus4",
+      "diff_color": "rojo",
+      "diff_label": "el tritono: tensión",
+      "segs": [
+        {
+          "say": "{G7} tiene dos notas que chocan entre sí: [Si] y [Fa].",
+          "cap": "Si y Fa chocan",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        },
+        {
+          "say": "Esa distancia se llama tritono, y genera tensión.",
+          "cap": "Tritono = tensión",
+          "show": "chord"
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "C",
+      "name": "Do mayor",
+      "compare_to": "G7",
+      "diff_color": "verde",
+      "diff_label": "a dónde resuelven",
+      "segs": [
+        {
+          "say": "La tensión se resuelve en {C}: el [Si] sube a [Do] y el [Fa] baja a [Mi].",
+          "cap": "Si → Do · Fa → Mi",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "G7",
+          "bottom": "tensión",
+          "chord": "G7"
+        },
+        {
+          "top": "C",
+          "bottom": "reposo",
+          "chord": "C"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Escuchalos juntos.",
+          "cap": "Escuchalos juntos",
+          "item": -1
+        },
+        {
+          "play_items": [
+            0,
+            1
+          ],
+          "dur": 1.4,
+          "cap": "Tensión → reposo"
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "G7",
+          "text": "tensión"
+        },
+        {
+          "symbol": "C",
+          "text": "reposo"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen: el dominante crea tensión, y la tónica, {C}, la resuelve.",
+          "cap": "Dominante → tónica",
+          "row": 0
+        },
+        {
+          "say": "Por eso decimos que el dominante quiere volver a casa.",
+          "cap": "El dominante quiere volver a casa",
+          "row": 1
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "El ii–V–I",
+      "segs": [
+        {
+          "say": "Próximamente: la progresión más famosa del jazz. Seguí a Minutito Musical para no perdértelo.",
+          "cap": "Próximamente: el ii–V–I del jazz\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}
