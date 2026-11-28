@@ -123,7 +123,7 @@ def compile_spec(spec):
                     expanded.append(g)
             for g in expanded:
                 r = dict(say=g.get("say"), cap=g.get("cap", ""), item=g.get("item", -1))
-                if g.get("play"): r["dur"] = g.get("dur", 1.9)
+                if g.get("play"): r["dur"] = g.get("dur", 1.5)
                 if r["item"] >= 0 and sc.get("acumular"):  # las notas se van sumando (1, 1+3, 1+3+5)
                     ks = []
                     for it in sc["items"][:r["item"] + 1]:
@@ -331,7 +331,7 @@ def build(spec, out_path, workdir, preview_times=None):
         for gi, g in enumerate(sc["segs"]):
             if g.get("say"):
                 clips[(si, gi)] = voice.speak(g["say"], cache); dur = len(clips[(si, gi)]) / SR + 0.28
-            elif g.get("sound"): dur = g.get("dur", 1.9)
+            elif g.get("sound"): dur = g.get("dur", 1.5)
             else: dur = 1.2
             segs_t.append((t, dur)); t += dur
         t += 0.25; tl.append(dict(start=st, end=t, segs=segs_t))

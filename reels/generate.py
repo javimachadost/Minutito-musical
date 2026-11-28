@@ -135,7 +135,7 @@ def validate(spec):
         errs.append("No prometas fechas ni frecuencia (mañana, un Reel por día, todos los días…): usa «Próximamente».")
     last = sc[-1]["segs"][-1] if sc and sc[-1].get("segs") else {}
     if "Minutito Musical" not in last.get("say", ""): errs.append("El cierre (cta) debe terminar con «¡Seguí a Minutito Musical para no perdértelo!».")
-    if not 95 <= words <= 210: errs.append(f"El texto hablado tiene {words} palabras (contando acordes y notas); debe tener 100–200.")
+    if not 85 <= words <= 185: errs.append(f"El texto hablado tiene {words} palabras (contando acordes y notas); debe tener 90–180 para no pasarse del minuto.")
     return errs
 
 def generate(topic, next_topic, ep_id, label="Música", max_tries=3):

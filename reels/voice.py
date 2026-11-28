@@ -50,7 +50,7 @@ ENGINE = os.environ.get("VOICE_ENGINE", "chatterbox")  # "chatterbox" (voz elegi
 # elegida por oído en "Probar voces reales". Chatterbox la usa como modelo de timbre y acento.
 VOICE_REF = os.environ.get("VOICE_REF") or os.path.join(os.path.dirname(__file__), "..", "assets", "voz", "base_voz4.wav")
 # Chatterbox lee texto normal: la tilde fuerza el acento en las notas átonas
-NOTE_TXT = {"Do": "Do", "Re": "Re", "Mi": "Mí", "Fa": "Fa", "Sol": "Sol", "La": "Lá", "Si": "Sí"}  # "Lá": una sola sílaba (sin tilde sonaba "la a")
+NOTE_TXT = {"Do": "Do", "Re": "Ré", "Mi": "Mí", "Fa": "Fa", "Sol": "Sol", "La": "Lá", "Si": "Sí"}  # "Lá": una sola sílaba (sin tilde sonaba "la a")
 
 _cb = None
 def _chatterbox():
@@ -97,7 +97,7 @@ def _speak_chatterbox(text, exag=None):
     return np.asarray(wav.squeeze().cpu().numpy(), dtype=np.float32), m.sr
 
 
-def noise_gate(y, sr, thr_db=-24, floor=0.06, attack=0.008, release=0.06):
+def noise_gate(y, sr, thr_db=-32, floor=0.06, attack=0.008, release=0.12):
     """Baja casi a cero los tramos sin voz (murmullos, respiraciones, siseo) entre palabras."""
     hop = int(0.01 * sr); n = len(y) // hop
     if n < 3: return y
@@ -118,7 +118,7 @@ def noise_gate(y, sr, thr_db=-24, floor=0.06, attack=0.008, release=0.06):
     return (y * env).astype(np.float32)
 
 
-def clean_speech(s, sr, thr_db=-24, max_gap=0.45, keep_gap=0.28):
+def clean_speech(s, sr, thr_db=-32, max_gap=0.45, keep_gap=0.28):
     """Quita murmullos y ruidos fuera de la voz: recorta el principio y el final al primer y último
     tramo con voz real, acorta las pausas internas largas y silencia el ruido de fondo entre palabras."""
     if len(s) == 0: return s
@@ -133,7 +133,7 @@ def clean_speech(s, sr, thr_db=-24, max_gap=0.45, keep_gap=0.28):
     if len(idx) == 0: return s
     first, last = idx[0], idx[-1]
     out, i = [], max(0, first - 3)
-    end = min(n, last + 9)
+    end = min(n, last + 15)  # 300 ms después de la última voz: no comerse la «r» o la «l» final
     while i < end:
         if not speech[i]:
             j = i
@@ -157,7 +157,7 @@ def clean_speech(s, sr, thr_db=-24, max_gap=0.45, keep_gap=0.28):
     return y
 
 
-def recortar_a_palabras(s, sr, limites, antes=0.06, despues=0.15):
+def recortar_a_palabras(s, sr, limites, antes=0.10, despues=0.35):
     """Corta todo lo que hay antes de la primera palabra y después de la última que oyó Whisper:
     ahí viven los murmullos y respiraciones que la voz B agrega al principio y al final de cada frase."""
     if not limites: return s
@@ -166,6 +166,25 @@ def recortar_a_palabras(s, sr, limites, antes=0.06, despues=0.15):
     y = s[a:b].copy(); f = min(len(y) // 4, int(0.015 * sr))
     y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f)
     return y
+
+
+TEMPO = float(os.environ.get("VOICE_TEMPO", "1.08"))  # un poco más ágil, sin cambiar el tono
+
+def acelerar(y, sr):
+    """Acelera la voz sin cambiar el tono (atempo de ffmpeg). Ayuda a que el Reel entre en un minuto."""
+    if abs(TEMPO - 1) < 0.01 or len(y) < sr // 4: return y
+    import subprocess, tempfile, soundfile as sf
+    try:
+        from imageio_ffmpeg import get_ffmpeg_exe; ff = get_ffmpeg_exe()
+    except Exception:
+        ff = "ffmpeg"
+    with tempfile.TemporaryDirectory() as d:
+        a, b = os.path.join(d, "a.wav"), os.path.join(d, "b.wav")
+        sf.write(a, y, sr)
+        r = subprocess.run([ff, "-loglevel", "error", "-y", "-i", a, "-filter:a", f"atempo={TEMPO}", b])
+        if r.returncode: return y
+        z, _ = sf.read(b, dtype="float32")
+    return z.astype(np.float32)
 
 
 PULIR = os.environ.get("VOICE_PULIR", "1") == "1"
@@ -239,6 +258,8 @@ def _norm(t):
     LET = {"c": "ce", "d": "de", "f": "efe", "g": "ge", "b": "be", "je": "ge", "si": "si"}
     return [LET.get(w, NUM.get(w, w)) for w in t.split()]
 
+CLAVE = {"menor", "mayor", "bemol", "bemoles", "sostenido", "triada", "septima", "tercera", "quinta",
+         "cuarta", "segunda", "sexta", "novena", "disminuido", "aumentado", "suspendido", "intervalos", "acordes"}
 ULTIMOS_LIMITES = None  # (inicio, fin) en segundos de la última frase reconocida
 
 def puntuar(audio, sr, texto):
@@ -256,13 +277,16 @@ def puntuar(audio, sr, texto):
     import difflib
     ratio = difflib.SequenceMatcher(None, esperado, oido).ratio()
     if len(oido) > len(esperado) * 1.35 + 1: ratio *= 0.6  # sobran palabras: repitió algo
+    # palabras clave de música que tienen que oírse completas («meno», «bemo», «tiada» no valen)
+    faltan = [w for w in esperado if w in CLAVE and w not in oido]
+    if faltan: ratio *= 0.6
     return ratio
 
 
 def speak(text, cache_dir=None):
     """Devuelve audio float32 mono a 44.1 kHz, recortado y normalizado."""
     tag = f"cb|{os.path.basename(VOICE_REF)}" if ENGINE == "chatterbox" else f"{VOICE}|{SPEED}|{SESEO}"
-    key = hashlib.sha1(f"v4|{tag}|{text}".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"v5|{tag}|{text}".encode()).hexdigest()[:16]
     if cache_dir:
         os.makedirs(cache_dir, exist_ok=True)
         fn = os.path.join(cache_dir, key + ".npy")
@@ -305,6 +329,7 @@ def speak(text, cache_dir=None):
     n = int(len(s) * SR_OUT / sr)
     s = np.interp(np.linspace(0, len(s) - 1, n), np.arange(len(s)), s).astype(np.float32)
     if ENGINE != "chatterbox": s = clean_speech(s, SR_OUT)  # la voz B ya se limpió y recortó arriba
+    s = acelerar(s, SR_OUT)
     s = pulir(s, SR_OUT)
     s = s / (np.max(np.abs(s)) + 1e-9) * 0.8
     if cache_dir:

@@ -23,7 +23,7 @@
       "headline": "¿Qué significan?",
       "segs": [
         {
-          "say": "¿Ves letras y números arriba de la partitura y no sabés qué acordes son?",
+          "say": "¿Ves letras y números sobre la partitura y no sabés qué tocar?",
           "cap": "¿Ves C, Am o G7 y no sabés leerlos?"
         },
         {
@@ -73,13 +73,8 @@
       ],
       "segs": [
         {
-          "say": "Primero: cada letra es una nota.",
-          "cap": "Cada letra es una nota",
-          "item": -1
-        },
-        {
-          "say": "La letra ce, es [Do].",
-          "cap": "C = Do",
+          "say": "Cada letra es una nota: la ce, es [Do].",
+          "cap": "Cada letra es una nota · C = Do",
           "item": 0
         },
         {
@@ -93,7 +88,7 @@
           "item": 2
         },
         {
-          "say": "La letra efe, es [Fa].",
+          "say": "La letra éfe, es [Fa].",
           "cap": "F = Fa",
           "item": 3
         },
@@ -138,13 +133,8 @@
       "compare_to": "C",
       "segs": [
         {
-          "say": "Si le agregás una eme minúscula, es menor: {Cm}.",
-          "cap": "m minúscula = menor",
-          "show": "compare"
-        },
-        {
-          "say": "El [Mi] baja medio tono.",
-          "cap": "El Mi baja ½ tono → Mi♭",
+          "say": "Con una eme minúscula es menor, porque el [Mi] baja medio tono: {Cm}.",
+          "cap": "m = menor: el Mi baja ½ tono",
           "show": "chord"
         },
         {
@@ -238,28 +228,13 @@
       ],
       "segs": [
         {
-          "say": "En resumen, una letra sola es {C}.",
-          "cap": "C → Do mayor",
-          "row": 0
-        },
-        {
-          "say": "Con la eme minúscula, {Cm}.",
-          "cap": "Cm → Do menor",
+          "say": "En resumen: la letra sola es mayor, y con eme minúscula, menor.",
+          "cap": "Letra sola = mayor · m = menor",
           "row": 1
         },
         {
-          "say": "Con un siete, {C7}.",
-          "cap": "C7 → Do séptima",
-          "row": 2
-        },
-        {
-          "say": "Con eme, a, jota y siete, {Cmaj7}.",
-          "cap": "Cmaj7 → Do séptima mayor",
-          "row": 3
-        },
-        {
-          "say": "Y con eme y siete, {Cm7}.",
-          "cap": "Cm7 → Do menor séptima",
+          "say": "El siete suma la séptima menor, y eme, a, jota, siete, la séptima mayor.",
+          "cap": "7 = 7ª menor · maj7 = 7ª mayor",
           "row": 4
         }
       ]

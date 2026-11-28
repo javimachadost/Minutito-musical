@@ -11,6 +11,7 @@ un vídeo se anota aquí, para que no se repita.
 - Los acordes siempre entre llaves ({Cmaj7}); se dicen con el nombre de la nota, nunca con la letra
   («Do séptima mayor», no «ce séptima mayor»).
 - Después de una letra suelta va una coma («La letra a, es [La].»): sin pausa, la letra se pega a lo que sigue.
+- «efe» se escribe «éfe» y la nota Re se fuerza a «Ré»: sin tilde la voz las pronuncia mal.
 - Nada de «Resumen.» solo: integrá la palabra en la frase («En resumen, …»).
 
 ## Contenido y marca
@@ -27,3 +28,6 @@ un vídeo se anota aquí, para que no se repita.
 - Cuando un acorde tiene varios símbolos (dim = °, m7b5 = ø, dim7 = °7), mostralos todos y decí cómo se leen.
 - Los primeros vídeos del canal cubren lo básico del cifrado antes de pasar a escalas y progresiones.
 - Vídeos aprobados sin cambios: cifrado (01), aumentados, power chords.
+- Duración: apuntá a 60 segundos o menos. Con la voz 4 eso son unas 130–150 palabras en total
+  (contando los acordes y las notas que se leen solas). El resumen va en 2 frases, no una por fila.
+- No hagas una frase solo para decir algo que ya se ve en la pizarra: sumalo a la frase anterior.

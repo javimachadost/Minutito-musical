@@ -22,7 +22,7 @@
       "headline": "¿Qué es una tríada?",
       "segs": [
         {
-          "say": "Todos los acordes que tocás salen de una idea muy simple: la tríada.",
+          "say": "Todos los acordes salen de una idea muy simple: la tríada.",
           "cap": "Todo empieza en la tríada"
         },
         {
@@ -91,13 +91,8 @@
       ],
       "segs": [
         {
-          "say": "Ahora fijate en la distancia entre cada nota.",
-          "cap": "Las distancias",
-          "item": 0
-        },
-        {
           "say": "De [Do] a [Mi] hay dos tonos: es una tercera mayor.",
-          "cap": "Do → Mi: 2 tonos",
+          "cap": "Do → Mi: 2 tonos (3ª mayor)",
           "item": 1
         },
         {
@@ -187,7 +182,7 @@
       "name": "La menor",
       "segs": [
         {
-          "say": "Y funciona desde cualquier nota: desde [La], tono y medio y dos tonos dan {Am}.",
+          "say": "Y funciona desde cualquier nota, por ejemplo en {Am}.",
           "cap": "Desde La: 1½ + 2 tonos"
         },
         {
