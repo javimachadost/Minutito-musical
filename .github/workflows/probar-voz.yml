@@ -40,5 +40,6 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 14
           name: prueba-voz
           path: prueba-voz.wav

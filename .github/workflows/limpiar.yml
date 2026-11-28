@@ -1,0 +1,51 @@
+name: Limpiar vídeos viejos
+
+# Borra de GitHub los vídeos y audios de corridas anteriores (los "Artifacts").
+# Actions → "Limpiar vídeos viejos" → Run workflow. Lo borrado no se puede recuperar.
+on:
+  workflow_dispatch:
+    inputs:
+      conservar_horas:
+        description: "No tocar lo generado en las últimas N horas"
+        default: "3"
+      borrar_corridas:
+        description: "Borrar también el historial de corridas terminadas (sí/no)"
+        default: "no"
+
+permissions:
+  actions: write
+
+jobs:
+  limpiar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Borrar artifacts viejos
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HORAS: ${{ inputs.conservar_horas }}
+        run: |
+          limite=$(date -u -d "-${HORAS} hours" +%Y-%m-%dT%H:%M:%SZ)
+          gh api --paginate "repos/$REPO/actions/artifacts?per_page=100" \
+            --jq ".artifacts[] | select(.created_at < \"$limite\") | \"\(.id) \(.name) \(.size_in_bytes)\"" > viejos.txt || true
+          total=0
+          while read -r id nombre bytes; do
+            [ -z "$id" ] && continue
+            gh api -X DELETE "repos/$REPO/actions/artifacts/$id" && echo "🗑️  $nombre ($((bytes/1048576)) MB)"
+            total=$((total+bytes))
+          done < viejos.txt
+          echo "Listo: se liberaron $((total/1048576)) MB."
+      - name: Borrar historial de corridas terminadas
+        if: ${{ inputs.borrar_corridas == 'sí' || inputs.borrar_corridas == 'si' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HORAS: ${{ inputs.conservar_horas }}
+          ESTA: ${{ github.run_id }}
+        run: |
+          limite=$(date -u -d "-${HORAS} hours" +%Y-%m-%dT%H:%M:%SZ)
+          gh api --paginate "repos/$REPO/actions/runs?status=completed&per_page=100" \
+            --jq ".workflow_runs[] | select(.created_at < \"$limite\") | .id" | while read -r id; do
+              [ "$id" = "$ESTA" ] && continue
+              gh api -X DELETE "repos/$REPO/actions/runs/$id" >/dev/null && echo "borrada corrida $id"
+            done
