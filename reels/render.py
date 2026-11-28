@@ -147,8 +147,8 @@ def compile_spec(spec):
                 r = dict(say=g["say"], cap=g.get("cap", ""), row=g.get("row", -1))
                 if g.get("rows"):  # una frase que recorre varias filas: cada acorde suena cuando se ilumina su fila
                     r["rows"] = list(g["rows"]); r["row"] = r["rows"][0]
-                    r["unders"] = [Chord(sc["rows"][i]["symbol"]).midi for i in r["rows"]]
-                elif r["row"] >= 0: r["under"] = Chord(sc["rows"][r["row"]]["symbol"]).midi
+                    r["unders"] = [sonido_fila(sc["rows"][i]) for i in r["rows"]]
+                elif r["row"] >= 0: r["under"] = sonido_fila(sc["rows"][r["row"]])
                 segs.append(r)
         else:  # hook, cta
             for g in sc["segs"]:
@@ -159,6 +159,13 @@ def compile_spec(spec):
         out["segs"] = segs
         scenes.append(out)
     return scenes
+
+def sonido_fila(row):
+    """Lo que suena al iluminarse una fila del resumen: sus notas ("notes") o su acorde; nada si es solo texto."""
+    if row.get("notes"): return notes_midi(row["notes"])
+    try: return Chord(row["symbol"]).midi
+    except Exception: return None
+
 
 def notes_midi(names):
     """["C", "E"] -> [60, 64]; cada nota sube por encima de la anterior (intervalos ascendentes)."""
@@ -361,6 +368,7 @@ def build(spec, out_path, workdir, preview_times=None):
                 c = chord_audio(g["under"], du + 0.4, vel=0.14); o = int(st * SR); aud[o:o + len(c)] += c
             for i, m in enumerate(g.get("unders", [])):  # acordes de las filas, uno tras otro durante la frase
                 paso = du / len(g["unders"])
+                if not m: continue
                 c = chord_audio(m, paso + 0.3, vel=0.14); o = int((st + i * paso) * SR); aud[o:o + len(c)] += c
     if jazz:
         voice_sp, chord_sp, soft_sp = [], [], []

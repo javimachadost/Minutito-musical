@@ -1,0 +1,173 @@
+{
+  "id": "tonos-y-semitonos",
+  "topic": "Tonos y semitonos",
+  "label": "Lo básico",
+  "ig_caption": "Tono y semitono: la regla para medir la música 📏\n\n• Semitono (½ tono): de una tecla a la siguiente, Do → Do♯\n• Tono: dos semitonos, Do → Re\n• Entre Mi y Fa, y entre Si y Do, hay solo ½ tono (no hay tecla negra)\n\nGuardalo: con esto se miden todos los intervalos y acordes.",
+  "hashtags": [
+    "teoriamusical",
+    "intervalos",
+    "aprendemusica",
+    "armonia",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [],
+      "headline": "Tonos y semitonos",
+      "segs": [
+        {
+          "say": "¿Qué es un tono? ¿Y un semitono? Es la base de todos los acordes.",
+          "cap": "¿Tono? ¿Semitono?"
+        },
+        {
+          "say": "¡Te lo explico en un minutito!",
+          "cap": "¡Te lo explico en un minutito!"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "Do",
+          "bottom": "inicio",
+          "notes": [
+            "C"
+          ]
+        },
+        {
+          "top": "Do♯",
+          "bottom": "½ tono",
+          "notes": [
+            "C",
+            "C#"
+          ]
+        },
+        {
+          "top": "Re",
+          "bottom": "1 tono",
+          "notes": [
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "segs": [
+        {
+          "say": "En el teclado, de una tecla a la que sigue hay un semitono, o medio tono.",
+          "cap": "Semitono: Do → Do♯",
+          "item": 1
+        },
+        {
+          "say": "Dos semitonos forman un tono: de [Do] a [Re].",
+          "cap": "Tono = 2 semitonos: Do → Re",
+          "item": 2
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "Mi–Fa",
+          "bottom": "½ tono",
+          "notes": [
+            "E",
+            "F"
+          ]
+        },
+        {
+          "top": "Si–Do",
+          "bottom": "½ tono",
+          "notes": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "top": "Do–Fa",
+          "bottom": "2½ tonos",
+          "notes": [
+            "C",
+            "F"
+          ]
+        }
+      ],
+      "segs": [
+        {
+          "say": "Ojo: entre [Mi] y [Fa] no hay tecla negra, así que hay solo medio tono.",
+          "cap": "Mi → Fa: ½ tono",
+          "item": 0
+        },
+        {
+          "say": "Y lo mismo pasa entre [Si] y [Do].",
+          "cap": "Si → Do: ½ tono",
+          "item": 1
+        },
+        {
+          "say": "Por eso, de [Do] a [Fa] no hay tres tonos, sino dos tonos y medio.",
+          "cap": "Do → Fa: 2½ tonos",
+          "item": 2
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "½ tono",
+          "text": "de una tecla a la siguiente",
+          "notes": [
+            "C",
+            "C#"
+          ]
+        },
+        {
+          "symbol": "1 tono",
+          "text": "dos semitonos",
+          "notes": [
+            "C",
+            "D"
+          ]
+        },
+        {
+          "symbol": "Mi–Fa · Si–Do",
+          "text": "solo ½ tono",
+          "notes": [
+            "E",
+            "F"
+          ]
+        }
+      ],
+      "segs": [
+        {
+          "say": "En resumen: semitono, de una tecla a la siguiente; tono, dos semitonos.",
+          "cap": "½ tono · 1 tono",
+          "rows": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Y entre [Mi] y [Fa], y entre [Si] y [Do], hay solo medio tono.",
+          "cap": "Mi–Fa y Si–Do: ½ tono",
+          "row": 2
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "Los intervalos",
+      "segs": [
+        {
+          "say": "Próximamente: los intervalos, de la segunda a la octava. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: los intervalos\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

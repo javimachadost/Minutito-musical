@@ -104,7 +104,8 @@ def validate(spec):
         if t == "summary":
             rows = s.get("rows", [])
             if not 2 <= len(rows) <= 6: errs.append(f"{w}: summary necesita 2–6 filas.")
-            for r in rows: chk_sym(r.get("symbol", ""), w)
+            for r in rows:
+                if not (r.get("notes") or r.get("texto")): chk_sym(r.get("symbol", ""), w)
             for g in s["segs"]:
                 if not -1 <= g.get("row", -1) < len(rows): errs.append(f"{w}: row fuera de rango.")
                 if any(not 0 <= i < len(rows) for i in g.get("rows", [])): errs.append(f"{w}: rows fuera de rango.")

@@ -1,0 +1,224 @@
+{
+  "id": "intervalos",
+  "topic": "Intervalos: mayores, menores y justos",
+  "label": "Lo básico",
+  "ig_caption": "Los intervalos, de la 2ª a la 8ª 📏\n\nDesde Do:\n• 2ª Do–Re (1 tono) · 3ª Do–Mi (2 tonos)\n• 4ª Do–Fa (2½) · 5ª Do–Sol (3½)\n• 6ª Do–La · 7ª Do–Si · 8ª Do–Do\n\n• Justos: 4ª, 5ª y 8ª\n• Mayores o menores: 2ª, 3ª, 6ª y 7ª (la menor tiene ½ tono menos)\n\nGuardalo para cuando armes acordes.",
+  "hashtags": [
+    "teoriamusical",
+    "intervalos",
+    "aprendemusica",
+    "armonia",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [],
+      "headline": "Los intervalos",
+      "segs": [
+        {
+          "say": "Segunda, tercera, quinta… ¿cómo se nombran los intervalos?",
+          "cap": "¿2ª? ¿3ª? ¿5ª?"
+        },
+        {
+          "say": "¡Te lo explico en un minutito!",
+          "cap": "¡Te lo explico en un minutito!"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "acumular": true,
+      "items": [
+        {
+          "top": "2ª",
+          "bottom": "Re",
+          "notes": [
+            "C",
+            "D"
+          ]
+        },
+        {
+          "top": "3ª",
+          "bottom": "Mi",
+          "notes": [
+            "C",
+            "E"
+          ]
+        },
+        {
+          "top": "4ª",
+          "bottom": "Fa",
+          "notes": [
+            "C",
+            "F"
+          ]
+        },
+        {
+          "top": "5ª",
+          "bottom": "Sol",
+          "notes": [
+            "C",
+            "G"
+          ]
+        },
+        {
+          "top": "6ª",
+          "bottom": "La",
+          "notes": [
+            "C",
+            "A"
+          ]
+        },
+        {
+          "top": "7ª",
+          "bottom": "Si",
+          "notes": [
+            "C",
+            "B"
+          ]
+        },
+        {
+          "top": "8ª",
+          "bottom": "Do",
+          "notes": [
+            "C",
+            "C"
+          ]
+        }
+      ],
+      "segs": [
+        {
+          "say": "Un intervalo es la distancia entre dos notas, y se cuenta por notas: de [Do] a [Re], una segunda.",
+          "cap": "Do → Re: 2ª (1 tono)",
+          "item": 0
+        },
+        {
+          "say": "De [Do] a [Mi], una tercera: dos tonos.",
+          "cap": "Do → Mi: 3ª (2 tonos)",
+          "item": 1
+        },
+        {
+          "say": "De [Do] a [Fa], una cuarta: dos tonos y medio.",
+          "cap": "Do → Fa: 4ª (2½ tonos)",
+          "item": 2
+        },
+        {
+          "say": "De [Do] a [Sol], una quinta: tres tonos y medio.",
+          "cap": "Do → Sol: 5ª (3½ tonos)",
+          "item": 3
+        },
+        {
+          "say": "De [Do] a [La], una sexta, y de [Do] a [Si], una séptima.",
+          "cap": "6ª y 7ª",
+          "item": 5
+        },
+        {
+          "say": "Y de [Do] a [Do], una octava.",
+          "cap": "Do → Do: 8ª",
+          "item": 6
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "Justos",
+          "bottom": "4ª · 5ª · 8ª",
+          "notes": [
+            "C",
+            "G"
+          ]
+        },
+        {
+          "top": "Mayores",
+          "bottom": "2ª · 3ª · 6ª · 7ª",
+          "notes": [
+            "C",
+            "E"
+          ]
+        },
+        {
+          "top": "Menor",
+          "bottom": "3ª menor",
+          "notes": [
+            "C",
+            "Eb"
+          ]
+        }
+      ],
+      "segs": [
+        {
+          "say": "La cuarta, la quinta y la octava se llaman justas.",
+          "cap": "Justos: 4ª, 5ª y 8ª",
+          "item": 0
+        },
+        {
+          "say": "La segunda, la tercera, la sexta y la séptima, desde [Do], son mayores.",
+          "cap": "Mayores: 2ª, 3ª, 6ª y 7ª",
+          "item": 1
+        },
+        {
+          "say": "Si a un intervalo mayor le sacás medio tono, se vuelve menor: de [Do] a [Mi] bemol, tercera menor.",
+          "cap": "Mayor − ½ tono = menor",
+          "item": 2
+        },
+        {
+          "play_items": [
+            1,
+            2
+          ],
+          "dur": 1.4,
+          "cap": "Escuchá: mayor y menor"
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "4ª · 5ª · 8ª",
+          "text": "justas",
+          "notes": [
+            "C",
+            "G"
+          ]
+        },
+        {
+          "symbol": "2ª · 3ª · 6ª · 7ª",
+          "text": "mayores o menores",
+          "notes": [
+            "C",
+            "E"
+          ]
+        }
+      ],
+      "segs": [
+        {
+          "say": "En resumen: cuarta, quinta y octava son justas.",
+          "cap": "Justas: 4ª, 5ª, 8ª",
+          "row": 0
+        },
+        {
+          "say": "Segundas, terceras, sextas y séptimas pueden ser mayores o menores.",
+          "cap": "Mayores o menores: 2ª, 3ª, 6ª, 7ª",
+          "row": 1
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "La tríada",
+      "segs": [
+        {
+          "say": "Próximamente: cómo se construye una tríada. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: cómo se arma una tríada\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

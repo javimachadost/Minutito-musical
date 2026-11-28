@@ -221,11 +221,11 @@
     {
       "type": "cta",
       "sub": "Próximamente",
-      "headline": "Intervalos",
+      "headline": "C · Cm · C7",
       "segs": [
         {
-          "say": "Próximamente: qué es un intervalo y cómo se mide. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "Próximamente: los intervalos\nSeguí a @minutitomusical"
+          "say": "Próximamente: cómo se lee el cifrado de los acordes. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: cómo leer el cifrado\nSeguí a @minutitomusical"
         }
       ]
     }
