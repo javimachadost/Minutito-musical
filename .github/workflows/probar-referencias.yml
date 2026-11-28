@@ -8,7 +8,7 @@ on:
     inputs:
       cantidad:
         description: "Cuántas voces probar"
-        default: "8"
+        default: "6"
       exageracion:
         description: "Expresividad: 0.5 neutra · 0.7 cálida · 0.9 efusiva"
         default: "0.9"
@@ -16,7 +16,7 @@ on:
 jobs:
   probar:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     env:
       VOICE_ENGINE: chatterbox
       VOICE_EXAGGERATION: ${{ inputs.exageracion }}
@@ -30,14 +30,26 @@ jobs:
           path: ~/.cache/huggingface
           key: voz-b-y-whisper-v2
       - run: pip install -q -r requirements.txt chatterbox-tts "setuptools<81" faster-whisper noisereduce
+      # las grabaciones se bajan una sola vez y quedan guardadas para las próximas pruebas
+      - uses: actions/cache/restore@v4
+        id: datos
+        with:
+          path: es_ar_female.zip
+          key: openslr61-mujeres-ar
       - name: Descargar grabaciones (OpenSLR 61, mujeres de Argentina)
+        if: steps.datos.outputs.cache-hit != 'true'
         run: |
-          for host in https://www.openslr.org https://us.openslr.org https://openslr.elda.org https://openslr.magicdatatech.com; do
-            curl -fL --retry 3 -o es_ar_female.zip "$host/resources/61/es_ar_female.zip" && break
+          for host in https://us.openslr.org https://www.openslr.org https://openslr.elda.org https://openslr.magicdatatech.com; do
+            curl -fL --retry 3 --speed-limit 500000 --speed-time 60 -o es_ar_female.zip "$host/resources/61/es_ar_female.zip" && break
           done
-          unzip -q es_ar_female.zip -d dataset && rm es_ar_female.zip
+      - uses: actions/cache/save@v4
+        if: steps.datos.outputs.cache-hit != 'true'
+        with:
+          path: es_ar_female.zip
+          key: openslr61-mujeres-ar
+      - run: unzip -q es_ar_female.zip -d dataset
       - name: Generar pruebas
-        run: python herramientas/probar_referencias.py dataset voces-reales "${{ inputs.cantidad }}"
+        run: python -m herramientas.probar_referencias dataset voces-reales "${{ inputs.cantidad }}"
       - uses: actions/upload-artifact@v4
         with:
           retention-days: 14
