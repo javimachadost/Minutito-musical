@@ -55,7 +55,9 @@ cada acorde suena en orden mientras se ilumina (opcional `"dur"`, segundos por a
 **summary**: tabla resumen. Cada fila se ilumina y su acorde suena bajito.
 ```json
 {"type": "summary", "rows": [{"symbol": "Cdim", "text": "menor + 5ª disminuida"}],
- "segs": [{"say": "Resumen.", "cap": "Resumen"}, {"say": "...", "cap": "...", "row": 0}]}
+ "segs": [{"say": "...", "cap": "...", "rows": [0, 1]}]}
+// "rows": una frase recorre varias filas en orden; cada fila se ilumina y su acorde suena mientras se habla.
+// Mencioná los acordes en la frase en el mismo orden que las filas. Resumen en 2 frases como máximo.
 ```
 
 **cta**: cierre anunciando un próximo tema con «Próximamente», sin fecha. Nunca prometas frecuencia ni fechas («mañana», «un Reel por día», «todos los días»…). El canal se llama **Minutito Musical** (@minutitomusical): el último `say`

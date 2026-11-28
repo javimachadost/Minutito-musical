@@ -396,6 +396,9 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
         keyboard(layer, d, sc["range"], r2, a, [], CELESTE, {}, scene_t)
     elif t == "summary":
         rows = sc["rows"]; r = g.get("row", -1); rh = min(190, 1000 / len(rows)); y0 = 230
+        if g.get("rows"):  # la fila iluminada avanza a lo largo de la frase
+            paso = segs_t[gi][1] / len(g["rows"]); j = min(len(g["rows"]) - 1, int(seg_t / paso))
+            r = g["rows"][j]; k = ease((seg_t - j * paso) / 0.3)
         write(layer, "Resumen", TITLE, 80, AMARILLA, W / 2, y0, ease(scene_t / 0.5))
         for i, row in enumerate(rows):
             y = y0 + 110 + i * rh; vis = ease((scene_t - 0.25 * i) / 0.5); on = i == r

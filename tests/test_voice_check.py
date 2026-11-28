@@ -33,3 +33,10 @@ def test_eslogan_elige_la_toma_mas_expresiva(monkeypatch):
     monkeypatch.setattr(v, "expresividad", lambda y, sr: next(vals))
     v.speak("¡Te lo explico en un minutito!")
     assert len(exags) == 3 and all(e == v.SLOGAN_EXAG for e in exags)
+
+def test_penaliza_nota_agregada(monkeypatch):
+    _setup(monkeypatch, [])
+    class M:
+        def transcribe(self, a, **k): return [Seg("Do Mi Sol mi")], None
+    monkeypatch.setattr(v, "_wh", M())
+    assert v.puntuar(np.zeros(16000, np.float32), 16000, "Do Mi Sol") < 0.75

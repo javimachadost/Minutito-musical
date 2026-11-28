@@ -107,6 +107,7 @@ def validate(spec):
             for r in rows: chk_sym(r.get("symbol", ""), w)
             for g in s["segs"]:
                 if not -1 <= g.get("row", -1) < len(rows): errs.append(f"{w}: row fuera de rango.")
+                if any(not 0 <= i < len(rows) for i in g.get("rows", [])): errs.append(f"{w}: rows fuera de rango.")
         for g in s["segs"]:
             if g.get("notes") and t == "chord":
                 try: words += len(Chord(s["symbol"]).say_notes().split())

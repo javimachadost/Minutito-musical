@@ -145,7 +145,10 @@ def compile_spec(spec):
         elif t == "summary":
             for g in sc["segs"]:
                 r = dict(say=g["say"], cap=g.get("cap", ""), row=g.get("row", -1))
-                if r["row"] >= 0: r["under"] = Chord(sc["rows"][r["row"]]["symbol"]).midi
+                if g.get("rows"):  # una frase que recorre varias filas: cada acorde suena cuando se ilumina su fila
+                    r["rows"] = list(g["rows"]); r["row"] = r["rows"][0]
+                    r["unders"] = [Chord(sc["rows"][i]["symbol"]).midi for i in r["rows"]]
+                elif r["row"] >= 0: r["under"] = Chord(sc["rows"][r["row"]]["symbol"]).midi
                 segs.append(r)
         else:  # hook, cta
             for g in sc["segs"]:
@@ -356,6 +359,9 @@ def build(spec, out_path, workdir, preview_times=None):
                 c = chord_audio(g["sound"], max(1.0, du + 0.3)); o = int(st * SR); aud[o:o + len(c)] += c
             if g.get("under"):
                 c = chord_audio(g["under"], du + 0.4, vel=0.14); o = int(st * SR); aud[o:o + len(c)] += c
+            for i, m in enumerate(g.get("unders", [])):  # acordes de las filas, uno tras otro durante la frase
+                paso = du / len(g["unders"])
+                c = chord_audio(m, paso + 0.3, vel=0.14); o = int((st + i * paso) * SR); aud[o:o + len(c)] += c
     if jazz:
         voice_sp, chord_sp, soft_sp = [], [], []
         for si, sc in enumerate(scenes):
@@ -364,7 +370,7 @@ def build(spec, out_path, workdir, preview_times=None):
                 st, du = tl[si]["segs"][gi]
                 if (si, gi) in clips: voice_sp.append((st + 0.08, st + 0.08 + len(clips[(si, gi)]) / SR))
                 if g.get("sound"): chord_sp.append((st, st + du + 0.3))
-                if g.get("under"): soft_sp.append((st, st + du + 0.4))
+                if g.get("under") or g.get("unders"): soft_sp.append((st, st + du + 0.4))
                 if g.get("cap") and g["cap"] != prev_cap:  # se escribe un subtítulo nuevo: tiza
                     sonido._add(aud, sonido.chalk(0.5, 0.05, si * 31 + gi), st); prev_cap = g["cap"]
             sonido._add(aud, sonido.chalk(0.6, 0.06, si * 7), tl[si]["start"] + (0.0 if si else 0.2))  # título

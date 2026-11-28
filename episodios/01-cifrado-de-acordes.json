@@ -171,7 +171,7 @@
       "compare_to": "C",
       "segs": [
         {
-          "say": "Si ves eme, a, jota y un siete, la séptima es mayor: {Cmaj7}.",
+          "say": "Si ves maj siete, la séptima es mayor: {Cmaj7}.",
           "cap": "maj7 = suma la 7ª mayor",
           "show": "compare"
         },
@@ -228,14 +228,21 @@
       ],
       "segs": [
         {
-          "say": "En resumen: la letra sola es mayor, y con eme minúscula, menor.",
+          "say": "En resumen: la letra sola es mayor, y con eme minúscula, es menor.",
           "cap": "Letra sola = mayor · m = menor",
-          "row": 1
+          "rows": [
+            0,
+            1
+          ]
         },
         {
-          "say": "El siete suma la séptima menor, y eme, a, jota, siete, la séptima mayor.",
-          "cap": "7 = 7ª menor · maj7 = 7ª mayor",
-          "row": 4
+          "say": "El siete suma la séptima menor, maj siete la mayor, y eme siete, las dos cosas.",
+          "cap": "7 · maj7 · m7",
+          "rows": [
+            2,
+            3,
+            4
+          ]
         }
       ]
     },

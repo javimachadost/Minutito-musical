@@ -195,7 +195,7 @@ def pulir(y, sr):
     if not PULIR or len(y) < sr // 4: return y
     try:
         import noisereduce as nr
-        y = nr.reduce_noise(y=y, sr=sr, stationary=True, prop_decrease=0.75).astype(np.float32)
+        y = nr.reduce_noise(y=y, sr=sr, stationary=True, prop_decrease=0.5).astype(np.float32)
     except Exception:
         pass
     try:
@@ -219,7 +219,7 @@ def pulir(y, sr):
     sos = np.vstack([butter(2, 75, "highpass", fs=sr, output="sos"),
                      biquad("low", 220, +2.5),        # cuerpo
                      biquad("peak", 3200, -2.5, 1.0),  # menos metálico
-                     biquad("high", 7500, -3.0)])      # menos siseo
+                     biquad("high", 9000, -1.0)])      # apenas menos siseo: la «f» y la «s» viven en los agudos
     y = sosfilt(sos, y).astype(np.float32)
     # compresión suave (2.5:1 por encima de -18 dB)
     hop = max(1, int(0.005 * sr)); n = len(y) // hop
@@ -280,13 +280,17 @@ def puntuar(audio, sr, texto):
     # palabras clave de música que tienen que oírse completas («meno», «bemo», «tiada» no valen)
     faltan = [w for w in esperado if w in CLAVE and w not in oido]
     if faltan: ratio *= 0.6
+    # notas que se oyen de más (p. ej. agrega un «mi» que no está en el texto)
+    NOTAS = {"do", "re", "mi", "fa", "sol", "la", "si"}
+    for n_ in NOTAS:
+        if oido.count(n_) > esperado.count(n_) and n_ not in ("la", "si"): ratio *= 0.6
     return ratio
 
 
 def speak(text, cache_dir=None):
     """Devuelve audio float32 mono a 44.1 kHz, recortado y normalizado."""
     tag = f"cb|{os.path.basename(VOICE_REF)}" if ENGINE == "chatterbox" else f"{VOICE}|{SPEED}|{SESEO}"
-    key = hashlib.sha1(f"v5|{tag}|{text}".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"v6|{tag}|{text}".encode()).hexdigest()[:16]
     if cache_dir:
         os.makedirs(cache_dir, exist_ok=True)
         fn = os.path.join(cache_dir, key + ".npy")
