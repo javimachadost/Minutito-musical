@@ -1,0 +1,30 @@
+name: Probar ajustes de voz
+
+# Lee las mismas frases difíciles (s finales, d, rr, sus, máj, páuer) con 4 ajustes de la voz.
+# Actions → "Probar ajustes de voz" → Run workflow. Al terminar, bajá "ajustes-voz" en Artifacts:
+# A-actual · B-sin-limpieza · C-mas-clara · D-muy-clara.
+on:
+  workflow_dispatch:
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      VOICE_ENGINE: chatterbox
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: voz-b-y-whisper-v2
+      - run: pip install -q -r requirements.txt chatterbox-tts "setuptools<81" faster-whisper noisereduce
+      - run: python -m herramientas.probar_ajustes ajustes-voz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ajustes-voz
+          retention-days: 14
+          path: ajustes-voz

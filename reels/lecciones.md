@@ -40,3 +40,10 @@ un vídeo se anota aquí, para que no se repita.
   «la letra» solo la primera vez.
 - maj7 se escribe «máj siete» (la tilde ayuda a que no suene «mas siete»); m7 se dice «eme minúscula siete».
 - Concordancia: «tono y semitono son la base» (plural), no «es la base».
+- Palabras en inglés se escriben como se pronuncian: «páuer cord(s)» (el texto en pantalla sigue en inglés).
+- El eslogan de todos los ganchos es «¡Te lo explico en un minutito!», sin variantes.
+- Si un acorde tiene símbolo alternativo (C° , Cø, C°7), ponelo en "name" desde que aparece la escena, no solo en el resumen.
+- Comas donde hay pausa natural: «no es ni mayor ni menor, suena abierto»; «Sus, significa suspendido».
+- No uses «suspendido» para describir otra cosa que los acordes sus (en aumentados: «tenso»).
+- Contenido de guitarra (power chords, formas): "visual": ["pentagrama", "guitarra"] y "forma": {"cuerda": 5, "traste": 3}.
+- La serie va de lo general a lo particular: primero la escala mayor, después los acordes de la escala.

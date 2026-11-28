@@ -35,6 +35,8 @@ Un guion es un JSON con esta forma:
   El mástil de un instrumento (`"guitarra"`, 6 cuerdas, o `"bajo"`, 4 cuerdas) SOLO se usa cuando el contenido
   no es teoría pura sino su aplicación a ese instrumento (cómo tocarlo en la guitarra o en el bajo), y el tema o sus
   indicaciones en temas.txt lo dicen. Ejemplo: `["pentagrama", "guitarra"]`. Si el tema es teoría general, no lo uses.
+- `forma` (opcional, con guitarra o bajo): `{"cuerda": 5, "traste": 3}` muestra solo esa forma (raíz en esa cuerda y traste,
+  3 cuerdas y 3 trastes) en vez de todas las posiciones del mástil.
 - `diff_color` (opcional): `"rojo"` para notas a evitar o errores, `"verde"` para lo que suena bien; por defecto celeste.
   `diff_label`: el texto de la leyenda (por defecto "nota que cambia").
 - `show` puede ser `none` (pizarra vacía), `compare` o `chord`.

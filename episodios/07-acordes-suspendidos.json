@@ -38,7 +38,7 @@
       "compare_to": "C",
       "segs": [
         {
-          "say": "Sus significa suspendido: es un acorde que no tiene tercera.",
+          "say": "Sus, significa suspendido: es un acorde que no tiene tercera.",
           "cap": "sus = sin tercera",
           "show": "compare"
         },
@@ -90,7 +90,7 @@
       ],
       "segs": [
         {
-          "say": "Sin tercera, el acorde no es ni mayor ni menor: suena abierto.",
+          "say": "Sin tercera, el acorde no es ni mayor ni menor, suena abierto.",
           "cap": "Ni mayor ni menor: suena abierto",
           "item": -1
         },

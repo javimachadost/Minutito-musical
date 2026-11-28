@@ -26,7 +26,7 @@
           "cap": "¿Qué significa la barra?"
         },
         {
-          "say": "¡Es más fácil de lo que parece!",
+          "say": "¡Te lo explico en un minutito!",
           "cap": "Más fácil de lo que parece"
         }
       ]
@@ -118,8 +118,8 @@
       "headline": "La escala mayor",
       "segs": [
         {
-          "say": "Próximamente: los siete acordes que esconde la escala mayor. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "Próximamente: los acordes de la escala\nSeguí a @minutitomusical"
+          "say": "Próximamente: la escala mayor. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: la escala mayor\nSeguí a @minutitomusical"
         }
       ]
     }

@@ -275,7 +275,7 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21):
 AFINACIONES = {"guitarra": [64, 59, 55, 50, 45, 40], "bajo": [43, 38, 33, 28]}
 
 def fretboard(layer, d, box, chord_midis, root_pc, a, diff, dcol, t_scene, seed=31, frets=12, instrumento="guitarra",
-              cuerda=None, leyenda=True):
+              cuerda=None, leyenda=True, forma=None):
     STRINGS = AFINACIONES[instrumento]; ns = len(STRINGS) - 1
     x0, y0, x1, y1 = box; fw = (x1 - x0) / (frets + 0.6); sg = (y1 - y0 - 40) / 5 * (1.25 if ns < 5 else 1)
     nut = x0 + fw * 0.6; draw_p = ease(t_scene / 0.6)
@@ -289,7 +289,9 @@ def fretboard(layer, d, box, chord_midis, root_pc, a, diff, dcol, t_scene, seed=
     pcs = {m % 12: m for m in chord_midis}
     for si, open_ in enumerate(STRINGS):
         if cuerda is not None and si != cuerda: continue  # mostrar una sola cuerda (p. ej. para medir trastes)
+        if forma and not (forma["cuerda"] - 3 <= si <= forma["cuerda"] - 1): continue  # una forma: 3 cuerdas desde la raíz
         for f in range(0, frets + 1):
+            if forma and not (forma["traste"] <= f <= forma["traste"] + 2): continue
             pc = (open_ + f) % 12
             if pc not in pcs: continue
             al = a.get(pcs[pc], 0)
@@ -372,7 +374,8 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
             elif v == "pentagrama":
                 staff(layer, d, box, [notes_by_midi[m] for m in set(keys) | set(pkeys) if m in notes_by_midi], a, diff, dcol, scene_t)
             elif v in AFINACIONES:
-                fretboard(layer, d, box, list(set(keys) | set(pkeys)), sc["chord"].root.midi % 12, a, diff, dcol, scene_t, instrumento=v)
+                fretboard(layer, d, box, list(set(keys) | set(pkeys)), sc["chord"].root.midi % 12, a, diff, dcol, scene_t, instrumento=v,
+                          forma=sc.get("forma"))
         if diff:
             lbl = sc.get("diff_label", "nota que cambia")
             write(layer, "○ " + lbl, HAND, 40, dcol, W / 2, regions[-1][3] + (125 if visual[-1] in ("teclado", "guitarra", "bajo") else 80), ease(seg_t / 0.4) if not pg.get("diff") else 1)

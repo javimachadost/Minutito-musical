@@ -1,6 +1,6 @@
 {
   "id": "power-chords",
-  "topic": "Power chords: C5",
+  "topic": "Power chords: los acordes del rock en la guitarra",
   "label": "Cifrado de acordes",
   "ig_caption": "El power chord: el acorde del rock 🤘\n\n• C5 = solo Do y Sol: fundamental y quinta\n• Sin tercera: ni mayor ni menor\n• Por eso suena tan bien con distorsión\n\nGuardalo y contame qué riff te sale con power chords.",
   "hashtags": [
@@ -52,7 +52,7 @@
       "name": "Do cinco",
       "segs": [
         {
-          "say": "El power chord se queda solo con dos: la fundamental y la quinta.",
+          "say": "El páuer cord se queda solo con dos: la fundamental y la quinta.",
           "cap": "C5 = fundamental + quinta",
           "show": "chord"
         },
@@ -63,11 +63,19 @@
           "play": true
         },
         {
-          "say": "No tiene tercera, así que no es ni mayor ni menor.",
+          "say": "No tiene tercera, así que no es ni mayor ni menor. En la guitarra, con la fundamental en la quinta cuerda.",
           "cap": "Sin tercera: ni mayor ni menor",
           "show": "chord"
         }
-      ]
+      ],
+      "visual": [
+        "pentagrama",
+        "guitarra"
+      ],
+      "forma": {
+        "cuerda": 5,
+        "traste": 3
+      }
     },
     {
       "type": "chord",
@@ -75,8 +83,8 @@
       "name": "Sol cinco",
       "segs": [
         {
-          "say": "Por eso suena tan bien con distorsión: es sólido y no se ensucia. Mirá {G5}.",
-          "cap": "Sólido con distorsión"
+          "say": "Con la fundamental en la sexta cuerda, la forma es la misma: {G5}. Y con distorsión suena sólido.",
+          "cap": "Raíz en la 6ª cuerda: misma forma"
         },
         {
           "notes": true
@@ -84,7 +92,15 @@
         {
           "play": true
         }
-      ]
+      ],
+      "visual": [
+        "pentagrama",
+        "guitarra"
+      ],
+      "forma": {
+        "cuerda": 6,
+        "traste": 3
+      }
     },
     {
       "type": "summary",

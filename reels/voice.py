@@ -267,7 +267,8 @@ def _norm(t):
     return [LET.get(w, NUM.get(w, w)) for w in t.split()]
 
 CLAVE = {"menor", "mayor", "bemol", "bemoles", "sostenido", "triada", "septima", "tercera", "quinta",
-         "cuarta", "segunda", "sexta", "novena", "disminuido", "aumentado", "suspendido", "intervalos", "acordes"}
+         "cuarta", "segunda", "sexta", "novena", "disminuido", "aumentado", "suspendido", "intervalos", "acordes",
+         "disminuidos", "aumentados", "suspendidos", "barra", "bajo", "subimos", "bajamos", "viste", "sus"}
 ULTIMOS_LIMITES = None  # (inicio, fin) en segundos de la última frase reconocida
 
 def puntuar(audio, sr, texto):
@@ -284,6 +285,9 @@ def puntuar(audio, sr, texto):
     oido = _norm(" ".join(x.text for x in segs)); esperado = _norm(texto)
     import difflib
     ratio = difflib.SequenceMatcher(None, esperado, oido).ratio()
+    # palabra repetida seguida («abierto abierto») que no está así en el texto
+    pares = lambda ws: {(a, b) for a, b in zip(ws, ws[1:]) if a == b}
+    if pares(oido) - pares(esperado): ratio *= 0.6
     if len(oido) > len(esperado) * 1.35 + 1: ratio *= 0.6  # sobran palabras: repitió algo
     # palabras clave de música que tienen que oírse completas («meno», «bemo», «tiada» no valen)
     faltan = [w for w in esperado if w in CLAVE and w not in oido]
@@ -297,7 +301,8 @@ def puntuar(audio, sr, texto):
 
 def speak(text, cache_dir=None):
     """Devuelve audio float32 mono a 44.1 kHz, recortado y normalizado."""
-    tag = f"cb|{os.path.basename(VOICE_REF)}" if ENGINE == "chatterbox" else f"{VOICE}|{SPEED}|{SESEO}"
+    tag = (f"cb|{os.path.basename(VOICE_REF)}|{os.environ.get('VOICE_EXAGGERATION', '0.9')}|{os.environ.get('VOICE_CFG', '0.4')}|{PULIR}"
+           if ENGINE == "chatterbox" else f"{VOICE}|{SPEED}|{SESEO}")
     key = hashlib.sha1(f"v7|{tag}|{text}".encode()).hexdigest()[:16]
     if cache_dir:
         os.makedirs(cache_dir, exist_ok=True)

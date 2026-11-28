@@ -23,7 +23,7 @@
       "headline": "¿Cuál es cuál?",
       "segs": [
         {
-          "say": "{C6}, {Cadd9} y {C9}: tres acordes que se confunden mucho.",
+          "say": "¿Sexta, add nueve o novena? Son tres acordes que se confunden mucho.",
           "cap": "C6, Cadd9 y C9"
         },
         {
@@ -129,7 +129,7 @@
       "headline": "C5",
       "segs": [
         {
-          "say": "Próximamente: los power chords, los acordes del rock. ¡Seguí a Minutito Musical para no perdértelo!",
+          "say": "Próximamente: los páuer cords, los acordes del rock. ¡Seguí a Minutito Musical para no perdértelo!",
           "cap": "Próximamente: los power chords\nSeguí a @minutitomusical"
         }
       ]

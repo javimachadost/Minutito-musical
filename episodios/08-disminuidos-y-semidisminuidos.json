@@ -36,7 +36,7 @@
     {
       "type": "chord",
       "symbol": "Cdim",
-      "name": "Do disminuido",
+      "name": "Cdim = C° · Do disminuido",
       "compare_to": "Cm",
       "segs": [
         {
@@ -65,7 +65,7 @@
     {
       "type": "chord",
       "symbol": "Cm7b5",
-      "name": "Do semidisminuido",
+      "name": "Cm7b5 = Cø · Do semidisminuido",
       "compare_to": "Cdim",
       "segs": [
         {
@@ -89,7 +89,7 @@
     {
       "type": "chord",
       "symbol": "Cdim7",
-      "name": "Do disminuido séptima",
+      "name": "Cdim7 = C°7 · Do disminuido séptima",
       "compare_to": "Cm7b5",
       "segs": [
         {
