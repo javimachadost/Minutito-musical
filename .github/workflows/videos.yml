@@ -1,18 +1,38 @@
 name: Generar vídeos (voz B)
 
 # Genera en los servidores de GitHub los vídeos de los guiones de episodios/ con la voz B.
+# Cada vídeo se genera en paralelo en su propio servidor (~20 min en total).
 # Actions → "Generar vídeos (voz B)" → Run workflow. Al terminar, descarga "videos" en Artifacts.
 on:
   workflow_dispatch:
     inputs:
       guion:
-        description: "Opcional: un solo guion (p. ej. episodios/tensiones-prohibidas.json). Vacío = todos."
+        description: "Opcional: un solo guion (p. ej. episodios/06-los-cuatro-acordes-del-pop.json). Vacío = todos."
         required: false
 
 jobs:
-  videos:
+  lista:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    outputs:
+      guiones: ${{ steps.l.outputs.guiones }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: |
+          if [ -n "${{ inputs.guion }}" ]; then
+            echo "guiones=[\"${{ inputs.guion }}\"]" >> "$GITHUB_OUTPUT"
+          else
+            echo "guiones=$(ls episodios/*.json | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin]))')" >> "$GITHUB_OUTPUT"
+          fi
+
+  video:
+    needs: lista
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        guion: ${{ fromJson(needs.lista.outputs.guiones) }}
     env:
       VOICE_ENGINE: chatterbox
     steps:
@@ -21,6 +41,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
 
       - name: Instalar dependencias y voz
         run: |
@@ -33,17 +54,27 @@ jobs:
           path: ~/.cache/huggingface
           key: chatterbox-multilingual-v1
 
-      - name: Generar vídeos
+      - name: Generar vídeo
+        id: g
         run: |
           mkdir -p salida
-          if [ -n "${{ inputs.guion }}" ]; then
-            python -m reels video "${{ inputs.guion }}" "salida/$(basename "${{ inputs.guion }}" .json).mp4"
-          else
-            python -m reels todos salida
-          fi
+          NOMBRE=$(python3 -c "import json,os,sys; g=sys.argv[1]; s=json.load(open(g,encoding='utf-8')); n=os.path.basename(g)[:2]; p=(n+' - ') if n.isdigit() else ''; print((p+s['topic']).replace('/','-').replace(':',' -'))" "${{ matrix.guion }}")
+          python -m reels video "${{ matrix.guion }}" "salida/$NOMBRE.mp4"
+          echo "art=$(basename "${{ matrix.guion }}" .json)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: videos
+          name: video-${{ steps.g.outputs.art }}
           path: salida/*.mp4
+          retention-days: 3
+
+  juntar:
+    needs: video
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/upload-artifact/merge@v4
+        with:
+          name: videos
+          pattern: video-*
           retention-days: 7
