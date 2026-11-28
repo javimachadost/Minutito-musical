@@ -78,37 +78,37 @@
           "item": -1
         },
         {
-          "say": "La letra ce es [Do].",
+          "say": "La letra ce, es [Do].",
           "cap": "C = Do",
           "item": 0
         },
         {
-          "say": "La letra de es [Re].",
+          "say": "La letra de, es [Re].",
           "cap": "D = Re",
           "item": 1
         },
         {
-          "say": "La letra e es [Mi].",
+          "say": "La letra e, es [Mi].",
           "cap": "E = Mi",
           "item": 2
         },
         {
-          "say": "La letra efe es [Fa].",
+          "say": "La letra efe, es [Fa].",
           "cap": "F = Fa",
           "item": 3
         },
         {
-          "say": "La letra ge es [Sol].",
+          "say": "La letra ge, es [Sol].",
           "cap": "G = Sol",
           "item": 4
         },
         {
-          "say": "La letra a es [La].",
+          "say": "La letra a, es [La].",
           "cap": "A = La",
           "item": 5
         },
         {
-          "say": "La letra be es [Si].",
+          "say": "La letra be, es [Si].",
           "cap": "B = Si",
           "item": 6
         }

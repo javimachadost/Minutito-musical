@@ -370,8 +370,11 @@ def build(spec, out_path, workdir, preview_times=None):
             sonido._add(aud, sonido.chalk(0.6, 0.06, si * 7), tl[si]["start"] + (0.0 if si else 0.2))  # título
             if si < len(scenes) - 1:
                 sonido._add(aud, sonido.eraser(0.35, 0.05, si), tl[si]["end"] - 0.3)
-        if os.environ.get("JAZZ_FONDO", "0") == "1":  # fondo de ride/escobillas: desactivado por defecto
-            bedv = sonido.bed(total) * sonido.ducking(total, voice_sp, chord_sp, soft_sp)
+        fondo = os.environ.get("JAZZ_FONDO", "musica")  # "musica" (Rhodes + contrabajo), "ride" (platillo) o "no"
+        if fondo in ("musica", "ride", "1"):
+            num = sum(map(ord, spec.get("id", "")))  # cada vídeo, su progresión
+            base = sonido.bed(total) if fondo in ("ride", "1") else sonido.bed_musical(total, num)
+            bedv = base * sonido.ducking(total, voice_sp, chord_sp, soft_sp)
             aud[:len(bedv)] += bedv
         sonido._add(aud, sonido.intro_sting(), 0.0, 0.33)
         last_voice = max(b for a, b in voice_sp) if voice_sp else total - 2

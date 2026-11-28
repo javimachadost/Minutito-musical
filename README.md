@@ -74,7 +74,7 @@ A partir de ahí se ejecuta solo cada día a las 07:43 UTC (08:43 en Madrid, 07:
 - **Cambiar o reordenar los temas:** edita `temas.txt` (se puede hacer desde la web de GitHub). Formato: `Título | indicaciones`.
 - **Ver qué se ha publicado:** `estado.json`.
 - **Publicar sin aprobación:** Settings → Secrets and variables → Actions → **Variables** → `AUTO_PUBLISH` = `true`.
-- **Acento y forma de hablar:** por defecto los guiones se escriben en rioplatense, con voseo ("vos tenés", "fijate"), y la voz sintética usa yeísmo rioplatense. Para español neutro, crea las variables `DIALECTO` = `neutro` y `ACENTO` = `neutro`. La voz principal (daniela) ya es argentina.
+- **Acento y forma de hablar:** por defecto los guiones se escriben en rioplatense, con voseo ("vos tenés", "fijate"), y la voz sintética usa yeísmo rioplatense. Para español neutro, crea las variables `DIALECTO` = `neutro` y `ACENTO` = `neutro`. La voz principal ya es argentina.
 - **Otras variables opcionales:** `REEL_LABEL` (texto pequeño de arriba del vídeo, por defecto "Música"; cada guion pone la suya, p. ej. "Armonía"), `VOICE` (`ef_dora` es femenina; `em_alex` masculina), `VIDEO_BASE_URL` (si usas otro dominio).
 - **Cambiar la hora:** edita la línea `cron` en `.github/workflows/generar.yml` (está en hora UTC).
 
@@ -90,7 +90,7 @@ Estilo **pizarra del profe**: tiza sobre pizarra verde, y todo se escribe y se d
 
 Es una voz femenina rioplatense generada en local, sin pagar nada:
 
-- **Base:** la voz «daniela» de Piper (español argentino, dataset OpenSLR 61, licencia **CC BY-SA 4.0**). Está en `assets/voz/base_daniela.wav`.
+- **Base:** una grabación real de una hablante argentina (voz 4 del dataset OpenSLR 61 de Google, licencia **CC BY-SA 4.0**), elegida con la acción «Probar voces reales». Está en `assets/voz/base_voz4.wav`.
 - **Motor:** Chatterbox Multilingual (licencia MIT) la clona y la vuelve más natural. Ajustes elegidos: expresividad 0.9 (efusiva), ritmo 0.4.
 - **Crédito:** la licencia CC BY-SA pide atribución, así que cada post incluye una línea de crédito de la voz (se cambia con la variable `CREDITO_VOZ`).
 - **Probar ajustes:** Actions → **"Probar voz"** → Run workflow → descarga `prueba-voz` en *Artifacts*.
@@ -115,7 +115,7 @@ La primera vez descarga el modelo de voz (~3 GB).
 | `reels/generate.py` | Pide el guion a Claude y lo valida (cifrados, longitud, pronunciación) |
 | `reels/schema.md` | Formato del guion (también se le pasa a Claude) |
 | `reels/render.py` | Dibuja y monta el vídeo (1080×1920, 30 fps) |
-| `reels/voice.py` | Voz local (Chatterbox + base daniela; Kokoro de respaldo); las notas entre corchetes `[Mi]` se fuerzan a pronunciarse bien |
+| `reels/voice.py` | Voz local (Chatterbox + voz 4 de OpenSLR 61; Kokoro de respaldo); las notas entre corchetes `[Mi]` se fuerzan a pronunciarse bien |
 | `reels/instagram.py` | Publica el Reel por la API de Instagram |
 | `.github/workflows/` | Generación diaria, publicación al aprobar, renovación del token |
 

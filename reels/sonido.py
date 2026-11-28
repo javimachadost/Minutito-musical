@@ -128,12 +128,51 @@ def bed(total, seed=3):
         t += BEAT; k += 1
     return buf
 
+# Progresiones suaves para el fondo (MIDI: bajo, voicing de Rhodes). Cambian cada 2 compases.
+PROGRESIONES = [
+    [(50, [60, 65, 69, 72]), (43, [59, 64, 65, 69]), (48, [59, 62, 64, 67]), (45, [60, 64, 67, 71])],  # Dm9 G13 Cmaj9 Am9
+    [(48, [59, 62, 64, 67]), (45, [60, 64, 67, 71]), (50, [60, 65, 69, 72]), (43, [59, 64, 65, 69])],  # Cmaj9 Am9 Dm9 G13
+    [(53, [57, 60, 64, 67]), (52, [55, 59, 62, 65]), (50, [60, 65, 69, 72]), (43, [59, 62, 65, 69])],  # Fmaj9 Em7 Dm9 G9
+    [(48, [59, 62, 64, 67]), (53, [57, 60, 64, 67]), (52, [55, 59, 62, 65]), (45, [60, 64, 67, 71])],  # Cmaj9 Fmaj9 Em7 Am9
+]
+
+def _lowpass(y, fc):
+    a = np.exp(-2 * np.pi * fc / SR); out = np.empty_like(y); z = 0.0
+    # filtro de un polo (vectorizado por bloques sería más rápido, pero el fondo es corto)
+    from scipy.signal import lfilter
+    return lfilter([1 - a], [1, -a], y).astype(np.float32)
+
+def bed_musical(total, seed=0):
+    """Fondo musical tranquilo: Rhodes suave con acordes que cambian y un contrabajo en dos tiempos.
+    Sin platillos ni percusión. Cada vídeo usa una progresión distinta según su número."""
+    rng = np.random.default_rng(seed)
+    prog = PROGRESIONES[seed % len(PROGRESIONES)]
+    buf = np.zeros(int((total + 3) * SR), np.float32)
+    compas = BEAT * 4; t = 0.0; k = 0
+    while t < total:
+        bajo, voicing = prog[(k // 2) % len(prog)]
+        if k % 2 == 0:  # el acorde suena al principio de cada par de compases, y se repite suave en el segundo
+            _add(buf, rhodes_chord(voicing, compas * 2, vel=0.05, strum=0.03), t)
+        else:
+            _add(buf, rhodes_chord(voicing[1:], compas, vel=0.03, strum=0.05), t + BEAT * 2.5)
+        # contrabajo: tiempos 1 y 3, con una nota de paso hacia el próximo acorde
+        sig = prog[((k + 1) // 2) % len(prog)][0]
+        notas = [bajo, bajo + 7] if k % 2 == 0 else [bajo, sig + (1 if rng.random() < .5 else -1)]
+        for i, m in enumerate(notas):
+            _add(buf, upright(m, BEAT * 1.8, vel=0.16), t + i * BEAT * 2)
+        t += compas; k += 1
+    buf = _lowpass(buf[:int(total * SR)], 2500) * float(__import__("os").environ.get("FONDO_VOLUMEN", "0.75"))
+    f = int(1.0 * SR); buf[:f] *= np.linspace(0, 1, f); buf[-f:] *= np.linspace(1, 0, f)
+    return buf
+
+VOZ_FONDO = float(__import__("os").environ.get("FONDO_BAJO_VOZ", "0.45"))  # volumen del fondo mientras habla
+
 def ducking(total, voice_spans, chord_spans, soft_spans):
     """Envolvente del colchón: 0 con acordes de ejemplo, 0.25 con acordes suaves, 0.55 bajo la voz, 1 en silencio."""
     n = int(total * SR); env = np.ones(n, np.float32)
     def setv(spans, v, pad=0.12):
         for a, b in spans:
             i, j = max(0, int((a - pad) * SR)), min(n, int((b + pad) * SR)); env[i:j] = np.minimum(env[i:j], v)
-    setv(voice_spans, 0.55); setv(soft_spans, 0.25); setv(chord_spans, 0.0, 0.2)
+    setv(voice_spans, VOZ_FONDO); setv(soft_spans, 0.25); setv(chord_spans, 0.0, 0.2)
     k = int(0.08 * SR); env = np.convolve(env, np.ones(k) / k, mode="same").astype(np.float32)
     return env

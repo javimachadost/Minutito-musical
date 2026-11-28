@@ -33,7 +33,7 @@ def gh_output(**kv):
             for k, v in kv.items(): f.write(f"{k}={v}\n")
 
 
-CREDITO_VOZ = os.environ.get("CREDITO_VOZ", "🎙️ Voz generada con IA a partir de «daniela» (Piper · OpenSLR 61, CC BY-SA 4.0)")
+CREDITO_VOZ = os.environ.get("CREDITO_VOZ", "🎙️ Voz generada con IA a partir de una grabación del dataset OpenSLR 61 (Google, CC BY-SA 4.0)")
 
 def caption_of(spec):
     hs = [h.lstrip("#") for h in spec.get("hashtags", [])]

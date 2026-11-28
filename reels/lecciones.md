@@ -10,6 +10,7 @@ un vídeo se anota aquí, para que no se repita.
   Usa el nombre de la letra (ce, de, e, efe, ge, a, be) dentro de una frase: «La letra ge es Sol».
 - Los acordes siempre entre llaves ({Cmaj7}); se dicen con el nombre de la nota, nunca con la letra
   («Do séptima mayor», no «ce séptima mayor»).
+- Después de una letra suelta va una coma («La letra a, es [La].»): sin pausa, la letra se pega a lo que sigue.
 - Nada de «Resumen.» solo: integrá la palabra en la frase («En resumen, …»).
 
 ## Contenido y marca

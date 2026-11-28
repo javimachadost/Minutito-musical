@@ -46,10 +46,11 @@ def to_phonemes(text):
 
 # ---------- Chatterbox Multilingual: clonación de voz local (MIT) ----------
 ENGINE = os.environ.get("VOICE_ENGINE", "chatterbox")  # "chatterbox" (voz elegida) o "kokoro" (respaldo rápido)
-# Voz base: Piper "daniela" (es_AR, dataset OpenSLR 61, CC BY-SA 4.0), que Chatterbox vuelve más natural
-VOICE_REF = os.environ.get("VOICE_REF") or os.path.join(os.path.dirname(__file__), "..", "assets", "voz", "base_daniela.wav")
+# Voz base: grabación real de una hablante argentina (voz 4 del dataset OpenSLR 61, CC BY-SA 4.0),
+# elegida por oído en "Probar voces reales". Chatterbox la usa como modelo de timbre y acento.
+VOICE_REF = os.environ.get("VOICE_REF") or os.path.join(os.path.dirname(__file__), "..", "assets", "voz", "base_voz4.wav")
 # Chatterbox lee texto normal: la tilde fuerza el acento en las notas átonas
-NOTE_TXT = {"Do": "Do", "Re": "Re", "Mi": "Mí", "Fa": "Fa", "Sol": "Sol", "La": "La", "Si": "Sí"}
+NOTE_TXT = {"Do": "Do", "Re": "Re", "Mi": "Mí", "Fa": "Fa", "Sol": "Sol", "La": "Lá", "Si": "Sí"}  # "Lá": una sola sílaba (sin tilde sonaba "la a")
 
 _cb = None
 def _chatterbox():
