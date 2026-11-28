@@ -1,0 +1,143 @@
+"""Voz en off con Kokoro (modelo neuronal local, sin API).
+
+Las notas entre corchetes ([Mi], [Si]) se pronuncian con fonemas fijos y acentuados,
+porque el modelo tiende a leer "mi"/"si" como palabras átonas ("me").
+"""
+import os, re, hashlib
+import numpy as np
+
+MODEL_DIR = os.environ.get("KOKORO_DIR", os.path.join(os.path.dirname(__file__), "..", "models"))
+VOICE = os.environ.get("VOICE", "ef_dora")  # voz femenina en español
+SPEED = float(os.environ.get("VOICE_SPEED", "1.0"))
+SR_OUT = 44100
+
+NOTE_PH = {"Do": "dˈo", "Re": "rˈe", "Mi": "mˈii", "Fa": "fˈa", "Sol": "sˈol", "La": "lˈa", "Si": "sˈi"}
+SESEO = os.environ.get("SESEO", "1") == "1"
+ACENTO = os.environ.get("ACENTO", "rioplatense")  # "rioplatense" o "neutro"
+
+_k = None
+def _kokoro():
+    global _k
+    if _k is None:
+        from kokoro_onnx import Kokoro
+        _k = Kokoro(os.path.join(MODEL_DIR, "kokoro.onnx"), os.path.join(MODEL_DIR, "voices.bin"))
+    return _k
+
+
+def to_phonemes(text):
+    k = _kokoro(); out = []
+    for i, chunk in enumerate(re.split(r"\[(\w+)\]", text)):
+        if i % 2:
+            if chunk not in NOTE_PH:
+                raise ValueError(f"Nota desconocida entre corchetes: [{chunk}]")
+            out.append(NOTE_PH[chunk])
+        elif re.search(r"\w", chunk):
+            core = chunk.lstrip(" ,.:;"); lead = chunk[:len(chunk) - len(core)]
+            trail = core[len(core.rstrip()):]
+            out.append(lead + k.tokenizer.phonemize(core.strip(), "es") + trail)
+        else:
+            out.append(chunk)
+    ph = "".join(out)
+    if SESEO: ph = ph.replace("θ", "s")
+    if ACENTO == "rioplatense":  # yeísmo rehilado: "llamar", "yo" con sh
+        ph = ph.replace("ʎ", "ʃ").replace("ʝ", "ʃ")
+    return ph
+
+
+# ---------- Chatterbox Multilingual: clonación de voz local (MIT) ----------
+ENGINE = os.environ.get("VOICE_ENGINE", "chatterbox")  # "chatterbox" (voz elegida) o "kokoro" (respaldo rápido)
+# Voz base: Piper "daniela" (es_AR, dataset OpenSLR 61, CC BY-SA 4.0), que Chatterbox vuelve más natural
+VOICE_REF = os.environ.get("VOICE_REF") or os.path.join(os.path.dirname(__file__), "..", "assets", "voz", "base_daniela.wav")
+# Chatterbox lee texto normal: la tilde fuerza el acento en las notas átonas
+NOTE_TXT = {"Do": "Do", "Re": "Re", "Mi": "Mí", "Fa": "Fa", "Sol": "Sol", "La": "La", "Si": "Sí"}
+
+_cb = None
+def _chatterbox():
+    global _cb
+    if _cb is None:
+        import perth
+        if perth.PerthImplicitWatermarker is None:
+            raise RuntimeError('Falta un componente: instala "setuptools<81" (pip install "setuptools<81")')
+        from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+        print("Cargando el modelo de voz (la primera vez lo descarga, ~3 GB)…", flush=True)
+        _cb = ChatterboxMultilingualTTS.from_pretrained(device=os.environ.get("VOICE_DEVICE", "cpu"))
+    return _cb
+
+# nombres de letras que el modelo lee mal: G se dice "ge" (sonido de jota), no "ye"
+LETRAS_FIX = [(r"\bGe\b", "Je"), (r"\bge\b", "je")]
+
+def to_text(text):
+    t = re.sub(r"\[(\w+)\]", lambda m: NOTE_TXT[m.group(1)], text)
+    for a, b in LETRAS_FIX: t = re.sub(a, b, t)
+    return t
+
+def _speak_chatterbox(text):
+    if not os.path.exists(VOICE_REF):
+        raise FileNotFoundError(f"No encuentro el audio de referencia VOICE_REF={VOICE_REF!r}")
+    m = _chatterbox()
+    print("  🗣️ " + to_text(text), flush=True)
+    wav = m.generate(to_text(text), language_id="es", audio_prompt_path=VOICE_REF,
+                     exaggeration=float(os.environ.get("VOICE_EXAGGERATION", "0.5")),
+                     cfg_weight=float(os.environ.get("VOICE_CFG", "0.5")))
+    return np.asarray(wav.squeeze().cpu().numpy(), dtype=np.float32), m.sr
+
+
+def clean_speech(s, sr, thr_db=-24, max_gap=0.45, keep_gap=0.28):
+    """Quita murmullos y ruidos fuera de la voz: recorta el principio y el final al primer y último
+    tramo con voz real, acorta las pausas internas largas y silencia el ruido de fondo entre palabras."""
+    if len(s) == 0: return s
+    hop = int(0.02 * sr); n = len(s) // hop
+    if n < 3: return s
+    fr = s[:n * hop].reshape(n, hop)
+    db = 20 * np.log10(np.sqrt((fr ** 2).mean(axis=1)) + 1e-9)
+    db -= db.max()
+    speech = db > thr_db
+    # rellenar huecos cortos (consonantes, respiraciones breves) para no cortar palabras
+    idx = np.where(speech)[0]
+    if len(idx) == 0: return s
+    first, last = idx[0], idx[-1]
+    out, i = [], max(0, first - 3)
+    end = min(n, last + 9)
+    while i < end:
+        if not speech[i]:
+            j = i
+            while j < end and not speech[j]: j += 1
+            gap = j - i
+            if gap * hop / sr > max_gap and i > first and j < last:
+                k = int(keep_gap * sr / hop)
+                seg = s[i * hop:(i + k) * hop].copy() * 0.0  # pausa limpia, sin murmullo
+                out.append(seg); i = j; continue
+            seg = s[i * hop:j * hop].copy()
+            seg *= np.interp(np.arange(len(seg)), [0, len(seg) - 1], [1, 1]) * (0.35 if gap > 4 else 1.0)
+            out.append(seg); i = j
+        else:
+            j = i
+            while j < end and speech[j]: j += 1
+            out.append(s[i * hop:j * hop]); i = j
+    y = np.concatenate(out).astype(np.float32)
+    f = min(len(y) // 4, int(0.012 * sr))
+    if f > 0: y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f)
+    return y
+
+
+def speak(text, cache_dir=None):
+    """Devuelve audio float32 mono a 44.1 kHz, recortado y normalizado."""
+    tag = f"cb|{os.path.basename(VOICE_REF)}" if ENGINE == "chatterbox" else f"{VOICE}|{SPEED}|{SESEO}"
+    key = hashlib.sha1(f"v2|{tag}|{text}".encode()).hexdigest()[:16]
+    if cache_dir:
+        os.makedirs(cache_dir, exist_ok=True)
+        fn = os.path.join(cache_dir, key + ".npy")
+        if os.path.exists(fn):
+            return np.load(fn)
+    if ENGINE == "chatterbox":
+        s, sr = _speak_chatterbox(text)
+    else:
+        s, sr = _kokoro().create(to_phonemes(text), voice=VOICE, speed=SPEED, lang="es", is_phonemes=True)
+    s = np.asarray(s, dtype=np.float32)
+    n = int(len(s) * SR_OUT / sr)
+    s = np.interp(np.linspace(0, len(s) - 1, n), np.arange(len(s)), s).astype(np.float32)
+    s = clean_speech(s, SR_OUT)
+    s = s / (np.max(np.abs(s)) + 1e-9) * 0.8
+    if cache_dir:
+        np.save(fn, s)
+    return s

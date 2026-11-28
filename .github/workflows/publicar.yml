@@ -1,0 +1,74 @@
+name: Publicar Reel aprobado
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: reels-main
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    # Solo reacciona a /publicar o /descartar del dueño del repositorio, en issues de Reels pendientes
+    if: >-
+      !github.event.issue.pull_request &&
+      contains(github.event.issue.labels.*.name, 'reel-pendiente') &&
+      github.event.comment.author_association == 'OWNER' &&
+      (startsWith(github.event.comment.body, '/publicar') || startsWith(github.event.comment.body, '/descartar'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      GH_TOKEN: ${{ github.token }}
+      N: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -q requests
+
+      - name: Leer el id del Reel
+        id: meta
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          ID=$(printf '%s' "$BODY" | grep -oP '(?<=<!-- reel-id: )[^ ]+' | head -1)
+          URL=$(printf '%s' "$BODY" | grep -oP '(?<=\[Ver el vídeo\]\()[^)]+' | head -1)
+          [ -n "$ID" ] && [ -n "$URL" ] || { echo "No encuentro el id o la URL en el issue"; exit 1; }
+          echo "id=$ID" >> "$GITHUB_OUTPUT"; echo "url=$URL" >> "$GITHUB_OUTPUT"
+
+      - name: Descartar
+        if: startsWith(github.event.comment.body, '/descartar')
+        run: |
+          python -m reels estado --id "${{ steps.meta.outputs.id }}" --estado descartado
+          git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add estado.json && git commit -qm "Descartado ${{ steps.meta.outputs.id }}" && git pull --rebase -q && git push -q
+          gh issue edit "$N" --remove-label reel-pendiente
+          gh issue close "$N" --comment "🗑️ Descartado. No se ha publicado nada."
+
+      - name: Publicar en Instagram
+        if: startsWith(github.event.comment.body, '/publicar')
+        run: |
+          gh issue comment "$N" --body "⏳ Publicando en Instagram… (Instagram tarda unos minutos en procesar el vídeo)"
+          if python -m reels publicar --id "${{ steps.meta.outputs.id }}" --url "${{ steps.meta.outputs.url }}" > /tmp/pub.txt 2>&1; then
+            git config user.name "reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add estado.json && git commit -qm "Publicado ${{ steps.meta.outputs.id }}" && git pull --rebase -q && git push -q
+            gh issue edit "$N" --remove-label reel-pendiente
+            gh issue close "$N" --comment "✅ $(tail -1 /tmp/pub.txt)"
+          else
+            gh issue comment "$N" --body "❌ No se pudo publicar:
+          \`\`\`
+          $(tail -20 /tmp/pub.txt)
+          \`\`\`
+          Puedes volver a intentarlo comentando /publicar."
+            exit 1
+          fi

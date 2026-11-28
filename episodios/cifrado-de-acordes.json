@@ -1,0 +1,283 @@
+{
+  "id": "cifrado-de-acordes",
+  "topic": "Cifrado de acordes: letras, mayor, menor y séptimas",
+  "label": "Cifrado de acordes",
+  "ig_caption": "¿C, Am, G7? Así se lee el cifrado americano 🎹\n\n• Cada letra es una nota: C = Do, D = Re, E = Mi, F = Fa, G = Sol, A = La, B = Si\n• Letra sola = acorde mayor (C = Do mayor)\n• m = menor (Cm = Do menor)\n• 7 = séptima (C7 = Do séptima)\n• maj7 = séptima mayor (Cmaj7 = Do séptima mayor)\n\nGuardalo y contame qué cifrado te cuesta leer.",
+  "hashtags": [
+    "teoriamusical",
+    "cifrado",
+    "acordes",
+    "aprendemusica",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "C",
+        "Am",
+        "G7"
+      ],
+      "headline": "¿Qué significan?",
+      "segs": [
+        {
+          "say": "¿Ves letras y números arriba de la partitura y no sabés qué acordes son?",
+          "cap": "¿Ves C, Am o G7 y no sabés leerlos?"
+        },
+        {
+          "say": "Te lo explico en un minuto.",
+          "cap": "Te lo explico en 1 minuto"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "C",
+          "bottom": "Do",
+          "note": "C"
+        },
+        {
+          "top": "D",
+          "bottom": "Re",
+          "note": "D"
+        },
+        {
+          "top": "E",
+          "bottom": "Mi",
+          "note": "E"
+        },
+        {
+          "top": "F",
+          "bottom": "Fa",
+          "note": "F"
+        },
+        {
+          "top": "G",
+          "bottom": "Sol",
+          "note": "G"
+        },
+        {
+          "top": "A",
+          "bottom": "La",
+          "note": "A"
+        },
+        {
+          "top": "B",
+          "bottom": "Si",
+          "note": "B"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Primero: cada letra es una nota.",
+          "cap": "Cada letra es una nota",
+          "item": -1
+        },
+        {
+          "say": "Ce, [Do].",
+          "cap": "C = Do",
+          "item": 0
+        },
+        {
+          "say": "De, [Re].",
+          "cap": "D = Re",
+          "item": 1
+        },
+        {
+          "say": "E, [Mi].",
+          "cap": "E = Mi",
+          "item": 2
+        },
+        {
+          "say": "Efe, [Fa].",
+          "cap": "F = Fa",
+          "item": 3
+        },
+        {
+          "say": "Je, [Sol].",
+          "cap": "G = Sol",
+          "item": 4
+        },
+        {
+          "say": "A, [La].",
+          "cap": "A = La",
+          "item": 5
+        },
+        {
+          "say": "Be, [Si].",
+          "cap": "B = Si",
+          "item": 6
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "C",
+      "name": "Do mayor",
+      "segs": [
+        {
+          "say": "Una letra sola es un acorde mayor: C es {C}.",
+          "cap": "Letra sola = acorde mayor"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "Cm",
+      "name": "Do menor",
+      "compare_to": "C",
+      "segs": [
+        {
+          "say": "Si le agregás una eme minúscula, es menor: {Cm}.",
+          "cap": "m minúscula = menor",
+          "show": "compare"
+        },
+        {
+          "say": "El [Mi] baja medio tono.",
+          "cap": "El Mi baja ½ tono → Mi♭",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "C7",
+      "name": "Do séptima",
+      "compare_to": "C",
+      "segs": [
+        {
+          "say": "Un siete suma la séptima menor: {C7}.",
+          "cap": "7 = suma la 7ª menor",
+          "show": "compare"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "Cmaj7",
+      "name": "Do séptima mayor",
+      "compare_to": "C",
+      "segs": [
+        {
+          "say": "Si ves eme, a, jota y un siete, la séptima es mayor: {Cmaj7}.",
+          "cap": "maj7 = suma la 7ª mayor",
+          "show": "compare"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "Cm7",
+      "name": "Do menor séptima",
+      "compare_to": "C",
+      "segs": [
+        {
+          "say": "Y eme siete junta las dos cosas: {Cm7}.",
+          "cap": "m7 = menor + 7ª menor",
+          "show": "compare"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "C",
+          "text": "Do mayor"
+        },
+        {
+          "symbol": "Cm",
+          "text": "Do menor"
+        },
+        {
+          "symbol": "C7",
+          "text": "Do séptima"
+        },
+        {
+          "symbol": "Cmaj7",
+          "text": "Do séptima mayor"
+        },
+        {
+          "symbol": "Cm7",
+          "text": "Do menor séptima"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen.",
+          "cap": "Resumen"
+        },
+        {
+          "say": "{C}.",
+          "cap": "C → Do mayor",
+          "row": 0
+        },
+        {
+          "say": "{Cm}.",
+          "cap": "Cm → Do menor",
+          "row": 1
+        },
+        {
+          "say": "{C7}.",
+          "cap": "C7 → Do séptima",
+          "row": 2
+        },
+        {
+          "say": "{Cmaj7}.",
+          "cap": "Cmaj7 → Do séptima mayor",
+          "row": 3
+        },
+        {
+          "say": "{Cm7}.",
+          "cap": "Cm7 → Do menor séptima",
+          "row": 4
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "Cdim · Csus4",
+      "segs": [
+        {
+          "say": "Próximamente: acordes disminuidos y suspendidos. Seguinos para no perdértelo.",
+          "cap": "Próximamente: dim y sus\nSeguinos para no perdértelo"
+        }
+      ]
+    }
+  ]
+}

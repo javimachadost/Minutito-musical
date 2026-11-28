@@ -1,0 +1,5 @@
+- Inter / Inter Display (Rasmus Andersson): SIL Open Font License 1.1 — https://github.com/rsms/inter
+- DejaVu Sans: licencia libre de Bitstream Vera / DejaVu — https://dejavu-fonts.github.io/License.html
+- Cabin Sketch (Pablo Impallari): SIL Open Font License 1.1 — https://github.com/google/fonts/tree/main/ofl/cabinsketch
+- Kalam (Indian Type Foundry): SIL Open Font License 1.1 — https://github.com/google/fonts/tree/main/ofl/kalam
+- Noto Music: SIL Open Font License 1.1 — https://github.com/google/fonts/tree/main/ofl/notomusic

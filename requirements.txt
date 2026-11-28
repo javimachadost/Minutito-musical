@@ -1,0 +1,7 @@
+# Base (el motor de voz se instala aparte: ver README)
+numpy>=1.26
+pillow>=11
+soundfile>=0.12
+anthropic>=0.40
+requests>=2.31
+imageio-ffmpeg>=0.5

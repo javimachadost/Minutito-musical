@@ -1,0 +1,177 @@
+{
+  "id": "tensiones-prohibidas",
+  "topic": "Tensiones prohibidas (notas a evitar)",
+  "label": "Armonía",
+  "ig_caption": "No todas las tensiones suenan bien 🚫🎹\n\n• Tensión = nota que agregás arriba del acorde (9ª, 11ª, 13ª)\n• Si queda medio tono arriba de una nota del acorde, choca: es una tensión prohibida o nota a evitar\n• En Cmaj7 y en G7, la 11ª choca con la tercera\n• La 9ª y la 13ª, en cambio, suenan bárbaro\n\nGuardalo para la próxima vez que armes un voicing y contame qué tensión es tu favorita.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "tensiones",
+    "jazz",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "Cmaj7(11)",
+        "G7(11)"
+      ],
+      "headline": "¿Prohibidas?",
+      "segs": [
+        {
+          "say": "¿Sabías que hay notas que no conviene agregarle a un acorde?",
+          "cap": "Hay notas que no conviene agregar"
+        },
+        {
+          "say": "Se llaman tensiones prohibidas, o notas a evitar.",
+          "cap": "Tensiones prohibidas"
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "Cmaj7(9)",
+      "name": "Con novena",
+      "compare_to": "Cmaj7",
+      "diff_color": "verde",
+      "diff_label": "tensión que suena bien",
+      "segs": [
+        {
+          "say": "Una tensión es una nota que sumás arriba del acorde: novena, oncena o trecena.",
+          "cap": "Tensión = 9ª, 11ª o 13ª",
+          "show": "compare"
+        },
+        {
+          "say": "Por ejemplo, la novena en {Cmaj7} suena bárbaro.",
+          "cap": "La 9ª en Cmaj7: suena bien",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "Cmaj7(11)",
+      "name": "Con oncena",
+      "compare_to": "Cmaj7",
+      "diff_color": "rojo",
+      "diff_label": "nota a evitar",
+      "segs": [
+        {
+          "say": "Pero si le agregás la oncena, el [Fa], escuchá lo que pasa.",
+          "cap": "Ahora la 11ª: Fa",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        },
+        {
+          "say": "El [Fa] queda medio tono arriba del [Mi], la tercera, y choca.",
+          "cap": "Fa está ½ tono sobre Mi → choca",
+          "show": "chord"
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "G7(11)",
+      "name": "Sol séptima con oncena",
+      "compare_to": "G7",
+      "diff_color": "rojo",
+      "diff_label": "nota a evitar",
+      "segs": [
+        {
+          "say": "En {G7} pasa lo mismo: la oncena, [Do], choca con el [Si].",
+          "cap": "En G7 la 11ª (Do) choca con Si",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "G7(13)",
+      "name": "Sol séptima con trecena",
+      "compare_to": "G7",
+      "diff_color": "verde",
+      "diff_label": "tensión que suena bien",
+      "segs": [
+        {
+          "say": "En cambio en {G7(13)}, el [Mi] está a un tono del [Re], y suena muy bien.",
+          "cap": "La 13ª (Mi) en G7: suena bien",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "Cmaj7(9)",
+          "text": "disponible"
+        },
+        {
+          "symbol": "Cmaj7(11)",
+          "text": "evitar"
+        },
+        {
+          "symbol": "G7(11)",
+          "text": "evitar"
+        },
+        {
+          "symbol": "G7(13)",
+          "text": "disponible"
+        }
+      ],
+      "segs": [
+        {
+          "say": "La regla rápida:",
+          "cap": "La regla rápida"
+        },
+        {
+          "say": "si la tensión queda medio tono arriba de una nota del acorde, evitala.",
+          "cap": "½ tono sobre una nota del acorde → evitar",
+          "row": 1
+        },
+        {
+          "say": "Si no, probala sin miedo.",
+          "cap": "Si no, probala sin miedo",
+          "row": 3
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "Tensiones en m7",
+      "segs": [
+        {
+          "say": "Próximamente: qué tensiones podés usar en un acorde menor séptima. Seguinos para no perdértelo.",
+          "cap": "Próximamente: tensiones en m7\nSeguinos para no perdértelo"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+name: Generar vídeos (voz B)
+
+# Genera en los servidores de GitHub los vídeos de los guiones de episodios/ con la voz B.
+# Actions → "Generar vídeos (voz B)" → Run workflow. Al terminar, descarga "videos" en Artifacts.
+on:
+  workflow_dispatch:
+    inputs:
+      guion:
+        description: "Opcional: un solo guion (p. ej. episodios/tensiones-prohibidas.json). Vacío = todos."
+        required: false
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      VOICE_ENGINE: chatterbox
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias y voz
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt chatterbox-tts "setuptools<81"
+
+      - name: Caché del modelo de voz
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-multilingual-v1
+
+      - name: Generar vídeos
+        run: |
+          mkdir -p salida
+          if [ -n "${{ inputs.guion }}" ]; then
+            python -m reels video "${{ inputs.guion }}" "salida/$(basename "${{ inputs.guion }}" .json).mp4"
+          else
+            python -m reels todos salida
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          path: salida/*.mp4
+          retention-days: 7

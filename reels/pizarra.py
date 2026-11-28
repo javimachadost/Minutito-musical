@@ -1,0 +1,447 @@
+"""Estilo visual "pizarra del profe": tiza sobre pizarra verde, trazos a mano que se dibujan solos.
+
+Elementos según el tema (campo "visual" de cada escena de acorde):
+  "teclado"    — teclado dibujado en tiza
+  "pentagrama" — el acorde escrito en el pentagrama
+  "guitarra"   — mapa del mástil (trastes 0–12) con las notas del acorde
+"""
+import os, math
+from functools import lru_cache
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
+
+from .theory import Chord, LETTERS, NATURAL, ES, ACC_SYM
+
+W, H = 1080, 1920
+FD = os.path.join(os.path.dirname(__file__), "..", "assets", "fonts")
+
+# --- paleta de tizas ---
+TIZA = (238, 236, 226); AMARILLA = (247, 214, 102); ROJA = (242, 118, 118); VERDE = (140, 222, 160)
+CELESTE = (132, 196, 245); GRIS = (170, 182, 176)
+DIFF_COLORS = {"rojo": ROJA, "verde": VERDE, None: CELESTE}
+
+TITLE, HAND, HANDR, SYMF, MUS = "CabinSketch-Bold.ttf", "Kalam-Bold.ttf", "Kalam-Regular.ttf", "DejaVuSans.ttf", "NotoMusic-Regular.ttf"
+
+@lru_cache(maxsize=None)
+def F(name, size): return ImageFont.truetype(os.path.join(FD, name), int(size))
+
+def ease(x): x = max(0.0, min(1.0, x)); return 1 - (1 - x) ** 3
+
+# ---------------- pizarra de fondo ----------------
+@lru_cache(maxsize=1)
+def board():
+    rng = np.random.default_rng(7)
+    def lowfreq(scale, amp):
+        n = rng.normal(0, 1, (H // scale + 2, W // scale + 2)).astype(np.float32)
+        im = Image.fromarray(((n * 40) + 128).clip(0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC).filter(ImageFilter.GaussianBlur(scale / 2))
+        return (np.asarray(im, np.float32) - 128) / 40 * amp
+    base = np.array([33, 47, 41], np.float32)
+    v = lowfreq(90, 5) + lowfreq(25, 2.5) + rng.normal(0, 2.2, (H, W)).astype(np.float32)
+    img = base[None, None, :] + v[:, :, None]
+    # borrones de borrador: manchas claras alargadas
+    smear = Image.new("L", (W, H), 0); sd = ImageDraw.Draw(smear)
+    for _ in range(9):
+        x, y = rng.uniform(-100, W), rng.uniform(150, H - 150); w, h = rng.uniform(300, 700), rng.uniform(60, 140)
+        sd.ellipse((x, y, x + w, y + h), fill=int(rng.uniform(10, 22)))
+    smear = np.asarray(smear.filter(ImageFilter.GaussianBlur(40)), np.float32)
+    img += smear[:, :, None] * 0.55
+    # viñeta
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    r = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H / 2) / (H * 0.75)) ** 2)
+    img *= (1 - 0.35 * np.clip(r - 0.35, 0, 1))[:, :, None]
+    im = Image.fromarray(img.clip(0, 255).astype(np.uint8))
+    # marco de madera arriba y repisa abajo
+    d = ImageDraw.Draw(im)
+    for y0, y1 in ((0, 22), (H - 46, H)):
+        d.rectangle((0, y0, W, y1), fill=(122, 84, 52))
+        for i in range(y0, y1, 3):
+            c = int(rng.uniform(-14, 14)); d.line((0, i, W, i), fill=(122 + c, 84 + c // 2, 52 + c // 3))
+    d.rectangle((0, H - 46, W, H - 42), fill=(92, 62, 38))
+    # tizas y borrador sobre la repisa
+    for x, col, wd in ((120, TIZA, 70), (205, AMARILLA, 55), (275, ROJA, 48)):
+        d.rounded_rectangle((x, H - 62, x + wd, H - 48), radius=6, fill=col)
+    d.rounded_rectangle((W - 260, H - 78, W - 110, H - 48), radius=6, fill=(70, 70, 78))
+    d.rectangle((W - 260, H - 58, W - 110, H - 48), fill=(196, 190, 176))
+    return im.convert("RGBA")
+
+@lru_cache(maxsize=1)
+def grain():
+    """Máscara de grano: la tiza no cubre del todo."""
+    rng = np.random.default_rng(3)
+    g = rng.uniform(0.84, 1.0, (H, W)).astype(np.float32)
+    holes = rng.random((H, W)) < 0.025; g[holes] *= 0.6
+    im = Image.fromarray((g * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6))
+    return im
+
+# ---------------- trazos a mano ----------------
+def _wobble(pts, seed, amp=1.6):
+    rng = np.random.default_rng(seed); out = []
+    for i, (x, y) in enumerate(pts):
+        out.append((x + rng.normal(0, amp), y + rng.normal(0, amp)))
+    return out
+
+def _line_pts(p0, p1, step=22):
+    n = max(2, int(math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / step))
+    return [(p0[0] + (p1[0] - p0[0]) * t / n, p0[1] + (p1[1] - p0[1]) * t / n) for t in range(n + 1)]
+
+def _partial(pts, prog):
+    if prog >= 1: return pts
+    if prog <= 0: return pts[:1]
+    L = [0.0]
+    for a, b in zip(pts, pts[1:]): L.append(L[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+    target = L[-1] * prog; out = [pts[0]]
+    for i in range(1, len(pts)):
+        if L[i] <= target: out.append(pts[i])
+        else:
+            a, b = pts[i - 1], pts[i]; t = (target - L[i - 1]) / max(1e-6, L[i] - L[i - 1])
+            out.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)); break
+    return out
+
+def stroke(d, pts, col, w=5, seed=0, prog=1.0, alpha=255):
+    if prog <= 0 or alpha <= 0: return
+    c = col + (int(alpha),)
+    p = _partial(_wobble(pts, seed), prog)
+    if len(p) > 1:
+        d.line(p, fill=c, width=w, joint="curve")
+        p2 = _partial(_wobble(pts, seed + 99, 1.0), prog)
+        d.line([(x + 1.2, y + 0.8) for x, y in p2], fill=col + (int(alpha * 0.45),), width=max(1, w // 2))
+
+def line(d, p0, p1, col, w=5, seed=0, prog=1.0, alpha=255):
+    stroke(d, _line_pts(p0, p1), col, w, seed, prog, alpha)
+
+def circle(d, cx, cy, rx, ry, col, w=5, seed=0, prog=1.0, alpha=255):
+    rng = np.random.default_rng(seed); a0 = rng.uniform(0, 2 * math.pi); n = 48
+    pts = [(cx + rx * (1 + 0.04 * math.sin(3 * t)) * math.cos(a0 + t), cy + ry * (1 + 0.05 * math.cos(2 * t)) * math.sin(a0 + t))
+           for t in np.linspace(0, 2 * math.pi * 1.12, n)]
+    stroke(d, pts, col, w, seed, prog, alpha)
+
+def arrow(d, p0, p1, col, w=5, seed=0, prog=1.0, alpha=255):
+    line(d, p0, p1, col, w, seed, min(1, prog / 0.8), alpha)
+    if prog > 0.8:
+        k = (prog - 0.8) / 0.2; ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
+        for s in (-1, 1):
+            a = ang + math.pi - s * 0.5
+            line(d, p1, (p1[0] + 26 * math.cos(a), p1[1] + 26 * math.sin(a)), col, w, seed + s, k, alpha)
+
+def underline(d, x0, x1, y, col, w=6, seed=0, prog=1.0, alpha=255):
+    pts = [(x0 + (x1 - x0) * t, y + 4 * math.sin(t * 7 + seed)) for t in np.linspace(0, 1, 14)]
+    stroke(d, pts, col, w, seed, prog, alpha)
+
+def hatch(layer, box, col, alpha=255, spacing=8, seed=0, solid=0.25):
+    x0, y0, x1, y1 = [int(v) for v in box]; w, h = max(1, x1 - x0), max(1, y1 - y0)
+    m = _hatch_mask(w, h, spacing, seed, solid)
+    if alpha < 255: m = m.point(lambda p: int(p * alpha / 255))
+    patch = Image.new("RGBA", (w, h), col + (0,)); patch.putalpha(m)
+    layer.alpha_composite(patch, (x0, y0))
+
+@lru_cache(maxsize=256)
+def _hatch_mask(w, h, spacing, seed, solid):
+    m = Image.new("L", (w, h), int(255 * solid)); d = ImageDraw.Draw(m); rng = np.random.default_rng(seed)
+    for t in range(-h, w + h, spacing):
+        j = rng.normal(0, 1.2)
+        d.line((t + j, h, t + h * 0.9 + j, 0), fill=255, width=3)
+    return m
+
+# ---------------- texto en tiza ----------------
+SPECIAL = {c: SYMF for c in "♭♯♪♩→←○●✓✗"}
+SPECIAL.update({c: MUS for c in "𝄫𝄪𝄞"})
+def _parts(s, font):
+    out, buf = [], ""
+    for ch in s:
+        if ch in SPECIAL and font.path.endswith(SPECIAL[ch]) is False:
+            if buf: out.append((buf, font)); buf = ""
+            out.append((ch, F(SPECIAL[ch], font.size * 0.95)))
+        else: buf += ch
+    if buf: out.append((buf, font))
+    return out
+
+_meas = ImageDraw.Draw(Image.new("L", (1, 1)))
+def tlen(s, font): return sum(_meas.textlength(t, font=f) for t, f in _parts(s, font))
+
+@lru_cache(maxsize=512)
+def _text_img(s, fname, size, col):
+    font = F(fname, size); w = int(tlen(s, font)) + 20; h = int(size * 1.5)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 10
+    sw = max(1, int(size / 40))  # trazo un poco más grueso
+    for t, f in _parts(s, font):
+        d.text((x, int(size * 0.12)), t, font=f, fill=col + (255,), stroke_width=sw, stroke_fill=col + (255,)); x += d.textlength(t, font=f)
+    sh = Image.new("RGBA", im.size, (12, 20, 16, 0)); sh.putalpha(im.getchannel("A").point(lambda p: int(p * 0.55)))
+    sh = sh.filter(ImageFilter.GaussianBlur(max(2, size / 22)))
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0)); out.alpha_composite(sh, (0, 0)); out.alpha_composite(sh, (2, 3)); out.alpha_composite(im)
+    return out
+
+def write(layer, s, fname, size, col, x, y, prog=1.0, anchor="c", alpha=255):
+    """Escribe texto con efecto de "escritura" de izquierda a derecha. anchor: c (centro) | l (izquierda)."""
+    if not s or prog <= 0 or alpha <= 0: return
+    im = _text_img(s, fname, int(size), col)
+    w = max(1, int(im.width * min(1, prog)))
+    part = im.crop((0, 0, w, im.height))
+    if alpha < 255:
+        part = part.copy(); part.putalpha(part.getchannel("A").point(lambda p: int(p * alpha / 255)))
+    x0 = x - im.width / 2 if anchor == "c" else x - 10
+    layer.alpha_composite(part, (int(x0), int(y - im.height / 2)))
+
+def fit(s, fname, size, maxw):
+    while size > 30 and tlen(s, F(fname, size)) > maxw: size -= 4
+    return size
+
+def wrap(s, font, maxw):
+    out = []
+    for para in s.split("\n"):
+        line_ = ""
+        for w_ in para.split():
+            t = (line_ + " " + w_).strip()
+            if tlen(t, font) <= maxw: line_ = t
+            else: out.append(line_); line_ = w_
+        out.append(line_)
+    return out
+
+# ---------------- elementos musicales ----------------
+def is_white(m): return m % 12 in (0, 2, 4, 5, 7, 9, 11)
+PC_NAME = {0: "Do", 1: "Do♯", 2: "Re", 3: "Mi♭", 4: "Mi", 5: "Fa", 6: "Fa♯", 7: "Sol", 8: "La♭", 9: "La", 10: "Si♭", 11: "Si"}
+
+def keyboard(layer, d, rng, box, a, diff, dcol, names, t_scene, seed=11):
+    lo, hi = rng; x0, y0, x1, y1 = box
+    whites = [m for m in range(lo, hi + 1) if is_white(m)]; wk = (x1 - x0) / len(whites); kh = y1 - y0
+    draw_p = ease(t_scene / 0.6)  # el teclado se dibuja al entrar en la escena
+    line(d, (x0, y0), (x1, y0), TIZA, 7, seed, draw_p); line(d, (x0, y1), (x1, y1), TIZA, 7, seed + 1, draw_p)
+    for i in range(len(whites) + 1):
+        line(d, (x0 + i * wk, y0), (x0 + i * wk, y1), TIZA, 5, seed + 10 + i, ease((t_scene - 0.02 * i) / 0.4))
+    for m in range(lo, hi + 1):  # teclas blancas resaltadas
+        if is_white(m) and a.get(m, 0) > 0.02:
+            i = whites.index(m); col = dcol if m in diff else AMARILLA
+            hatch(layer, (x0 + i * wk + 7, y0 + kh * 0.64, x0 + (i + 1) * wk - 7, y1 - 7), col, int(255 * a[m]), 8, m, 0.7)
+    for m in range(lo, hi + 1):  # teclas negras
+        if is_white(m) or m - 1 < lo or m + 1 > hi + 1: continue
+        i = whites.index(m - 1); cx = x0 + (i + 1) * wk; bw = wk * 0.58
+        box_ = (cx - bw / 2, y0 + 2, cx + bw / 2, y0 + kh * 0.6)
+        al = a.get(m, 0)
+        if draw_p > 0.3:
+            hatch(layer, box_, TIZA, int(235 * ease((draw_p - 0.3) / 0.5)), 6, m, 0.82)
+        if al > 0.02:
+            hatch(layer, box_, dcol if m in diff else AMARILLA, int(255 * al), 5, m + 1, 1.0)
+    # nombres de las notas debajo
+    lab = F(HAND, max(32, min(46, wk * 0.56)))
+    for m in range(lo, hi + 1):
+        al = a.get(m, 0)
+        if al < 0.02: continue
+        if is_white(m): i = whites.index(m); cx = x0 + (i + 0.5) * wk; yy = y1 + 30
+        else: i = whites.index(m - 1); cx = x0 + (i + 1) * wk; yy = y1 + 72
+        col = dcol if m in diff else AMARILLA
+        write(layer, names.get(m) or PC_NAME[m % 12], HAND, lab.size, col, cx, yy, alpha=int(255 * al))
+        if m in diff:
+            circle(d, cx, yy + 4, 50, 34, dcol, 6, m, ease(al * 1.2 - 0.2))
+
+def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21):
+    """Pentagrama en clave de sol con el acorde en redondas. notes: lista de Note (letra, alteración, midi)."""
+    x0, y0, x1, y1 = box; g = min(42, (y1 - y0) / 8.2)
+    bottom = y0 + (y1 - y0) / 2 + 2 * g  # línea de Mi4
+    draw_p = ease(t_scene / 0.6)
+    for i in range(5):
+        y = bottom - i * g
+        line(d, (x0, y), (x1, y), TIZA, 5, seed + i, ease((t_scene - 0.05 * i) / 0.5))
+    if draw_p > 0.4:
+        clef = _clef(int(g * 7.4))
+        c2 = clef.copy(); c2.putalpha(clef.getchannel("A").point(lambda p: int(p * ease((draw_p - 0.4) / 0.4))))
+        layer.alpha_composite(c2, (int(x0 + 10), int(bottom + 1.7 * g - clef.height)))
+    cx = (x0 + x1) / 2 + 40; prev_step = None; shift = False
+    # elegir la octava de escritura con menos líneas adicionales (el sonido no cambia, solo cómo se escribe)
+    def rel_of(n, k): return LETTERS.index(n.letter) + 7 * ((n.midi - n.acc) // 12 - 1 + k) - 30
+    def cost(k): return sum(max(0, -2 - rel_of(n, k)) + max(0, rel_of(n, k) - 10) for n in notes) + (0 if k == 0 else 0.5)
+    oct_shift = min((0, -1, 1, -2), key=cost) if notes else 0
+    for n in sorted(notes, key=lambda n: n.midi):
+        al = a.get(n.midi, 0)
+        if al < 0.02: continue
+        octave = (n.midi - n.acc) // 12 - 1 + oct_shift
+        step = LETTERS.index(n.letter) + 7 * octave
+        rel = step - (2 + 7 * 4)  # 0 = Mi4 (primera línea)
+        y = bottom - rel * g / 2
+        shift = (prev_step is not None and step - prev_step == 1 and not shift)
+        x = cx + (g * 1.5 if shift else 0); prev_step = step
+        col = dcol if n.midi in diff else AMARILLA
+        for ls in range(-2, rel - 1, -2) if rel <= -2 else []:  # líneas adicionales abajo
+            yy = bottom - ls * g / 2; line(d, (x - g * 1.1, yy), (x + g * 1.1, yy), TIZA, 5, seed + 50 + ls, al)
+        for ls in range(10, rel + 1, 2) if rel >= 10 else []:  # arriba
+            yy = bottom - ls * g / 2; line(d, (x - g * 1.1, yy), (x + g * 1.1, yy), TIZA, 5, seed + 60 + ls, al)
+        circle(d, x, y, g * 0.72, g * 0.5, col, 8, n.midi, ease(al))
+        if n.acc:
+            write(layer, ACC_SYM[n.acc], MUS, g * 2.2, col, x - g * 1.9, y + g * 0.1, alpha=int(255 * al))
+        if n.midi in diff:
+            write(layer, "←", SYMF, g * 1.3, col, x + g * 2.8, y, alpha=int(255 * al))
+
+# afinaciones (cuerdas al aire, de la más aguda a la más grave)
+AFINACIONES = {"guitarra": [64, 59, 55, 50, 45, 40], "bajo": [43, 38, 33, 28]}
+
+def fretboard(layer, d, box, chord_midis, root_pc, a, diff, dcol, t_scene, seed=31, frets=12, instrumento="guitarra"):
+    STRINGS = AFINACIONES[instrumento]; ns = len(STRINGS) - 1
+    x0, y0, x1, y1 = box; fw = (x1 - x0) / (frets + 0.6); sg = (y1 - y0 - 40) / 5 * (1.25 if ns < 5 else 1)
+    nut = x0 + fw * 0.6; draw_p = ease(t_scene / 0.6)
+    for i, _ in enumerate(STRINGS):
+        y = y0 + i * sg; line(d, (x0 + 10, y), (x1, y), TIZA, 3 + (i * 6 // len(STRINGS)) // 2, seed + i, draw_p)
+    line(d, (nut, y0 - 6), (nut, y0 + ns * sg + 6), TIZA, 8, seed + 20, draw_p)
+    for f in range(1, frets + 1):
+        x = nut + f * fw; line(d, (x, y0), (x, y0 + ns * sg), GRIS, 4, seed + 30 + f, ease((t_scene - 0.02 * f) / 0.5))
+    for f in (3, 5, 7, 9, 12):
+        write(layer, str(f), HAND, 30, GRIS, nut + (f - 0.5) * fw, y0 + ns * sg + 40, alpha=int(255 * draw_p))
+    pcs = {m % 12: m for m in chord_midis}
+    for si, open_ in enumerate(STRINGS):
+        for f in range(0, frets + 1):
+            pc = (open_ + f) % 12
+            if pc not in pcs: continue
+            al = a.get(pcs[pc], 0)
+            if al < 0.02: continue
+            x = nut - fw * 0.3 if f == 0 else nut + (f - 0.5) * fw; y = y0 + si * sg
+            col = dcol if pcs[pc] in diff else (AMARILLA if pc == root_pc else TIZA)
+            r = min(22, sg * 0.46)
+            d.ellipse((x - r, y - r, x + r, y + r), fill=col + (int(235 * al),))
+    leg_y = y0 + ns * sg + 88
+    write(layer, "● raíz", HAND, 30, AMARILLA, x0 + 80, leg_y, alpha=int(255 * draw_p))
+    write(layer, "● notas del acorde", HAND, 30, TIZA, x0 + 330, leg_y, alpha=int(255 * draw_p))
+
+
+# ---------------- fotograma ----------------
+def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
+    img = board().copy(); layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
+    scene_t = T - scene_start
+    gi = 0
+    for i, (st, _) in enumerate(segs_t):
+        if T >= st: gi = i
+    segs = sc["segs"]; g = segs[gi]; pg = segs[gi - 1] if gi > 0 else {}
+    seg_t = T - segs_t[gi][0]; k = ease(seg_t / 0.3)
+    ci = gi
+    while ci > 0 and not segs[ci].get("cap"): ci -= 1
+    cap, cap_t = segs[ci].get("cap", ""), T - segs_t[ci][0]
+
+    # cabecera: etiqueta + barra de progreso en tiza
+    write(layer, spec.get("label", "Música").upper(), TITLE, 40, GRIS, W / 2, 92)
+    underline(d, 70, 70 + (W - 140) * T / total, 134, AMARILLA, 5, 1)
+
+    keys, pkeys, diff = g.get("keys", []), pg.get("keys", []), g.get("diff", [])
+    a = {}
+    for m in set(keys) | set(pkeys):
+        a[m] = 1 if (m in keys and m in pkeys) else (k if m in keys else 1 - k)
+    dcol = DIFF_COLORS.get(sc.get("diff_color"), CELESTE)
+    t = sc["type"]
+
+    if t == "hook":
+        syms = sc.get("symbols", [])[:3]; n = len(syms)
+        longest = max(syms, key=len) if syms else ""
+        stacked = n > 1
+        size = fit(longest, TITLE, 150 if stacked else (130 if n > 1 else 220), 900 if stacked else (W - 120) / max(1, n) - 40)
+        pos = []
+        for i, s in enumerate(syms):
+            x, y = (W / 2 + (i - (n - 1) / 2) * 60, 260 + i * (size * 1.05)) if stacked else (60 + (W - 120) * (i + 0.5) / n, 400)
+            pos.append((x, y, tlen(s, F(TITLE, size))))
+            write(layer, s, TITLE, size, TIZA, x, y, ease((scene_t - 0.3 * i) / 0.5))
+        if sc.get("headline"):
+            hs = fit(sc["headline"], TITLE, 120, 960); hp = ease((scene_t - 0.9) / 0.6)
+            hy = max(690, (pos[-1][1] + size * 0.9) if pos else 690)
+            write(layer, sc["headline"], TITLE, hs, AMARILLA, W / 2, hy, hp)
+            hw = tlen(sc["headline"], F(TITLE, hs))
+            underline(d, W / 2 - hw / 2, W / 2 + hw / 2, hy + 80, AMARILLA, 7, 3, ease((scene_t - 1.4) / 0.5))
+        for i, (x, y, w_) in enumerate(pos):  # signos de pregunta en rojo
+            write(layer, "?", HAND, 100, ROJA, min(W - 50, x + w_ / 2 + 40), y - 50, ease((scene_t - 1.6 - 0.2 * i) / 0.3), alpha=220)
+    elif t == "chord":
+        sym = sc["symbol"]; ss = fit(sym, TITLE, 250, 960)
+        write(layer, sym, TITLE, ss, TIZA, W / 2, 330, ease(scene_t / 0.6))
+        nm = sc.get("name", "")
+        write(layer, nm, HAND, fit(nm, HAND, 64, 960), AMARILLA, W / 2, 520, ease((scene_t - 0.4) / 0.5))
+        names = {}
+        notes_by_midi = {}
+        for ch in [sc["chord"]] + ([Chord(sc["compare_to"])] if sc.get("compare_to") else []):
+            for nn in ch.all_notes:
+                names.setdefault(nn.midi, nn.es); notes_by_midi.setdefault(nn.midi, nn)
+        visual = sc.get("visual") or ["pentagrama", "teclado"]  # base: pentagrama + teclado
+        if isinstance(visual, str): visual = [visual]
+        regions = _regions(len(visual))
+        for v, box in zip(visual, regions):
+            if v == "teclado":
+                keyboard(layer, d, sc["range"], box, a, diff, dcol, names, scene_t)
+            elif v == "pentagrama":
+                staff(layer, d, box, [notes_by_midi[m] for m in set(keys) | set(pkeys) if m in notes_by_midi], a, diff, dcol, scene_t)
+            elif v in AFINACIONES:
+                fretboard(layer, d, box, list(set(keys) | set(pkeys)), sc["chord"].root.midi % 12, a, diff, dcol, scene_t, instrumento=v)
+        if diff:
+            lbl = sc.get("diff_label", "nota que cambia")
+            write(layer, "○ " + lbl, HAND, 40, dcol, W / 2, regions[-1][3] + (125 if visual[-1] in ("teclado", "guitarra", "bajo") else 80), ease(seg_t / 0.4) if not pg.get("diff") else 1)
+    elif t == "grid":
+        items = sc["items"]; li = g.get("item", -1); n = len(items); cw = min(140, 960 / n); x0 = W / 2 - cw * n / 2
+        ts = fit(max((it["top"] for it in items), key=len), TITLE, 96, cw - 10)
+        for i, it in enumerate(items):
+            cx = x0 + cw * (i + 0.5); vis = ease((scene_t - 0.12 * i) / 0.4); on = i == li
+            write(layer, it["top"], TITLE, ts, AMARILLA if on else TIZA, cx, 330, vis)
+            arrow(d, (cx, 400), (cx, 470), GRIS, 4, 40 + i, vis)
+            write(layer, it.get("bottom", ""), HAND, 46 if cw > 120 else 36, AMARILLA if on else TIZA, cx, 520, ease((scene_t - 0.12 * i - 0.3) / 0.4))
+            if on: circle(d, cx, 420, cw * 0.48, 150, AMARILLA, 5, 70 + i, k)
+        # base: pentagrama + teclado también aquí
+        from .theory import Note
+        notes = []
+        for it in items:
+            if it.get("note"):
+                L = it["note"][0]; acc = {"#": 1, "b": -1}.get(it["note"][1:], 0)
+                notes.append(Note(L, acc, 60 + NATURAL[L] + acc))
+            elif it.get("chord"):
+                notes += Chord(it["chord"]).all_notes
+        r1, r2 = _regions(2)
+        staff(layer, d, r1, [n for n in notes if n.midi in a], a, [], CELESTE, scene_t)
+        keyboard(layer, d, sc["range"], r2, a, [], CELESTE, {}, scene_t)
+    elif t == "summary":
+        rows = sc["rows"]; r = g.get("row", -1); rh = min(190, 1000 / len(rows)); y0 = 230
+        write(layer, "Resumen", TITLE, 80, AMARILLA, W / 2, y0, ease(scene_t / 0.5))
+        for i, row in enumerate(rows):
+            y = y0 + 110 + i * rh; vis = ease((scene_t - 0.25 * i) / 0.5); on = i == r
+            ss = fit(row["symbol"], TITLE, rh * 0.46, 400)
+            write(layer, row["symbol"], TITLE, ss, AMARILLA if on else TIZA, 110, y + rh * 0.4, vis, anchor="l")
+            ts = fit(row["text"], HAND, rh * 0.3, 480)
+            write(layer, row["text"], HAND, ts, AMARILLA if on else TIZA, W - 110 - tlen(row["text"], F(HAND, ts)) - 10, y + rh * 0.42, vis, anchor="l")
+            line(d, (90, y + rh * 0.86), (W - 90, y + rh * 0.86), GRIS, 2, 80 + i, vis, 150)
+            if on: arrow(d, (30, y + rh * 0.4), (95, y + rh * 0.4), AMARILLA, 5, 90 + i, k)
+    elif t == "cta":
+        if sc.get("sub"): write(layer, sc["sub"], HAND, 64, GRIS, W / 2, 460, ease(scene_t / 0.5))
+        if sc.get("headline"):
+            hs = fit(sc["headline"], TITLE, 130, 960)
+            write(layer, sc["headline"], TITLE, hs, AMARILLA, W / 2, 600, ease((scene_t - 0.3) / 0.6))
+            hw = tlen(sc["headline"], F(TITLE, hs))
+            circle(d, W / 2, 610, hw / 2 + 60, 110, TIZA, 5, 5, ease((scene_t - 0.9) / 0.7))
+        write(layer, "♪", SYMF, 110, AMARILLA, 190, 900, ease((scene_t - 1.2) / 0.3), alpha=220)
+        write(layer, "♪", SYMF, 80, TIZA, 880, 960, ease((scene_t - 1.4) / 0.3), alpha=200)
+
+    # subtítulo manuscrito
+    if cap:
+        f = F(HAND, 60); lines_ = wrap(cap, f, 920); lh = 78
+        y = 1490 - (len(lines_) - 1) * lh / 2; cp = ease(cap_t / 0.35) if ci == gi else 1
+        for ln in lines_:
+            write(layer, ln, HAND, 60, TIZA, W / 2, y, cp); y += lh
+
+    # tiza con grano + borrado al final de la escena
+    out_a = 1 - ease((T - (scene_end - 0.22)) / 0.22) if T > scene_end - 0.22 else 1
+    glow = layer.filter(ImageFilter.GaussianBlur(3)); glow.putalpha(glow.getchannel("A").point(lambda p: int(p * 0.35)))
+    al = layer.getchannel("A")
+    al = ImageChops.multiply(al, grain())
+    if out_a < 1: al = al.point(lambda p: int(p * out_a))
+    layer.putalpha(al)
+    if out_a < 1: glow.putalpha(glow.getchannel("A").point(lambda p: int(p * out_a)))
+    img.alpha_composite(glow); img.alpha_composite(layer)
+    fa = min(1, T / 0.4, (total - T) / 0.5)
+    img = img.convert("RGB")
+    if fa < 1: img = Image.blend(Image.new("RGB", (W, H), (0, 0, 0)), img, max(0, fa))
+    return img
+
+def _regions(n):
+    if n <= 1: return [(70, 760, 1010, 1150)]
+    return [(110, 640, 970, 980), (70, 1010, 1010, 1250)][:n]
+
+@lru_cache(maxsize=8)
+def _clef(h):
+    f = F(MUS, 200); bb = f.getbbox("𝄞")
+    im = Image.new("RGBA", (bb[2] + 10, bb[3] + 10), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((0, 0), "𝄞", font=f, fill=TIZA + (255,))
+    im = im.crop(im.getbbox())
+    return im.resize((max(1, int(im.width * h / im.height)), h), Image.LANCZOS)
+
+def _doodle_keys(d, scene_t):
+    """Mini teclado dibujado de adorno."""
+    x0, y0, wk = 330, 960, 60
+    p = ease((scene_t - 0.6) / 0.8)
+    line(d, (x0, y0), (x0 + 7 * wk, y0), GRIS, 3, 201, p, 170); line(d, (x0, y0 + 200), (x0 + 7 * wk, y0 + 200), GRIS, 3, 202, p, 170)
+    for i in range(8): line(d, (x0 + i * wk, y0), (x0 + i * wk, y0 + 200), GRIS, 3, 210 + i, p, 170)

@@ -1,0 +1,152 @@
+{
+  "id": "ejemplo-dim-sus",
+  "topic": "Acordes disminuidos y suspendidos",
+  "label": "Cifrado de acordes",
+  "ig_caption": "¿Cdim? ¿Csus4? Dos símbolos que asustan y son muy simples 🎹\n\n• dim = tercera menor y quinta disminuida\n• sus4 = la tercera se cambia por la cuarta\n• sus2 = la tercera se cambia por la segunda\n\nGuardalo para tu próxima partitura y contame en comentarios qué acorde te cuesta leer.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "acordes",
+    "aprendemusica",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "Cdim",
+        "Csus4",
+        "Csus2"
+      ],
+      "headline": "¿Y estos?",
+      "segs": [
+        {
+          "say": "¿Te encontrás con {Cdim} o {Csus4} en una partitura y no sabés qué tocar?",
+          "cap": "¿Cdim? ¿Csus4? ¿Qué se toca?"
+        },
+        {
+          "say": "Son más fáciles de lo que parecen.",
+          "cap": "Más fáciles de lo que parecen"
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "Cdim",
+      "name": "Do disminuido",
+      "compare_to": "Cm",
+      "segs": [
+        {
+          "say": "Dim significa disminuido. Parte del acorde menor, {Cm}.",
+          "cap": "dim = disminuido",
+          "show": "compare"
+        },
+        {
+          "say": "Y además baja la quinta medio tono.",
+          "cap": "La 5ª baja ½ tono",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "Csus4",
+      "name": "Do suspendido cuarta",
+      "compare_to": "C",
+      "segs": [
+        {
+          "say": "Sus significa suspendido: el acorde no tiene tercera.",
+          "cap": "sus = sin tercera",
+          "show": "compare"
+        },
+        {
+          "say": "En {Csus4}, la tercera se cambia por la cuarta.",
+          "cap": "sus4: 3ª → 4ª",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "Csus2",
+      "name": "Do suspendido segunda",
+      "compare_to": "C",
+      "segs": [
+        {
+          "say": "Y en {Csus2}, la tercera se cambia por la segunda.",
+          "cap": "sus2: 3ª → 2ª",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "Cdim",
+          "text": "menor + 5ª disminuida"
+        },
+        {
+          "symbol": "Csus4",
+          "text": "4ª en lugar de 3ª"
+        },
+        {
+          "symbol": "Csus2",
+          "text": "2ª en lugar de 3ª"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen.",
+          "cap": "Resumen"
+        },
+        {
+          "say": "Dim: menor con la quinta bajada.",
+          "cap": "dim → 5ª disminuida",
+          "row": 0
+        },
+        {
+          "say": "Sus cuatro: cuarta en vez de tercera.",
+          "cap": "sus4 → 4ª en vez de 3ª",
+          "row": 1
+        },
+        {
+          "say": "Sus dos: segunda en vez de tercera.",
+          "cap": "sus2 → 2ª en vez de 3ª",
+          "row": 2
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "Inversiones: C/E",
+      "segs": [
+        {
+          "say": "Próximamente: qué significa la barra en un acorde como {C/E}. Seguinos para no perdértelo.",
+          "cap": "Próximamente: la barra en C/E\nSeguinos para no perdértelo"
+        }
+      ]
+    }
+  ]
+}

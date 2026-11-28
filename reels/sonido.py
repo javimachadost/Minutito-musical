@@ -1,0 +1,139 @@
+"""Diseño sonoro jazz, sintetizado aquí mismo (sin muestras ajenas ni licencias):
+
+- intro: Rhodes con un ii–V–I (Dm9 → G13 → Cmaj9), contrabajo y escobillas
+- (opcional, desactivado) fondo de ride y escobillas: variable JAZZ_FONDO=1
+- tiza: rasgueo de tiza cuando se escribe un título o un subtítulo nuevo
+- borrador: barrido suave en cada cambio de escena
+- cierre: acorde Cmaj9 con contrabajo
+"""
+import numpy as np
+
+SR = 44100
+BPM = float(__import__("os").environ.get("JAZZ_BPM", "116"))
+BEAT = 60 / BPM
+RNG = np.random.default_rng(12)
+
+
+def _t(d): return np.arange(int(d * SR)) / SR
+def _hz(m): return 440 * 2 ** ((m - 69) / 12)
+
+def _bandnoise(d, lo, hi, seed=0):
+    rng = np.random.default_rng(seed); n = rng.normal(0, 1, int(d * SR)).astype(np.float32)
+    F = np.fft.rfft(n); f = np.fft.rfftfreq(len(n), 1 / SR)
+    F[(f < lo) | (f > hi)] = 0
+    y = np.fft.irfft(F, len(n)).astype(np.float32)
+    return y / (np.abs(y).max() + 1e-9)
+
+def _add(buf, sig, t0, gain=1.0):
+    i = int(t0 * SR)
+    if i >= len(buf) or i + len(sig) <= 0: return
+    a, b = max(0, i), min(len(buf), i + len(sig))
+    buf[a:b] += sig[a - i:b - i] * gain
+
+# ---------- instrumentos ----------
+def rhodes(m, d=2.2, vel=0.5):
+    t = _t(d); f = _hz(m)
+    idx = 1.6 * np.exp(-t * 3.5)  # índice FM que decae: ataque "campana" del Rhodes
+    y = np.sin(2 * np.pi * f * t + idx * np.sin(2 * np.pi * f * t))
+    y += 0.25 * np.sin(2 * np.pi * f * 14 * t) * np.exp(-t * 40)  # golpe del martillo
+    env = np.minimum(t / 0.004, 1) * np.exp(-t * 1.3)
+    rel = np.ones_like(t); r = int(0.3 * SR); rel[-r:] = np.linspace(1, 0, r)
+    trem = 1 + 0.12 * np.sin(2 * np.pi * 4.5 * t)
+    return (y * env * rel * trem * vel).astype(np.float32)
+
+def rhodes_chord(ms, d=2.2, vel=0.22, strum=0.012):
+    out = np.zeros(int((d + strum * len(ms)) * SR), np.float32)
+    for i, m in enumerate(ms): _add(out, rhodes(m, d, vel), i * strum)
+    return out
+
+def upright(m, d=0.9, vel=0.55):
+    t = _t(d); f = _hz(m)
+    y = np.sin(2 * np.pi * f * t) + 0.5 * np.sin(4 * np.pi * f * t) * np.exp(-t * 6) + 0.2 * np.sin(6 * np.pi * f * t) * np.exp(-t * 9)
+    env = np.minimum(t / 0.01, 1) * np.exp(-t * 3.2)
+    thump = _bandnoise(0.05, 60, 400, int(m)) * np.exp(-_t(0.05) * 80) * 0.4
+    y[:len(thump)] += thump
+    rel = np.ones_like(t); r = int(0.08 * SR); rel[-r:] = np.linspace(1, 0, r)
+    return (y * env * rel * vel).astype(np.float32)
+
+_RIDE = None
+def ride(vel=0.12):
+    global _RIDE
+    if _RIDE is None:
+        t = _t(1.4)
+        parts = sum(np.sin(2 * np.pi * f * t + RNG.uniform(0, 6)) * a for f, a in
+                    [(3150, 1), (4230, .8), (5370, .7), (6720, .5), (8100, .4), (9480, .3)])
+        hiss = _bandnoise(1.4, 6000, 14000, 5)
+        _RIDE = ((parts / 3.7 + 0.5 * hiss) * np.exp(-t * 3.2) * np.minimum(t / 0.002, 1)).astype(np.float32)
+    return _RIDE * vel
+
+def brush_slap(vel=0.12):
+    t = _t(0.18); return (_bandnoise(0.18, 1500, 7000, 9) * np.exp(-t * 28) * vel).astype(np.float32)
+
+def brush_swish(d, vel=0.05, seed=0):
+    t = _t(d); n = _bandnoise(d, 2000, 7500, seed)
+    env = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 1.5
+    return (n * env * vel).astype(np.float32)
+
+def chalk(d=0.55, vel=0.07, seed=0):
+    """Tiza en la pizarra: ráfagas cortas de ruido agudo, como letras."""
+    rng = np.random.default_rng(seed); t = _t(d)
+    n = _bandnoise(d, 1800, 6500, seed + 100)
+    gate = np.zeros_like(t); i = 0
+    while i < len(t):
+        L = int(rng.uniform(0.02, 0.07) * SR); gate[i:i + L] = rng.uniform(0.4, 1.0); i += L + int(rng.uniform(0.005, 0.03) * SR)
+    gate = np.convolve(gate, np.ones(80) / 80, mode="same")
+    fade = np.minimum(1, np.minimum(t / 0.03, (d - t) / 0.08))
+    return (n * gate * fade * vel).astype(np.float32)
+
+def eraser(d=0.35, vel=0.06, seed=0):
+    t = _t(d); n = _bandnoise(d, 300, 2500, seed + 200)
+    return (n * np.sin(np.pi * t / d) ** 2 * vel).astype(np.float32)
+
+# ---------- piezas ----------
+INTRO = 1.6  # segundos de intro antes de la primera frase
+
+def intro_sting():
+    """ii–V–I en Do: Dm9 → G13 → Cmaj9, con contrabajo y escobillas (≈1.6 s + cola)."""
+    buf = np.zeros(int(3.4 * SR), np.float32); b = 0.38
+    _add(buf, rhodes_chord([53, 57, 60, 64]), 0.0)        # Dm9 sin raíz: Fa La Do Mi
+    _add(buf, upright(38), 0.0)                            # Re
+    _add(buf, rhodes_chord([53, 59, 64, 69], 1.6), b * 2)  # G13: Fa Si Mi La
+    _add(buf, upright(43), b * 2)                          # Sol
+    _add(buf, rhodes_chord([52, 55, 59, 62], 2.6), b * 4)  # Cmaj9: Mi Sol Si Re
+    _add(buf, upright(36, 1.4), b * 4)                     # Do
+    for k in range(5):
+        _add(buf, ride(0.10), k * b)
+        if k % 2: _add(buf, brush_slap(0.10), k * b)
+    _add(buf, brush_swish(b * 4, 0.05, 1), 0)
+    return buf
+
+def outro_sting():
+    buf = np.zeros(int(3.0 * SR), np.float32)
+    _add(buf, rhodes_chord([52, 55, 59, 62, 67], 2.6, 0.2), 0)
+    _add(buf, upright(36, 1.6), 0)
+    _add(buf, ride(0.14), 0)
+    return buf
+
+def bed(total, seed=3):
+    """Ride + escobillas con swing, sin alturas definidas."""
+    buf = np.zeros(int(total * SR), np.float32); t = 0.0; k = 0
+    sw = BEAT * 2 / 3  # corchea swing
+    while t < total:
+        _add(buf, ride(0.075), t)                          # 1, 2, 3, 4
+        if k % 2 == 1:
+            _add(buf, ride(0.045), t + sw)                 # "da" del ding-da-ding
+            _add(buf, brush_slap(0.05), t)                 # 2 y 4
+        if k % 4 == 0:
+            _add(buf, brush_swish(BEAT * 4, 0.022, seed + k), t)
+        t += BEAT; k += 1
+    return buf
+
+def ducking(total, voice_spans, chord_spans, soft_spans):
+    """Envolvente del colchón: 0 con acordes de ejemplo, 0.25 con acordes suaves, 0.55 bajo la voz, 1 en silencio."""
+    n = int(total * SR); env = np.ones(n, np.float32)
+    def setv(spans, v, pad=0.12):
+        for a, b in spans:
+            i, j = max(0, int((a - pad) * SR)), min(n, int((b + pad) * SR)); env[i:j] = np.minimum(env[i:j], v)
+    setv(voice_spans, 0.55); setv(soft_spans, 0.25); setv(chord_spans, 0.0, 0.2)
+    k = int(0.08 * SR); env = np.convolve(env, np.ones(k) / k, mode="same").astype(np.float32)
+    return env

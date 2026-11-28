@@ -1,0 +1,44 @@
+name: Probar voz
+
+# Genera un audio corto con la voz de los Reels para probar ajustes.
+# Actions → "Probar voz" → Run workflow. Al terminar, descarga "prueba-voz" en la sección Artifacts.
+on:
+  workflow_dispatch:
+    inputs:
+      texto:
+        description: "Texto a leer (las notas entre corchetes)"
+        default: "Hola, músicos. Hoy vemos el acorde de [Do] menor: [Do], [Mi] bemol y [Sol]. Fácil, ¿verdad?"
+      exageracion:
+        description: "Expresividad 0.25–1.0 (0.5 = la elegida)"
+        default: "0.5"
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VOICE_ENGINE: chatterbox
+      VOICE_EXAGGERATION: ${{ inputs.exageracion }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-multilingual-v1
+      - run: pip install -q chatterbox-tts soundfile numpy "setuptools<81"
+      - name: Generar audio
+        env:
+          TEXTO: ${{ inputs.texto }}
+        run: |
+          python - <<'PY'
+          import os, soundfile as sf
+          from reels.voice import speak, SR_OUT
+          sf.write("prueba-voz.wav", speak(os.environ["TEXTO"]), SR_OUT)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prueba-voz
+          path: prueba-voz.wav

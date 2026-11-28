@@ -1,0 +1,75 @@
+# Formato del guion de un Reel
+
+Un guion es un JSON con esta forma:
+
+```json
+{
+  "id": "2026-11-28-acordes-disminuidos",
+  "topic": "Acordes disminuidos",
+  "label": "Armonía",                     // sección del canal, arriba del vídeo (máx. 28 caracteres): Armonía, Teoría, Lectura, Guitarra, Estilos…
+  "ig_caption": "Texto del post de Instagram (sin hashtags). Puede tener saltos de línea y viñetas •.",
+  "hashtags": ["teoriamusical", "acordes"],  // sin '#', máximo 8
+  "scenes": [ ... ]
+}
+```
+
+## Escenas (en este orden: `hook` primero, `cta` al final)
+
+**hook**: gancho de 2–4 s.
+```json
+{"type": "hook", "symbols": ["Cdim", "Csus4"], "headline": "¿Y estos?",
+ "segs": [{"say": "...", "cap": "..."}]}
+```
+
+**chord**: explica un acorde sobre el teclado.
+```json
+{"type": "chord", "symbol": "Cdim", "name": "Do disminuido", "compare_to": "Cm",
+ "segs": [
+   {"say": "...", "cap": "...", "show": "compare"},  // teclado con el acorde de comparación
+   {"say": "...", "cap": "...", "show": "chord"},    // teclado con el acorde; lo distinto en otro color
+   {"notes": true},                                  // el sistema dice y escribe las notas
+   {"play": true}                                    // suena el acorde (1,9 s, sin voz)
+ ]}
+```
+- `visual` (opcional): qué se dibuja en la pizarra. **Por defecto, pentagrama + teclado** (no hace falta ponerlo).
+  El mástil de un instrumento (`"guitarra"`, 6 cuerdas, o `"bajo"`, 4 cuerdas) SOLO se usa cuando el contenido
+  no es teoría pura sino su aplicación a ese instrumento (cómo tocarlo en la guitarra o en el bajo), y el tema o sus
+  indicaciones en temas.txt lo dicen. Ejemplo: `["pentagrama", "guitarra"]`. Si el tema es teoría general, no lo uses.
+- `diff_color` (opcional): `"rojo"` para notas a evitar o errores, `"verde"` para lo que suena bien; por defecto celeste.
+  `diff_label`: el texto de la leyenda (por defecto "nota que cambia").
+- `show` puede ser `none` (pizarra vacía), `compare` o `chord`.
+- `compare_to` es opcional. Las notas que cambian respecto a él salen en turquesa.
+- Las notas NUNCA se escriben a mano: `{"notes": true}` las calcula el sistema a partir del cifrado.
+
+**grid**: una fila de símbolos que se iluminan uno a uno (por ejemplo, letras → notas o grados).
+```json
+{"type": "grid", "items": [{"top": "C", "bottom": "Do", "note": "C"}, {"top": "Dm", "bottom": "ii", "chord": "Dm"}],
+ "segs": [{"say": "...", "cap": "...", "item": -1}, {"say": "...", "cap": "...", "item": 0}]}
+```
+
+**summary**: tabla resumen. Cada fila se ilumina y su acorde suena bajito.
+```json
+{"type": "summary", "rows": [{"symbol": "Cdim", "text": "menor + 5ª disminuida"}],
+ "segs": [{"say": "Resumen.", "cap": "Resumen"}, {"say": "...", "cap": "...", "row": 0}]}
+```
+
+**cta**: cierre con el tema de mañana.
+```json
+{"type": "cta", "sub": "Mañana", "headline": "Inversiones: C/E",
+ "segs": [{"say": "...", "cap": "..."}]}
+```
+
+## Reglas del texto hablado (`say`)
+
+- **Los acordes se escriben SIEMPRE entre llaves con su cifrado: `{Cmaj7}`, `{G7}`, `{Cm}`, `{C/E}`, `{G7(13)}`.**
+  El sistema los convierte en el nombre que se dice en español: «Do séptima mayor», «Sol séptima», «Do menor»,
+  «Do mayor con bajo en Mi», «Sol séptima con trecena». Nunca leas un acorde con la letra («ce siete», «ge siete»): está mal.
+  Solo se nombran las letras cuando el tema es justamente el cifrado («la letra C es [Do]»). Al decir la letra G,
+  escríbela «Je» (suena con jota); las demás: Ce, De, E, Efe, A, Be.
+- Los nombres de notas van entre corchetes para que se pronuncien bien: `[Do]`, `[Re]`, `[Mi]`, `[Fa]`, `[Sol]`, `[La]`, `[Si]`.
+  Alteraciones con palabra: `[Mi] bemol`, `[Fa] sostenido`.
+- Frases cortas (máx. ~15 palabras). Todo el vídeo: 110–190 palabras habladas (45–70 s).
+
+## Subtítulos (`cap`)
+
+- Máximo 45 caracteres. Aquí sí se usa el cifrado escrito (Cm7) y los símbolos ♭ ♯ ª ½ →.

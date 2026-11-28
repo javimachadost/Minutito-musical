@@ -1,0 +1,373 @@
+"""Convierte un guion (JSON) en un Reel vertical 1080x1920 con voz, acordes sonando y subtítulos.
+
+Formato del guion: ver reels/schema.md.
+"""
+import os, subprocess, json, shutil
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+import soundfile as sf
+
+from .theory import Chord, diff_notes, NATURAL, ES, expand_say
+from . import voice
+
+W, H, FPS, SR = 1080, 1920, 30, 44100
+
+def _ffmpeg():
+    exe = os.environ.get("FFMPEG") or shutil.which("ffmpeg")
+    if exe: return exe
+    import imageio_ffmpeg  # pip install imageio-ffmpeg (trae ffmpeg incluido)
+    return imageio_ffmpeg.get_ffmpeg_exe()
+FFMPEG = _ffmpeg()
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+FD = os.path.join(ROOT, "assets", "fonts")
+
+BG = (14, 16, 22); FG = (240, 238, 232); MUTED = (140, 146, 160)
+ACC = (245, 197, 66); DIFF = (64, 200, 190); WHITEK = (236, 234, 228); BLACKK = (28, 30, 36)
+
+_fc = {}
+def F(name, size):
+    k = (name, size)
+    if k not in _fc: _fc[k] = ImageFont.truetype(os.path.join(FD, name), size)
+    return _fc[k]
+BLACK, SEMI, BOLD, DJ = "InterDisplay-Black.otf", "Inter-SemiBold.otf", "Inter-Bold.otf", "DejaVuSans-Bold.ttf"
+
+PC_NAME = {0: "Do", 1: "Do♯", 2: "Re", 3: "Mi♭", 4: "Mi", 5: "Fa", 6: "Fa♯", 7: "Sol", 8: "La♭", 9: "La", 10: "Si♭", 11: "Si"}
+
+# ---------------- texto con símbolos (♭ ♯ 𝄫 no existen en Inter) ----------------
+SPECIAL = set("♭♯𝄫𝄪")
+def parts(s, font):
+    out, buf = [], ""
+    for ch in s:
+        if ch in SPECIAL:
+            if buf: out.append((buf, font)); buf = ""
+            out.append((ch, F(DJ, int(font.size * 0.95))))
+        else: buf += ch
+    if buf: out.append((buf, font))
+    return out
+def tlen(d, s, font): return sum(d.textlength(t, font=f) for t, f in parts(s, font))
+def rtext(d, xy, s, font, fill):
+    x, y = xy
+    for t, f in parts(s, font):
+        d.text((x, y), t, font=f, fill=fill); x += d.textlength(t, font=f)
+def ctext(d, y, s, font, fill, x=W / 2):
+    rtext(d, (x - tlen(d, s, font) / 2, y), s, font, fill)
+def fit_font(d, s, name, size, maxw):
+    while size > 40 and tlen(d, s, F(name, size)) > maxw: size -= 6
+    return F(name, size)
+def mix(a, b, t): return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
+def ease(x): x = max(0, min(1, x)); return 1 - (1 - x) ** 3
+
+def wrap(d, s, font, maxw):
+    out = []
+    for para in s.split("\n"):
+        line = ""
+        for w in para.split():
+            t = (line + " " + w).strip()
+            if tlen(d, t, font) <= maxw: line = t
+            else: out.append(line); line = w
+        out.append(line)
+    return out
+
+# ---------------- síntesis de piano ----------------
+def note_audio(m, dur, vel):
+    f = 440 * 2 ** ((m - 69) / 12); t = np.arange(int(dur * SR)) / SR
+    env = np.minimum(t / 0.006, 1) * np.exp(-t * 1.6)
+    s = sum(a * np.sin(2 * np.pi * f * h * t) * np.exp(-t * (h - 1) * 1.2)
+            for h, a in [(1, 1), (2, .45), (3, .22), (4, .12), (5, .06)])
+    rel = np.ones_like(t); r = int(0.25 * SR); rel[-r:] = np.linspace(1, 0, r)
+    return (s * env * rel * vel).astype(np.float32)
+def chord_audio(ms, dur, vel=0.32, strum=0.018):
+    out = np.zeros(int((dur + strum * len(ms)) * SR), np.float32)
+    for i, m in enumerate(ms):
+        n = note_audio(m, dur, vel / max(1, len(ms) / 4)); o = int(i * strum * SR); out[o:o + len(n)] += n
+    return out
+
+# ---------------- compilar el guion ----------------
+def compile_spec(spec):
+    """Resuelve acordes, notas a decir, teclas y sonidos. Devuelve escenas listas para dibujar."""
+    spec = json.loads(json.dumps(spec))
+    for sc in spec["scenes"]:  # {Cmaj7} -> "[Do] séptima mayor"
+        for g in sc["segs"]:
+            if "say" in g and g["say"]: g["say"] = expand_say(g["say"])
+    scenes = []
+    for sc in spec["scenes"]:
+        t = sc["type"]; out = dict(sc); segs = []
+        if t == "chord":
+            ch = Chord(sc["symbol"]); cmp_ = Chord(sc["compare_to"]) if sc.get("compare_to") else None
+            out["chord"] = ch
+            for g in sc["segs"]:
+                r = {}
+                if g.get("notes"):
+                    r.update(say=ch.say_notes(), cap=ch.cap_notes(), keys=ch.midi,
+                             diff=diff_notes(ch, cmp_) if cmp_ else [])
+                else:
+                    show = g.get("show", "none")
+                    if show == "chord": r.update(keys=ch.midi, diff=diff_notes(ch, cmp_) if cmp_ else [])
+                    elif show == "compare" and cmp_: r.update(keys=cmp_.midi)
+                    if g.get("play"):
+                        p = Chord(g["play"]) if isinstance(g["play"], str) else ch
+                        r.update(sound=p.midi)
+                        if "keys" not in r: r.update(keys=p.midi, diff=diff_notes(p, cmp_) if cmp_ and p is ch else [])
+                    if "say" in g: r.update(say=g["say"], cap=g.get("cap", ""))
+                segs.append(r)
+            allk = ch.midi + (cmp_.midi if cmp_ else [])
+            out["range"] = kb_range(allk)
+        elif t == "grid":
+            for g in sc["segs"]:
+                r = dict(say=g.get("say"), cap=g.get("cap", ""), item=g.get("item", -1))
+                if r["item"] >= 0:
+                    it = sc["items"][r["item"]]
+                    if it.get("chord"): r["keys"] = Chord(it["chord"]).midi
+                    elif it.get("note"): r["keys"] = [60 + NATURAL[it["note"][0]] + {"#": 1, "b": -1}.get(it["note"][1:], 0)]
+                if r["say"] is None: del r["say"]
+                segs.append(r)
+            ks = [k for g in segs for k in g.get("keys", [])]
+            out["range"] = kb_range(ks or [60])
+        elif t == "summary":
+            for g in sc["segs"]:
+                r = dict(say=g["say"], cap=g.get("cap", ""), row=g.get("row", -1))
+                if r["row"] >= 0: r["under"] = Chord(sc["rows"][r["row"]]["symbol"]).midi
+                segs.append(r)
+        else:  # hook, cta
+            for g in sc["segs"]:
+                segs.append(dict(say=g["say"], cap=g.get("cap", "")))
+            out["range"] = (60, 76)
+        for r in segs:
+            r.setdefault("keys", []); r.setdefault("diff", [])
+        out["segs"] = segs
+        scenes.append(out)
+    return scenes
+
+def kb_range(ms):
+    lo = min(ms) - (min(ms) % 12)
+    if min(ms) % 12 >= 5:  # raíz alta (Fa, Sol, La, Si): empezar un poco antes en vez de en el Do
+        lo = min(ms) - 2
+        while not is_white(lo): lo -= 1
+    hi = max(max(ms) + 2, lo + 16)
+    while hi % 12 not in (0, 2, 4, 5, 7, 9, 11): hi += 1
+    return lo, hi
+
+# ---------------- dibujo ----------------
+KB_X0, KB_Y0, KB_W, KB_H = 60, 880, 960, 400
+def is_white(m): return m % 12 in (0, 2, 4, 5, 7, 9, 11)
+
+def draw_keyboard(d, rng, a, diff, dcol=DIFF):
+    lo, hi = rng
+    whites = [m for m in range(lo, hi + 1) if is_white(m)]; wk = KB_W / len(whites)
+    fk = F(BOLD, max(20, min(32, int(wk * 0.36)))); fkb = F(BOLD, max(16, min(24, int(wk * 0.27))))
+    def rect(m):
+        if is_white(m):
+            i = whites.index(m); return (KB_X0 + i * wk, KB_Y0, KB_X0 + (i + 1) * wk, KB_Y0 + KB_H)
+        i = whites.index(m - 1); cx = KB_X0 + (i + 1) * wk; bw = wk * 0.6
+        return (cx - bw / 2, KB_Y0, cx + bw / 2, KB_Y0 + KB_H * 0.62)
+    for black in (False, True):
+        for m in range(lo, hi + 1):
+            if is_white(m) == black: continue
+            if black and m - 1 < lo: continue
+            x0, y0, x1, y1 = rect(m)
+            base = WHITEK if not black else BLACKK
+            al = a.get(m, 0); col = mix(base, dcol if m in diff else ACC, al)
+            d.rounded_rectangle((x0 + 3, y0, x1 - 3, y1), radius=8 if black else 10, fill=col)
+            if al > 0.05:
+                lab = a.get(("name", m)) or PC_NAME[m % 12]; f = fkb if black else fk
+                rtext(d, ((x0 + x1) / 2 - tlen(d, lab, f) / 2, y1 - (46 if black else 56)), lab, f, mix(base, BG, al))
+
+def draw_caption(d, s, a):
+    if not s: return
+    f = F(BOLD, 54); lines = wrap(d, s, f, 900); lh = 72
+    y = 1430 - (len(lines) - 1) * lh / 2
+    for ln in lines:
+        tw = tlen(d, ln, f)
+        d.rounded_rectangle((W / 2 - tw / 2 - 26, y - 10, W / 2 + tw / 2 + 26, y + lh - 6), radius=16, fill=mix(BG, (34, 37, 46), a))
+        rtext(d, (W / 2 - tw / 2, y), ln, f, mix(BG, FG, a)); y += lh + 6
+
+_symc = {}
+def sym_image(sym, size, maxw=980):
+    k = (sym, size, maxw)
+    if k in _symc: return _symc[k]
+    dd = ImageDraw.Draw(Image.new("L", (1, 1)))
+    while True:
+        f = F(BLACK, size); w = tlen(dd, sym, f)
+        if w <= maxw or size < 60: break
+        size -= 10
+    im = Image.new("RGBA", (int(w) + 40, int(size * 1.4)), (0, 0, 0, 0))
+    rtext(ImageDraw.Draw(im), (20, 0), sym, f, FG + (255,))
+    im = im.crop(im.getbbox()); _symc[k] = im
+    return im
+
+def paste_sym(img, sym, size, cx, cy, a, color=None, maxw=980):
+    im = sym_image(sym, size, maxw)
+    s_ = 0.86 + 0.14 * a; im2 = im.resize((max(1, int(im.width * s_)), max(1, int(im.height * s_))))
+    if color:
+        solid = Image.new("RGBA", im2.size, color + (255,)); solid.putalpha(im2.getchannel("A")); im2 = solid
+    im2.putalpha(im2.getchannel("A").point(lambda p: int(p * a)))
+    img.paste(im2, (int(cx - im2.width / 2), int(cy - im2.height / 2)), im2)
+
+def draw_frame(spec, sc, segs_t, T, scene_start, total):
+    img = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, W, 8), fill=(30, 33, 42)); d.rectangle((0, 0, int(W * T / total), 8), fill=ACC)
+    ctext(d, 110, spec.get("label", "TEORÍA MUSICAL").upper(), F(BOLD, 34), MUTED)
+    scene_t = T - scene_start; sa = ease(scene_t / 0.3)
+    gi = 0
+    for i, (st, _) in enumerate(segs_t):
+        if T >= st: gi = i
+    segs = sc["segs"]; g = segs[gi]; pg = segs[gi - 1] if gi > 0 else {}
+    seg_t = T - segs_t[gi][0]; k = ease(seg_t / 0.25)
+    ci = gi
+    while ci > 0 and not segs[ci].get("cap"): ci -= 1
+    cap, cap_t = segs[ci].get("cap", ""), T - segs_t[ci][0]
+
+    keys, pkeys, diff = g.get("keys", []), pg.get("keys", []), g.get("diff", [])
+    a = {}
+    for m in set(keys) | set(pkeys):
+        a[m] = 1 if (m in keys and m in pkeys) else (k if m in keys else 1 - k)
+
+    t = sc["type"]
+    dcol = {"rojo": (235, 87, 87), "verde": (90, 205, 120)}.get(sc.get("diff_color"), DIFF)
+    if t == "hook":
+        syms = sc.get("symbols", [])[:3]; n = len(syms)
+        size = 150 if n > 1 else 260; maxw = W / (n + 0.6) - 40
+        while size > 60 and any(tlen(d, s, F(BLACK, size)) > maxw for s in syms): size -= 6
+        for i, s in enumerate(syms):
+            ai = ease((scene_t - i * 0.25) / 0.35)
+            x = W * (i + 1) / (n + 1)
+            paste_sym(img, s, size, x, 430, ai)
+        if sc.get("headline"):
+            f = fit_font(d, sc["headline"], BLACK, 110, 980)
+            ctext(d, 640, sc["headline"], f, mix(BG, ACC, ease((scene_t - 0.9) / 0.4)))
+        draw_keyboard(d, sc["range"], {}, [])
+    elif t == "chord":
+        paste_sym(img, sc["symbol"], 300, W / 2, 470, sa)
+        ctext(d, 680, sc.get("name", ""), fit_font(d, sc.get("name", ""), SEMI, 64, 980), mix(BG, ACC, ease((scene_t - 0.2) / 0.3)))
+        names = {("name", n.midi): n.es for n in sc["chord"].all_notes}
+        if sc.get("compare_to"):
+            names.update({("name", n.midi): n.es for n in Chord(sc["compare_to"]).all_notes if ("name", n.midi) not in names})
+        a.update(names)
+        draw_keyboard(d, sc["range"], a, diff, dcol)
+        if diff:
+            pd = pg.get("diff", [])
+            ctext(d, 1305, "■ " + sc.get("diff_label", "nota que cambia"), F(SEMI, 34), mix(BG, dcol, 1 if pd else ease(seg_t / 0.3)))
+    elif t == "grid":
+        items = sc["items"]; li = g.get("item", -1); pli = pg.get("item", -9)
+        n = len(items); cw = min(150, 980 / n); x0 = W / 2 - cw * n / 2
+        ft = fit_font(d, max((it["top"] for it in items), key=len), BLACK, 92, cw - 12); fb = F(SEMI, 40 if cw > 120 else 32)
+        for i, it in enumerate(items):
+            cx = x0 + cw * (i + 0.5); al = k if i == li else (1 - k if i == pli else 0)
+            vis = ease((scene_t - 0.05 * i) / 0.3)
+            if al > 0: d.rounded_rectangle((cx - cw / 2 + 8, 330, cx + cw / 2 - 8, 640), radius=22, fill=mix(BG, (40, 36, 22), al))
+            ctext(d, 360, it["top"], ft, mix(BG, mix(FG, ACC, al), vis), cx)
+            ctext(d, 520, "↓", F(SEMI, 40), mix(BG, MUTED, vis), cx)
+            ctext(d, 575, it.get("bottom", ""), fb, mix(BG, mix(MUTED, FG, max(al, 0.4)), vis), cx)
+        draw_keyboard(d, sc["range"], a, [])
+    elif t == "summary":
+        rows = sc["rows"]; r = g.get("row", -1); pr = pg.get("row", -9)
+        rh = min(200, 1000 / len(rows)); y0 = 260
+        for i, row in enumerate(rows):
+            y = y0 + i * rh; vis = ease((scene_t - 0.08 * i) / 0.3)
+            al = k if i == r else (1 - k if i == pr else 0)
+            d.rounded_rectangle((90, y, W - 90, y + rh - 26), radius=24, fill=mix(BG, mix((26, 29, 37), (52, 44, 20), al), vis))
+            fs = F(BLACK, int(rh * 0.42)); rtext(d, (140, y + rh * 0.16), row["symbol"], fs, mix(BG, mix(FG, ACC, al), vis))
+            sx = 140 + tlen(d, row["symbol"], fs) + 40
+            ft = fit_font(d, row["text"], SEMI, int(rh * 0.23), W - 140 - sx)
+            tw = tlen(d, row["text"], ft)
+            rtext(d, (W - 140 - tw, y + rh * 0.29), row["text"], ft, mix(BG, mix(MUTED, FG, al), vis))
+    elif t == "cta":
+        if sc.get("sub"): ctext(d, 520, sc["sub"], F(SEMI, 64), mix(BG, MUTED, sa))
+        if sc.get("headline"):
+            ctext(d, 620, sc["headline"], fit_font(d, sc["headline"], BLACK, 140, 980), mix(BG, ACC, ease((scene_t - 0.2) / 0.4)))
+        draw_keyboard(d, sc["range"], {}, [])
+    draw_caption(d, cap, ease(cap_t / 0.2) if ci == gi else 1)
+    fa = min(1, T / 0.4, (total - T) / 0.5)
+    if fa < 1: img = Image.blend(Image.new("RGB", (W, H), (0, 0, 0)), img, max(0, fa))
+    return img
+
+# ---------------- timeline + render ----------------
+STYLE = os.environ.get("REEL_STYLE", "pizarra")  # "pizarra" (por defecto) o "minimal"
+
+def frame(spec, sc, s, T, total):
+    if (spec.get("estilo") or STYLE) == "pizarra":
+        from . import pizarra
+        return pizarra.draw_frame(spec, sc, s["segs"], T, s["start"], s["end"], total)
+    return draw_frame(spec, sc, s["segs"], T, s["start"], total)
+
+def build(spec, out_path, workdir, preview_times=None):
+    os.makedirs(workdir, exist_ok=True)
+    scenes = compile_spec(spec)
+    cache = os.path.join(workdir, "voice_cache")
+    from . import sonido
+    jazz = os.environ.get("REEL_JAZZ", "1") == "1"
+    clips, tl, t = {}, [], (sonido.INTRO if jazz else 0.0)
+    for si, sc in enumerate(scenes):
+        st, segs_t = (0.0 if si == 0 else t), []
+        for gi, g in enumerate(sc["segs"]):
+            if g.get("say"):
+                clips[(si, gi)] = voice.speak(g["say"], cache); dur = len(clips[(si, gi)]) / SR + 0.28
+            elif g.get("sound"): dur = 1.9
+            else: dur = 1.2
+            segs_t.append((t, dur)); t += dur
+        t += 0.25; tl.append(dict(start=st, end=t, segs=segs_t))
+    total = t + (1.8 if jazz else 0.6); tl[-1]["end"] = total
+
+    if preview_times:
+        paths = []
+        for pt in preview_times:
+            for si, s in enumerate(tl):
+                if s["start"] <= pt < s["end"]:
+                    p = os.path.join(workdir, f"preview_{pt:05.1f}.png")
+                    frame(spec, scenes[si], s, pt, total).save(p); paths.append(p)
+        return dict(total=total, previews=paths)
+
+    aud = np.zeros(int((total + 3) * SR), np.float32)
+    for si, sc in enumerate(scenes):
+        for gi, g in enumerate(sc["segs"]):
+            st, du = tl[si]["segs"][gi]
+            if (si, gi) in clips:
+                c = clips[(si, gi)]; o = int((st + 0.08) * SR); aud[o:o + len(c)] += c
+            if g.get("sound"):
+                c = chord_audio(g["sound"], 1.9); o = int(st * SR); aud[o:o + len(c)] += c
+            if g.get("under"):
+                c = chord_audio(g["under"], du + 0.4, vel=0.14); o = int(st * SR); aud[o:o + len(c)] += c
+    if jazz:
+        voice_sp, chord_sp, soft_sp = [], [], []
+        for si, sc in enumerate(scenes):
+            prev_cap = None
+            for gi, g in enumerate(sc["segs"]):
+                st, du = tl[si]["segs"][gi]
+                if (si, gi) in clips: voice_sp.append((st + 0.08, st + 0.08 + len(clips[(si, gi)]) / SR))
+                if g.get("sound"): chord_sp.append((st, st + 2.1))
+                if g.get("under"): soft_sp.append((st, st + du + 0.4))
+                if g.get("cap") and g["cap"] != prev_cap:  # se escribe un subtítulo nuevo: tiza
+                    sonido._add(aud, sonido.chalk(0.5, 0.05, si * 31 + gi), st); prev_cap = g["cap"]
+            sonido._add(aud, sonido.chalk(0.6, 0.06, si * 7), tl[si]["start"] + (0.0 if si else 0.2))  # título
+            if si < len(scenes) - 1:
+                sonido._add(aud, sonido.eraser(0.35, 0.05, si), tl[si]["end"] - 0.3)
+        if os.environ.get("JAZZ_FONDO", "0") == "1":  # fondo de ride/escobillas: desactivado por defecto
+            bedv = sonido.bed(total) * sonido.ducking(total, voice_sp, chord_sp, soft_sp)
+            aud[:len(bedv)] += bedv
+        sonido._add(aud, sonido.intro_sting(), 0.0, 0.33)
+        last_voice = max(b for a, b in voice_sp) if voice_sp else total - 2
+        sonido._add(aud, sonido.outro_sting(), last_voice + 0.25, 0.33)
+    aud = aud[:int(total * SR)]; aud = aud / max(1, np.max(np.abs(aud)) / 0.95)
+    if jazz:  # final suave
+        f = int(0.6 * SR); aud[-f:] *= np.linspace(1, 0, f)
+    wav = os.path.join(workdir, "audio.wav"); sf.write(wav, aud, SR)
+
+    files, fi = [], 0
+    for si, s in enumerate(tl):
+        n_end = round(s["end"] * FPS); fn = os.path.join(workdir, f"scene{si:02d}.mp4"); tmp = fn + ".tmp.mp4"
+        p = subprocess.Popen([FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                              "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                              "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
+        for j in range(fi, n_end):
+            T = j / FPS
+            p.stdin.write(frame(spec, scenes[si], s, T, total).tobytes())
+        p.stdin.close()
+        if p.wait() != 0: raise RuntimeError(f"ffmpeg falló en la escena {si}")
+        os.replace(tmp, fn); files.append(fn); fi = n_end
+    lst = os.path.join(workdir, "list.txt")
+    open(lst, "w").write("".join(f"file '{os.path.abspath(f)}'\n" for f in files))
+    noaud = os.path.join(workdir, "video_noaudio.mp4")
+    subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", noaud], check=True)
+    subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", noaud, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out_path], check=True)
+    return dict(total=total, path=out_path)
