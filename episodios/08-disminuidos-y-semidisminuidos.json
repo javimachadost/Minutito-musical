@@ -17,9 +17,9 @@
     {
       "type": "hook",
       "symbols": [
-        "Cdim",
-        "Cm7b5",
-        "Cdim7"
+        "Cdim · C°",
+        "Cm7b5 · Cø",
+        "Cdim7 · C°7"
       ],
       "headline": "La familia disminuida",
       "segs": [
@@ -45,7 +45,7 @@
           "show": "compare"
         },
         {
-          "say": "Si bajamos la quinta medio tono, tenemos {Cdim}: dos terceras menores.",
+          "say": "Si la quinta baja medio tono, tenemos {Cdim}: dos terceras menores.",
           "cap": "Cdim: 5ª baja ½ tono",
           "show": "chord"
         },

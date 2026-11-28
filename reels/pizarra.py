@@ -234,8 +234,9 @@ def keyboard(layer, d, rng, box, a, diff, dcol, names, t_scene, seed=11):
         if m in diff:
             circle(d, cx, yy + 4, 50, 34, dcol, 6, m, ease(al * 1.2 - 0.2))
 
-def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21):
-    """Pentagrama en clave de sol con el acorde en redondas. notes: lista de Note (letra, alteración, midi)."""
+def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False):
+    """Pentagrama en clave de sol con el acorde en redondas. notes: lista de Note (letra, alteración, midi).
+    melodico=True: las notas van una al lado de la otra (intervalos), no apiladas, para que no se tapen."""
     x0, y0, x1, y1 = box; g = min(42, (y1 - y0) / 8.2)
     bottom = y0 + (y1 - y0) / 2 + 2 * g  # línea de Mi4
     draw_p = ease(t_scene / 0.6)
@@ -251,6 +252,7 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21):
     def rel_of(n, k): return LETTERS.index(n.letter) + 7 * ((n.midi - n.acc) // 12 - 1 + k) - 30
     def cost(k): return sum(max(0, -2 - rel_of(n, k)) + max(0, rel_of(n, k) - 10) for n in notes) + (0 if k == 0 else 0.5)
     oct_shift = min((0, -1, 1, -2), key=cost) if notes else 0
+    visibles = [n for n in sorted(notes, key=lambda n: n.midi) if a.get(n.midi, 0) >= 0.02]
     for n in sorted(notes, key=lambda n: n.midi):
         al = a.get(n.midi, 0)
         if al < 0.02: continue
@@ -258,8 +260,13 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21):
         step = LETTERS.index(n.letter) + 7 * octave
         rel = step - (2 + 7 * 4)  # 0 = Mi4 (primera línea)
         y = bottom - rel * g / 2
-        shift = (prev_step is not None and step - prev_step == 1 and not shift)
-        x = cx + (g * 1.5 if shift else 0); prev_step = step
+        if melodico and len(visibles) > 1:  # una al lado de la otra, con lugar para la alteración
+            esp = g * 4.6; pos = visibles.index(n)
+            x = cx - esp * (len(visibles) - 1) / 2 + esp * pos
+        else:
+            shift = (prev_step is not None and step - prev_step == 1 and not shift)
+            x = cx + (g * 1.5 if shift else 0)
+        prev_step = step
         col = dcol if n.midi in diff else AMARILLA
         for ls in range(-2, rel - 1, -2) if rel <= -2 else []:  # líneas adicionales abajo
             yy = bottom - ls * g / 2; line(d, (x - g * 1.1, yy), (x + g * 1.1, yy), TIZA, 5, seed + 50 + ls, al)
@@ -392,7 +399,8 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
         # base: pentagrama + teclado también aquí
         from .theory import Note
         notes = []
-        for it in items:
+        orden = ([items[li]] if 0 <= li < len(items) else []) + items  # la casilla actual decide cómo se escribe (Do♯ o Re♭)
+        for it in orden:
             for nn in it.get("notes", []):
                 L = nn[0]; acc = {"#": 1, "b": -1}.get(nn[1:], 0); base = 60 + NATURAL[L] + acc
                 if notes and base <= notes[-1].midi and len(it["notes"]) > 1 and nn != it["notes"][0]: base += 12
@@ -406,7 +414,10 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
         if isinstance(visual, str): visual = [visual]
         for v, box in zip(visual, _regions(len(visual))):
             if v == "pentagrama":
-                staff(layer, d, box, [n for n in notes if n.midi in a], a, [], CELESTE, scene_t)
+                vistas = {}
+                for n in notes:  # una sola vez cada nota
+                    if n.midi in a: vistas.setdefault(n.midi, n)
+                staff(layer, d, box, list(vistas.values()), a, [], CELESTE, scene_t, melodico=not sc.get("acumular"))
             elif v == "teclado":
                 keyboard(layer, d, sc["range"], box, a, [], CELESTE, {}, scene_t)
             elif v in AFINACIONES:

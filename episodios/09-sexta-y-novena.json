@@ -23,7 +23,7 @@
       "headline": "¿Cuál es cuál?",
       "segs": [
         {
-          "say": "¿Sexta, add nueve o novena? Son tres acordes que se confunden mucho.",
+          "say": "¿Sexta, ad nueve, novena o máj nueve? Son acordes que se confunden mucho.",
           "cap": "C6, Cadd9 y C9"
         },
         {
@@ -90,6 +90,25 @@
       "compare_to": "C"
     },
     {
+      "type": "chord",
+      "symbol": "Cmaj9",
+      "name": "Do séptima mayor con novena",
+      "compare_to": "C",
+      "segs": [
+        {
+          "say": "Y {Cmaj9} cambia esa séptima por la mayor, y suma la novena.",
+          "cap": "maj9 = 7ª mayor + 9ª",
+          "show": "compare"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
       "type": "summary",
       "rows": [
         {
@@ -103,23 +122,28 @@
         {
           "symbol": "C9",
           "text": "+ 7ª menor y 9ª"
+        },
+        {
+          "symbol": "Cmaj9",
+          "text": "7ª mayor + 9ª"
         }
       ],
       "segs": [
         {
-          "say": "En resumen, el seis le suma la sexta.",
-          "cap": "6 → sexta",
-          "row": 0
+          "say": "En resumen: el seis suma la sexta, y ad nueve, solo la novena.",
+          "cap": "6 = sexta · add9 = solo novena",
+          "rows": [
+            0,
+            1
+          ]
         },
         {
-          "say": "Add nueve suma solo la novena.",
-          "cap": "add9 → solo la novena",
-          "row": 1
-        },
-        {
-          "say": "Y nueve suma séptima y novena.",
-          "cap": "9 → séptima y novena",
-          "row": 2
+          "say": "El nueve suma séptima menor y novena, y máj nueve, séptima mayor y novena.",
+          "cap": "9 = 7ª menor + 9ª · maj9 = 7ª mayor + 9ª",
+          "rows": [
+            2,
+            3
+          ]
         }
       ]
     },

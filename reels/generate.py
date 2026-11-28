@@ -77,7 +77,8 @@ def validate(spec):
         if t not in ("hook", "chord", "grid", "summary", "cta"): errs.append(f"{w}: tipo desconocido."); continue
         if not s.get("segs"): errs.append(f"{w}: no tiene segs."); continue
         if t == "hook":
-            for x in s.get("symbols", []): chk_sym(x, w)
+            for x in s.get("symbols", []):
+                for parte in x.split(" · "): chk_sym(parte.strip(), w)  # se permite "Cdim · C°"
         if t == "chord":
             chk_sym(s.get("symbol", ""), w)
             if s.get("compare_to"): chk_sym(s["compare_to"], w)

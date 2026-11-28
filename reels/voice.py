@@ -67,8 +67,12 @@ def _chatterbox():
 # nombres de letras que el modelo lee mal: G se dice "ge" (sonido de jota), no "ye"
 LETRAS_FIX = []  # "la letra ge" se lee bien en contexto; "Je" sonaba a "ye"
 
+# palabras que la voz pronuncia mal tal como se escriben: se le pasan escritas de otra forma
+VOZ_REEMPLAZOS = [(r"\bbarra\b", "barrra"), (r"\bBarra\b", "Barrra")]
+
 def to_text(text):
     t = re.sub(r"\[(\w+)\]", lambda m: NOTE_TXT[m.group(1)], text)
+    for a, b in VOZ_REEMPLAZOS: t = re.sub(a, b, t)
     for a, b in LETRAS_FIX: t = re.sub(a, b, t)
     return t
 
@@ -157,17 +161,18 @@ def clean_speech(s, sr, thr_db=-32, max_gap=0.45, keep_gap=0.28):
     return y
 
 
-def recortar_a_palabras(s, sr, limites, antes=0.10, despues=0.35):
+def recortar_a_palabras(s, sr, limites, antes=0.10, despues=0.45):
     """Corta todo lo que hay antes de la primera palabra y después de la última que oyó Whisper:
     ahí viven los murmullos y respiraciones que la voz B agrega al principio y al final de cada frase."""
     if not limites: return s
     a = max(0, int((limites[0] - antes) * sr)); b = min(len(s), int((limites[1] + despues) * sr))
     # después de la última palabra: cortar en el primer silencio (60 ms), así no entra una «a» suelta
-    h = int(0.02 * sr); fin = int(limites[1] * sr); ref = np.max(np.abs(s)) + 1e-9; quietos = 0
+    # (120 ms de silencio: la «p» o la «t» de «séptima» hacen cortes más breves y no son el final)
+    h = int(0.02 * sr); fin = int((limites[1] + 0.08) * sr); ref = np.max(np.abs(s)) + 1e-9; quietos = 0
     for i in range(fin, b - h, h):
-        if 20 * np.log10(np.sqrt(np.mean(s[i:i + h] ** 2)) / ref + 1e-9) < -38:
+        if 20 * np.log10(np.sqrt(np.mean(s[i:i + h] ** 2)) / ref + 1e-9) < -40:
             quietos += 1
-            if quietos >= 3: b = i - 2 * h + int(0.05 * sr); break
+            if quietos >= 6: b = i - 5 * h + int(0.06 * sr); break
         else:
             quietos = 0
     if b - a < int(0.3 * sr): return s
@@ -305,7 +310,7 @@ def speak(text, cache_dir=None):
     """Devuelve audio float32 mono a 44.1 kHz, recortado y normalizado."""
     tag = (f"cb|{os.path.basename(VOICE_REF)}|{os.environ.get('VOICE_EXAGGERATION', '0.9')}|{os.environ.get('VOICE_CFG', '0.4')}|{PULIR}"
            if ENGINE == "chatterbox" else f"{VOICE}|{SPEED}|{SESEO}")
-    key = hashlib.sha1(f"v8|{tag}|{text}".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"v9|{tag}|{text}".encode()).hexdigest()[:16]
     if cache_dir:
         os.makedirs(cache_dir, exist_ok=True)
         fn = os.path.join(cache_dir, key + ".npy")

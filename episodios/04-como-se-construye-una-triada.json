@@ -52,7 +52,7 @@
       ],
       "segs": [
         {
-          "say": "Tomá una nota: [Do]. Esa es la fundamental.",
+          "say": "Tomá una nota, por ejemplo [Do]: va a ser la fundamental.",
           "cap": "Fundamental: Do",
           "item": 0
         },

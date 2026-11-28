@@ -9,7 +9,7 @@ ANUNCIO = {
  "intervalos": ("Los intervalos", "los intervalos, de la segunda a la octava", "los intervalos"),
  "como-se-construye-una-triada": ("La tríada", "cómo se construye una tríada", "cómo se arma una tríada"),
  "cifrado-de-acordes": ("C · Cm · C7", "cómo se lee el cifrado de los acordes", "cómo leer el cifrado"),
- "inversiones-la-barra": ("La barra: C/E", "qué significa la barra en un acorde como {C/E}", "la barra en C/E"),
+ "inversiones-la-barra": ("La barra: C/E", "los acordes con barra", "los acordes con barra"),
  "acordes-aumentados": ("Caug", "los acordes aumentados", "acordes aumentados"),
  "acordes-suspendidos": ("Csus4 · Csus2", "los acordes suspendidos", "los acordes sus"),
  "disminuidos-y-semidisminuidos": ("C° · Cø", "los acordes disminuidos y semidisminuidos", "disminuidos y semidisminuidos"),

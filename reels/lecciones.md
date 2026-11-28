@@ -51,3 +51,10 @@ un vídeo se anota aquí, para que no se repita.
 - Las notas se le pasan a la voz con tilde (Dó, Ré, Mí, Fá, Lá, Sí): así no se pegan con «de» («de Dó a Fá»).
 - «máj siete, con jota»: aclarar la jota de palabra; «con eme minúscula y siete» en vez de «eme minúscula siete».
 - En los vídeos de lo básico, mostrar también la guitarra (trastes) cuando ayuda a entender la distancia.
+- Evitá verbos en «-mos» seguidos de consonante («subimos la», «bajamos la»): la voz se come la «s».
+  Mejor «si la quinta sube medio tono».
+- «add» se escribe «ad» para la voz («ad nueve»).
+- Si el relato nombra símbolos (círculo, círculo tachado), tienen que verse en ese momento: en el gancho, "Cdim · C°".
+- En los ganchos, preguntas cortas y una idea por frase («¿Qué es un tono? ¿Y qué es un semitono?» / «Son la base…»).
+- No pongas cifrados largos dentro de una pregunta del gancho: la voz se traba («¿Viste acordes con una barra en el medio?»).
+- En sexta y novena entran C6, Cadd9, C9 y Cmaj9.

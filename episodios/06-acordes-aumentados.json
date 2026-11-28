@@ -54,7 +54,7 @@
       "name": "Do aumentado",
       "segs": [
         {
-          "say": "Si subimos la quinta medio tono, el [Sol] pasa a [Sol] sostenido.",
+          "say": "Si la quinta sube medio tono, el [Sol] pasa a [Sol] sostenido.",
           "cap": "La 5ª sube ½ tono",
           "show": "chord"
         },
