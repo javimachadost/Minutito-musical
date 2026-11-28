@@ -19,7 +19,7 @@
       "headline": "Tonos y semitonos",
       "segs": [
         {
-          "say": "¿Qué es un tono? ¿Y un semitono? Es la base de todos los acordes.",
+          "say": "¿Qué es un tono? ¿Y un semitono? Son la base de todos los acordes.",
           "cap": "¿Tono? ¿Semitono?"
         },
         {
@@ -161,11 +161,11 @@
     {
       "type": "cta",
       "sub": "Próximamente",
-      "headline": "Los intervalos",
+      "headline": "♯ y ♭",
       "segs": [
         {
-          "say": "Próximamente: los intervalos, de la segunda a la octava. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "Próximamente: los intervalos\nSeguí a @minutitomusical"
+          "say": "Próximamente: qué son los sostenidos y los bemoles. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: sostenidos y bemoles\nSeguí a @minutitomusical"
         }
       ]
     }

@@ -1,6 +1,6 @@
 """Diseño sonoro jazz, sintetizado aquí mismo (sin muestras ajenas ni licencias):
 
-- intro: Rhodes con un ii–V–I (Dm9 → G13 → Cmaj9), contrabajo y escobillas
+- intro y cierre: Rhodes con un ii–V–I (Dm9 → G13 → Cmaj9) y contrabajo, sin platillo
 - (opcional, desactivado) fondo de ride y escobillas: variable JAZZ_FONDO=1
 - tiza: rasgueo de tiza cuando se escribe un título o un subtítulo nuevo
 - borrador: barrido suave en cada cambio de escena
@@ -92,8 +92,8 @@ def eraser(d=0.35, vel=0.06, seed=0):
 # ---------- piezas ----------
 INTRO = 1.6  # segundos de intro antes de la primera frase
 
-def intro_sting():
-    """ii–V–I en Do: Dm9 → G13 → Cmaj9, con contrabajo y escobillas (≈1.6 s + cola)."""
+def intro_sting(percusion=False):
+    """ii–V–I en Do: Dm9 → G13 → Cmaj9, con contrabajo (≈1.6 s + cola). Sin platillo salvo que se pida."""
     buf = np.zeros(int(3.4 * SR), np.float32); b = 0.38
     _add(buf, rhodes_chord([53, 57, 60, 64]), 0.0)        # Dm9 sin raíz: Fa La Do Mi
     _add(buf, upright(38), 0.0)                            # Re
@@ -101,18 +101,18 @@ def intro_sting():
     _add(buf, upright(43), b * 2)                          # Sol
     _add(buf, rhodes_chord([52, 55, 59, 62], 2.6), b * 4)  # Cmaj9: Mi Sol Si Re
     _add(buf, upright(36, 1.4), b * 4)                     # Do
-    for k in range(5):
-        _add(buf, ride(0.10), k * b)
-        if k % 2: _add(buf, brush_slap(0.10), k * b)
-    _add(buf, brush_swish(b * 4, 0.05, 1), 0)
+    if percusion:
+        for k in range(5):
+            _add(buf, ride(0.10), k * b)
+            if k % 2: _add(buf, brush_slap(0.10), k * b)
+        _add(buf, brush_swish(b * 4, 0.05, 1), 0)
     return buf
 
+OUTRO = 3.0  # segundos que se agregan al final para que cierre con el mismo ii–V–I de la intro
+
 def outro_sting():
-    buf = np.zeros(int(3.0 * SR), np.float32)
-    _add(buf, rhodes_chord([52, 55, 59, 62, 67], 2.6, 0.2), 0)
-    _add(buf, upright(36, 1.6), 0)
-    _add(buf, ride(0.14), 0)
-    return buf
+    """El cierre repite el ii–V–I de la intro: el vídeo termina como empieza."""
+    return intro_sting()
 
 def bed(total, seed=3):
     """Ride + escobillas con swing, sin alturas definidas."""

@@ -87,6 +87,14 @@
           "top": "Sol",
           "bottom": "+1½ tono",
           "note": "G"
+        },
+        {
+          "top": "Do–Sol",
+          "bottom": "3½ tonos · 5ª justa",
+          "notes": [
+            "C",
+            "G"
+          ]
         }
       ],
       "segs": [
@@ -99,6 +107,11 @@
           "say": "Y de [Mi] a [Sol] hay tono y medio: una tercera menor.",
           "cap": "Mi → Sol: 1½ tono",
           "item": 2
+        },
+        {
+          "say": "Y de [Do] a [Sol] hay tres tonos y medio: [Sol] es la quinta justa de [Do].",
+          "cap": "Do → Sol: 3½ tonos (5ª justa)",
+          "item": 3
         }
       ]
     },
@@ -108,7 +121,7 @@
       "name": "Do mayor",
       "segs": [
         {
-          "say": "Dos tonos y después tono y medio: así se arma {C}.",
+          "say": "Juntas forman el acorde mayor: {C}.",
           "cap": "2 tonos + 1½ tono = mayor"
         },
         {
@@ -164,26 +177,9 @@
       "compare_to": "C",
       "segs": [
         {
-          "say": "Tono y medio y después dos tonos: así suena {Cm}.",
+          "say": "Y juntas forman el acorde menor: {Cm}.",
           "cap": "1½ tono + 2 tonos = menor",
           "show": "chord"
-        },
-        {
-          "notes": true
-        },
-        {
-          "play": true
-        }
-      ]
-    },
-    {
-      "type": "chord",
-      "symbol": "Am",
-      "name": "La menor",
-      "segs": [
-        {
-          "say": "Y funciona desde cualquier nota, por ejemplo en {Am}.",
-          "cap": "Desde La: 1½ + 2 tonos"
         },
         {
           "notes": true
@@ -203,18 +199,29 @@
         {
           "symbol": "Cm",
           "text": "1½ tono + 2 tonos"
+        },
+        {
+          "symbol": "5ª justa",
+          "text": "en los dos: 3½ tonos",
+          "notes": [
+            "C",
+            "G"
+          ]
         }
       ],
       "segs": [
         {
-          "say": "En resumen, el mayor tiene dos tonos y después tono y medio.",
-          "cap": "Mayor: 2 tonos + 1½",
-          "row": 0
+          "say": "En resumen: el mayor, dos tonos y tono y medio; el menor, al revés.",
+          "cap": "Mayor: 2 + 1½ · Menor: 1½ + 2",
+          "rows": [
+            0,
+            1
+          ]
         },
         {
-          "say": "Y el menor, al revés: tono y medio y después dos tonos.",
-          "cap": "Menor: 1½ + 2 tonos",
-          "row": 1
+          "say": "Y los dos tienen la quinta justa, a tres tonos y medio de la fundamental.",
+          "cap": "Los dos: 5ª justa (3½ tonos)",
+          "row": 2
         }
       ]
     },

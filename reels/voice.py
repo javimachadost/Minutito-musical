@@ -162,6 +162,14 @@ def recortar_a_palabras(s, sr, limites, antes=0.10, despues=0.35):
     ahí viven los murmullos y respiraciones que la voz B agrega al principio y al final de cada frase."""
     if not limites: return s
     a = max(0, int((limites[0] - antes) * sr)); b = min(len(s), int((limites[1] + despues) * sr))
+    # después de la última palabra: cortar en el primer silencio (60 ms), así no entra una «a» suelta
+    h = int(0.02 * sr); fin = int(limites[1] * sr); ref = np.max(np.abs(s)) + 1e-9; quietos = 0
+    for i in range(fin, b - h, h):
+        if 20 * np.log10(np.sqrt(np.mean(s[i:i + h] ** 2)) / ref + 1e-9) < -38:
+            quietos += 1
+            if quietos >= 3: b = i - 2 * h + int(0.05 * sr); break
+        else:
+            quietos = 0
     if b - a < int(0.3 * sr): return s
     y = s[a:b].copy(); f = min(len(y) // 4, int(0.015 * sr))
     y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f)
@@ -290,7 +298,7 @@ def puntuar(audio, sr, texto):
 def speak(text, cache_dir=None):
     """Devuelve audio float32 mono a 44.1 kHz, recortado y normalizado."""
     tag = f"cb|{os.path.basename(VOICE_REF)}" if ENGINE == "chatterbox" else f"{VOICE}|{SPEED}|{SESEO}"
-    key = hashlib.sha1(f"v6|{tag}|{text}".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"v7|{tag}|{text}".encode()).hexdigest()[:16]
     if cache_dir:
         os.makedirs(cache_dir, exist_ok=True)
         fn = os.path.join(cache_dir, key + ".npy")

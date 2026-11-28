@@ -99,6 +99,7 @@ def validate(spec):
                     if not re.fullmatch(r"[A-G][#b]?", nn): errs.append(f"{w}: nota inválida {nn}.")
             for g in s["segs"]:
                 if not -1 <= g.get("item", -1) < n: errs.append(f"{w}: item fuera de rango.")
+                if any(not 0 <= i < n for i in g.get("items", [])): errs.append(f"{w}: items fuera de rango.")
                 for it in g.get("play_items") or []:
                     if not 0 <= it < n or not (s["items"][it].get("chord") or s["items"][it].get("notes")): errs.append(f"{w}: play_items debe apuntar a items con 'chord' o 'notes'.")
         if t == "summary":

@@ -274,7 +274,8 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21):
 # afinaciones (cuerdas al aire, de la más aguda a la más grave)
 AFINACIONES = {"guitarra": [64, 59, 55, 50, 45, 40], "bajo": [43, 38, 33, 28]}
 
-def fretboard(layer, d, box, chord_midis, root_pc, a, diff, dcol, t_scene, seed=31, frets=12, instrumento="guitarra"):
+def fretboard(layer, d, box, chord_midis, root_pc, a, diff, dcol, t_scene, seed=31, frets=12, instrumento="guitarra",
+              cuerda=None, leyenda=True):
     STRINGS = AFINACIONES[instrumento]; ns = len(STRINGS) - 1
     x0, y0, x1, y1 = box; fw = (x1 - x0) / (frets + 0.6); sg = (y1 - y0 - 40) / 5 * (1.25 if ns < 5 else 1)
     nut = x0 + fw * 0.6; draw_p = ease(t_scene / 0.6)
@@ -287,6 +288,7 @@ def fretboard(layer, d, box, chord_midis, root_pc, a, diff, dcol, t_scene, seed=
         write(layer, str(f), HAND, 30, GRIS, nut + (f - 0.5) * fw, y0 + ns * sg + 40, alpha=int(255 * draw_p))
     pcs = {m % 12: m for m in chord_midis}
     for si, open_ in enumerate(STRINGS):
+        if cuerda is not None and si != cuerda: continue  # mostrar una sola cuerda (p. ej. para medir trastes)
         for f in range(0, frets + 1):
             pc = (open_ + f) % 12
             if pc not in pcs: continue
@@ -297,6 +299,7 @@ def fretboard(layer, d, box, chord_midis, root_pc, a, diff, dcol, t_scene, seed=
             r = min(22, sg * 0.46)
             d.ellipse((x - r, y - r, x + r, y + r), fill=col + (int(235 * al),))
     leg_y = y0 + ns * sg + 88
+    if not leyenda: return
     write(layer, "● raíz", HAND, 30, AMARILLA, x0 + 80, leg_y, alpha=int(255 * draw_p))
     write(layer, "● notas del acorde", HAND, 30, TIZA, x0 + 330, leg_y, alpha=int(255 * draw_p))
 
@@ -321,6 +324,11 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
     underline(d, 70, 70 + (W - 140) * T / total, 160, AMARILLA, 5, 1)
 
     keys, pkeys, diff = g.get("keys", []), pg.get("keys", []), g.get("diff", [])
+    if g.get("items"):  # casillas que se iluminan una tras otra durante la frase
+        paso_i = segs_t[gi][1] / len(g["items"]); j_i = min(len(g["items"]) - 1, int(seg_t / paso_i))
+        g = dict(g, item=g["items"][j_i]); keys = g["keys_seq"][j_i]
+        if j_i > 0: pkeys = g["keys_seq"][j_i - 1]; pg = dict(pg, item=g["items"][j_i - 1])
+        k = ease((seg_t - j_i * paso_i) / 0.3)
     a = {}
     for m in set(keys) | set(pkeys):
         a[m] = 1 if (m in keys and m in pkeys) else (k if m in keys else 1 - k)
@@ -391,9 +399,16 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
                 notes.append(Note(L, acc, 60 + NATURAL[L] + acc))
             elif it.get("chord"):
                 notes += Chord(it["chord"]).all_notes
-        r1, r2 = _regions(2)
-        staff(layer, d, r1, [n for n in notes if n.midi in a], a, [], CELESTE, scene_t)
-        keyboard(layer, d, sc["range"], r2, a, [], CELESTE, {}, scene_t)
+        visual = sc.get("visual") or ["pentagrama", "teclado"]
+        if isinstance(visual, str): visual = [visual]
+        for v, box in zip(visual, _regions(len(visual))):
+            if v == "pentagrama":
+                staff(layer, d, box, [n for n in notes if n.midi in a], a, [], CELESTE, scene_t)
+            elif v == "teclado":
+                keyboard(layer, d, sc["range"], box, a, [], CELESTE, {}, scene_t)
+            elif v in AFINACIONES:
+                fretboard(layer, d, box, list(a), (min(a) % 12) if a else 0, a, [], CELESTE, scene_t,
+                          instrumento=v, cuerda=sc.get("cuerda"), leyenda=False)
     elif t == "summary":
         rows = sc["rows"]; r = g.get("row", -1); rh = min(190, 1000 / len(rows)); y0 = 230
         if g.get("rows"):  # la fila iluminada avanza a lo largo de la frase

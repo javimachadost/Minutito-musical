@@ -122,6 +122,14 @@ def compile_spec(spec):
                 else:
                     expanded.append(g)
             for g in expanded:
+                if g.get("items"):  # una frase que recorre varias casillas: se iluminan una tras otra
+                    r = dict(say=g.get("say"), cap=g.get("cap", ""), item=g["items"][0], items=list(g["items"]))
+                    r["keys_seq"] = [notes_midi(sc["items"][i]["notes"]) if sc["items"][i].get("notes")
+                                     else ([60 + NATURAL[sc["items"][i]["note"][0]] + {"#": 1, "b": -1}.get(sc["items"][i]["note"][1:], 0)]
+                                           if sc["items"][i].get("note") else Chord(sc["items"][i]["chord"]).midi if sc["items"][i].get("chord") else [])
+                                     for i in g["items"]]
+                    r["keys"] = sorted({m for ks in r["keys_seq"] for m in ks})
+                    segs.append(r); continue
                 r = dict(say=g.get("say"), cap=g.get("cap", ""), item=g.get("item", -1))
                 if g.get("play"): r["dur"] = g.get("dur", 1.5)
                 if r["item"] >= 0 and sc.get("acumular"):  # las notas se van sumando (1, 1+3, 1+3+5)
@@ -345,7 +353,7 @@ def build(spec, out_path, workdir, preview_times=None):
             else: dur = 1.2
             segs_t.append((t, dur)); t += dur
         t += 0.25; tl.append(dict(start=st, end=t, segs=segs_t))
-    total = t + (1.8 if jazz else 0.6); tl[-1]["end"] = total
+    total = t + (sonido.OUTRO if jazz else 0.6); tl[-1]["end"] = total
 
     if preview_times:
         paths = []
@@ -389,13 +397,16 @@ def build(spec, out_path, workdir, preview_times=None):
             num = sum(map(ord, spec.get("id", "")))  # cada vídeo, su progresión
             base = sonido.bed(total) if fondo in ("ride", "1") else sonido.bed_musical(total, num)
             bedv = base * sonido.ducking(total, voice_sp, chord_sp, soft_sp)
+            fin = int(((max(b for a, b in voice_sp) if voice_sp else total - 2) + 0.2) * SR)  # se apaga para el ii–V–I final
+            if fin < len(bedv):
+                f = min(int(0.6 * SR), fin); bedv[fin - f:fin] *= np.linspace(1, 0, f); bedv[fin:] = 0
             aud[:len(bedv)] += bedv
         sonido._add(aud, sonido.intro_sting(), 0.0, 0.33)
         last_voice = max(b for a, b in voice_sp) if voice_sp else total - 2
         sonido._add(aud, sonido.outro_sting(), last_voice + 0.25, 0.33)
     aud = aud[:int(total * SR)]; aud = aud / max(1, np.max(np.abs(aud)) / 0.95)
     if jazz:  # final suave
-        f = int(0.6 * SR); aud[-f:] *= np.linspace(1, 0, f)
+        f = int(0.4 * SR); aud[-f:] *= np.linspace(1, 0, f)
     wav = os.path.join(workdir, "audio.wav"); sf.write(wav, aud, SR)
 
     files, fi = [], 0

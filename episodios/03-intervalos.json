@@ -91,7 +91,7 @@
       ],
       "segs": [
         {
-          "say": "Un intervalo es la distancia entre dos notas, y se cuenta por notas: de [Do] a [Re], una segunda.",
+          "say": "Un intervalo es la distancia entre dos notas, y se cuenta por notas: de [Do] a [Re], una segunda: un tono.",
           "cap": "Do → Re: 2ª (1 tono)",
           "item": 0
         },
@@ -111,13 +111,18 @@
           "item": 3
         },
         {
-          "say": "De [Do] a [La], una sexta, y de [Do] a [Si], una séptima.",
-          "cap": "6ª y 7ª",
+          "say": "De [Do] a [La], una sexta: cuatro tonos y medio.",
+          "cap": "Do → La: 6ª (4½ tonos)",
+          "item": 4
+        },
+        {
+          "say": "De [Do] a [Si], una séptima: cinco tonos y medio.",
+          "cap": "Do → Si: 7ª (5½ tonos)",
           "item": 5
         },
         {
-          "say": "Y de [Do] a [Do], una octava.",
-          "cap": "Do → Do: 8ª",
+          "say": "Y de [Do] a [Do], una octava: seis tonos.",
+          "cap": "Do → Do: 8ª (6 tonos)",
           "item": 6
         }
       ]

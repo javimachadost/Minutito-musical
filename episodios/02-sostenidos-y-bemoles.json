@@ -1,0 +1,201 @@
+{
+  "id": "sostenidos-y-bemoles",
+  "topic": "Sostenidos y bemoles en el piano, el pentagrama y la guitarra",
+  "label": "Lo básico",
+  "ig_caption": "♯ y ♭: qué son los sostenidos y los bemoles 🎹🎸\n\n• Sostenido ♯: sube la nota ½ tono (Do → Do♯)\n• Bemol ♭: la baja ½ tono (Re → Re♭)\n• Do♯ y Re♭ son la misma tecla, con dos nombres\n• En el pentagrama, el símbolo va antes de la nota\n• En la guitarra, cada traste es ½ tono\n\nGuardalo para cuando leas tu próxima partitura.",
+  "hashtags": [
+    "teoriamusical",
+    "sostenidos",
+    "bemoles",
+    "aprendemusica",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [],
+      "headline": "♯ y ♭",
+      "segs": [
+        {
+          "say": "¿Qué son los sostenidos y los bemoles? ¿Y por qué hay teclas con dos nombres?",
+          "cap": "¿Sostenidos? ¿Bemoles?"
+        },
+        {
+          "say": "¡Te lo explico en un minutito!",
+          "cap": "¡Te lo explico en un minutito!"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "Do",
+          "bottom": "tecla blanca",
+          "notes": [
+            "C"
+          ]
+        },
+        {
+          "top": "Do♯",
+          "bottom": "sube ½ tono",
+          "notes": [
+            "C",
+            "C#"
+          ]
+        },
+        {
+          "top": "Re♭",
+          "bottom": "baja ½ tono",
+          "notes": [
+            "Db",
+            "D"
+          ]
+        },
+        {
+          "top": "Do♯ = Re♭",
+          "bottom": "misma tecla",
+          "notes": [
+            "C#"
+          ]
+        }
+      ],
+      "segs": [
+        {
+          "say": "El sostenido sube una nota medio tono: [Do] sostenido es la tecla negra de al lado.",
+          "cap": "♯ sube ½ tono: Do → Do♯",
+          "item": 1
+        },
+        {
+          "say": "En el pentagrama, el sostenido se escribe antes de la nota.",
+          "cap": "En el pentagrama: ♯ antes de la nota",
+          "item": 1
+        },
+        {
+          "say": "El bemol hace lo contrario: baja la nota medio tono, como [Re] bemol.",
+          "cap": "♭ baja ½ tono: Re → Re♭",
+          "item": 2
+        },
+        {
+          "say": "Por eso, [Do] sostenido y [Re] bemol son la misma tecla, con dos nombres.",
+          "cap": "Do♯ = Re♭: misma tecla",
+          "item": 3
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "visual": [
+        "pentagrama",
+        "guitarra"
+      ],
+      "cuerda": 4,
+      "items": [
+        {
+          "top": "Do",
+          "bottom": "traste 3",
+          "notes": [
+            "C"
+          ]
+        },
+        {
+          "top": "Do♯",
+          "bottom": "traste 4",
+          "notes": [
+            "C",
+            "C#"
+          ]
+        },
+        {
+          "top": "Re",
+          "bottom": "traste 5",
+          "notes": [
+            "D"
+          ]
+        },
+        {
+          "top": "Re♭",
+          "bottom": "traste 4",
+          "notes": [
+            "Db",
+            "D"
+          ]
+        }
+      ],
+      "segs": [
+        {
+          "say": "En la guitarra, cada traste es medio tono: un traste más arriba es sostenido.",
+          "cap": "Guitarra: 1 traste = ½ tono",
+          "items": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Y un traste más abajo es bemol: de [Re] a [Re] bemol, el mismo traste que [Do] sostenido.",
+          "cap": "Re♭ cae en el mismo traste que Do♯",
+          "items": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "♯",
+          "text": "sube ½ tono",
+          "notes": [
+            "C",
+            "C#"
+          ]
+        },
+        {
+          "symbol": "♭",
+          "text": "baja ½ tono",
+          "notes": [
+            "Db",
+            "D"
+          ]
+        },
+        {
+          "symbol": "Do♯ = Re♭",
+          "text": "misma nota, dos nombres",
+          "notes": [
+            "C#"
+          ]
+        }
+      ],
+      "segs": [
+        {
+          "say": "En resumen: el sostenido sube medio tono y el bemol baja medio tono.",
+          "cap": "♯ sube · ♭ baja",
+          "rows": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Y una misma tecla puede tener dos nombres.",
+          "cap": "Una tecla, dos nombres",
+          "row": 2
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "Los intervalos",
+      "segs": [
+        {
+          "say": "Próximamente: los intervalos, de la segunda a la octava. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: los intervalos\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

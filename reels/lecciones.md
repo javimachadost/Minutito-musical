@@ -34,3 +34,9 @@ un vídeo se anota aquí, para que no se repita.
 - No hagas una frase solo para decir algo que ya se ve en la pizarra: sumalo a la frase anterior.
 - En el resumen, cada acorde suena cuando se ilumina su fila: usá "rows" con las filas en el mismo orden
   en que se nombran en la frase.
+- Cada intervalo que se nombra lleva su distancia en tonos (también la 6ª, la 7ª y la 8ª) y su casilla se ilumina.
+- Al armar una tríada, aclarar que la quinta es justa (3½ tonos desde la fundamental).
+- Las letras del cifrado se dicen de a varias en una frase («la e, es Mi, la éfe, es Fa…») con "items" en el grid;
+  «la letra» solo la primera vez.
+- maj7 se escribe «máj siete» (la tilde ayuda a que no suene «mas siete»); m7 se dice «eme minúscula siete».
+- Concordancia: «tono y semitono son la base» (plural), no «es la base».

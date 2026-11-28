@@ -56,6 +56,7 @@ cada acorde suena en orden mientras se ilumina (opcional `"dur"`, segundos por a
 ```json
 {"type": "summary", "rows": [{"symbol": "Cdim", "text": "menor + 5ª disminuida"}],
  "segs": [{"say": "...", "cap": "...", "rows": [0, 1]}]}
+// En un grid, "items": [1, 2] hace lo mismo con las casillas: se iluminan en orden mientras se habla.
 // "rows": una frase recorre varias filas en orden; cada fila se ilumina y su acorde suena mientras se habla.
 // Filas sin acorde (tonos, intervalos): agregá "notes": ["C", "D"] para que suenen esas notas.
 // Mencioná los acordes en la frase en el mismo orden que las filas. Resumen en 2 frases como máximo.

@@ -73,39 +73,29 @@
       ],
       "segs": [
         {
-          "say": "Cada letra es una nota: la ce, es [Do].",
-          "cap": "Cada letra es una nota · C = Do",
-          "item": 0
+          "say": "Cada letra es una nota: la letra ce, es [Do], y la de, es [Re].",
+          "cap": "C = Do · D = Re",
+          "items": [
+            0,
+            1
+          ]
         },
         {
-          "say": "La letra de, es [Re].",
-          "cap": "D = Re",
-          "item": 1
+          "say": "La e, es [Mi], la éfe, es [Fa], y la ge, es [Sol].",
+          "cap": "E = Mi · F = Fa · G = Sol",
+          "items": [
+            2,
+            3,
+            4
+          ]
         },
         {
-          "say": "La letra e, es [Mi].",
-          "cap": "E = Mi",
-          "item": 2
-        },
-        {
-          "say": "La letra éfe, es [Fa].",
-          "cap": "F = Fa",
-          "item": 3
-        },
-        {
-          "say": "La letra ge, es [Sol].",
-          "cap": "G = Sol",
-          "item": 4
-        },
-        {
-          "say": "La letra a, es [La].",
-          "cap": "A = La",
-          "item": 5
-        },
-        {
-          "say": "La letra be, es [Si].",
-          "cap": "B = Si",
-          "item": 6
+          "say": "Y por último, la a, es [La], y la be, es [Si].",
+          "cap": "A = La · B = Si",
+          "items": [
+            5,
+            6
+          ]
         }
       ]
     },
@@ -171,7 +161,7 @@
       "compare_to": "C",
       "segs": [
         {
-          "say": "Si ves maj siete, la séptima es mayor: {Cmaj7}.",
+          "say": "Si ves máj siete, la séptima es mayor: {Cmaj7}.",
           "cap": "maj7 = suma la 7ª mayor",
           "show": "compare"
         },
@@ -190,7 +180,7 @@
       "compare_to": "C",
       "segs": [
         {
-          "say": "Y eme siete junta las dos cosas: {Cm7}.",
+          "say": "Y eme minúscula siete junta las dos cosas: {Cm7}.",
           "cap": "m7 = menor + 7ª menor",
           "show": "compare"
         },
@@ -236,7 +226,7 @@
           ]
         },
         {
-          "say": "El siete suma la séptima menor, maj siete la mayor, y eme siete, las dos cosas.",
+          "say": "El siete suma la séptima menor, máj siete la mayor, y eme minúscula siete, las dos cosas.",
           "cap": "7 · maj7 · m7",
           "rows": [
             2,
