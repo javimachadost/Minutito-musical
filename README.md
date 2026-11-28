@@ -35,17 +35,17 @@ Si algún día quieres que publique sin pedir permiso, activa la variable `AUTO_
 - Añade algo de saldo (5 € dan para meses).
 
 ### 4. Subir este proyecto a GitHub
-1. Crea un repositorio vacío en https://github.com/new llamado `canal-musica`. Sin README ni nada.
+1. Crea un repositorio vacío en https://github.com/new llamado `minutito-musical`. Sin README ni nada.
 2. En la terminal, dentro de la carpeta descomprimida del proyecto:
    ```bash
-   cd ~/Desktop/"Canal Musica"/canal-musica
+   cd ~/Desktop/"Canal Musica"/minutito-musical
    ```
    Comprueba que estás dentro: `ls` debe mostrar `README.md`, `reels`, `temas.txt`…
    ```bash
    git init -b main
    git add -A
    git commit -m "Canal de música"
-   git remote add origin https://github.com/TU_USUARIO/canal-musica.git
+   git remote add origin https://github.com/TU_USUARIO/minutito-musical.git
    git push -u origin main
    ```
    El último comando puede pedirte que inicies sesión en GitHub. Al terminar debe decir `main -> main`. Recarga la página del repositorio y verás los archivos.
