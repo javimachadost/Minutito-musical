@@ -27,8 +27,8 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: chatterbox-multilingual-v1
-      - run: pip install -q chatterbox-tts soundfile numpy "setuptools<81"
+          key: voz-b-y-whisper-v2
+      - run: pip install -q chatterbox-tts soundfile numpy "setuptools<81" faster-whisper
       - name: Generar audio
         env:
           TEXTO: ${{ inputs.texto }}

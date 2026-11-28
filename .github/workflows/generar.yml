@@ -75,14 +75,14 @@ jobs:
 
       - name: Voz (Chatterbox) — instalar modelo
         if: ${{ vars.VOICE_ENGINE != 'kokoro' }}
-        run: pip install -q chatterbox-tts "setuptools<81"
+        run: pip install -q chatterbox-tts "setuptools<81" faster-whisper
 
       - name: Voz — caché del modelo
         if: ${{ vars.VOICE_ENGINE != 'kokoro' }}
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: chatterbox-multilingual-v1
+          key: voz-b-y-whisper-v2
 
       - name: Guion + vídeo
         id: gen

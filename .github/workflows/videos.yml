@@ -54,13 +54,13 @@ jobs:
       - name: Instalar dependencias y voz
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q -r requirements.txt chatterbox-tts "setuptools<81"
+          pip install -q -r requirements.txt chatterbox-tts "setuptools<81" faster-whisper
 
       - name: Caché del modelo de voz
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: chatterbox-multilingual-v1
+          key: voz-b-y-whisper-v2
 
       - name: Generar vídeo
         id: g

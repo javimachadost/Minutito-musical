@@ -120,6 +120,45 @@ def clean_speech(s, sr, thr_db=-24, max_gap=0.45, keep_gap=0.28):
     return y
 
 
+# ---------- control por escucha (Whisper) ----------
+# Después de generar cada frase con la voz B, un reconocedor de voz la transcribe y se compara con el texto.
+# Si no coincide (palabras repetidas, letras mal dichas, murmullos), se regenera. Requiere faster-whisper;
+# si no está instalado, se omite el control.
+VOICE_CHECK = os.environ.get("VOICE_CHECK", "1") == "1"
+_wh = None
+NUM = {"1": "uno", "2": "dos", "3": "tres", "4": "cuatro", "5": "cinco", "6": "seis", "7": "siete", "8": "ocho",
+       "9": "nueve", "10": "diez", "11": "once", "12": "doce", "13": "trece"}
+
+def _whisper():
+    global _wh
+    if _wh is None:
+        try:
+            from faster_whisper import WhisperModel
+            _wh = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8")
+        except Exception as e:
+            print(f"  (control por escucha desactivado: {e})", flush=True); _wh = False
+    return _wh
+
+def _norm(t):
+    import unicodedata
+    t = unicodedata.normalize("NFKD", t.lower()); t = "".join(c for c in t if not unicodedata.combining(c))
+    t = re.sub(r"[^a-z0-9ñ ]+", " ", t)
+    LET = {"c": "ce", "d": "de", "f": "efe", "g": "ge", "b": "be", "je": "ge", "si": "si"}
+    return [LET.get(w, NUM.get(w, w)) for w in t.split()]
+
+def puntuar(audio, sr, texto):
+    """0..1: cuánto se parece lo que se oye al texto. None si no hay reconocedor."""
+    m = _whisper()
+    if not m: return None
+    a16 = np.interp(np.linspace(0, len(audio) - 1, int(len(audio) * 16000 / sr)), np.arange(len(audio)), audio).astype(np.float32)
+    segs, _ = m.transcribe(a16, language="es", beam_size=1, vad_filter=False, condition_on_previous_text=False)
+    oido = _norm(" ".join(x.text for x in segs)); esperado = _norm(texto)
+    import difflib
+    ratio = difflib.SequenceMatcher(None, esperado, oido).ratio()
+    if len(oido) > len(esperado) * 1.35 + 1: ratio *= 0.6  # sobran palabras: repitió algo
+    return ratio
+
+
 def speak(text, cache_dir=None):
     """Devuelve audio float32 mono a 44.1 kHz, recortado y normalizado."""
     tag = f"cb|{os.path.basename(VOICE_REF)}" if ENGINE == "chatterbox" else f"{VOICE}|{SPEED}|{SESEO}"
@@ -133,11 +172,22 @@ def speak(text, cache_dir=None):
         # la voz B a veces repite palabras: si el audio dura mucho más de lo esperado, se regenera
         palabras = len(to_text(text).split())
         esperado = 0.42 * palabras + 0.8
-        for intento in range(3):
+        mejor = None
+        for intento in range(4):
             s, sr = _speak_chatterbox(text)
-            dur = len(clean_speech(np.asarray(s, np.float32), sr)) / sr
-            if dur <= esperado * 1.9 + 1.0: break
-            print(f"  ↻ la frase salió demasiado larga ({dur:.1f}s, esperado ~{esperado:.1f}s): se regenera", flush=True)
+            s = np.asarray(s, np.float32)
+            dur = len(clean_speech(s, sr)) / sr
+            if dur > esperado * 1.9 + 1.0:
+                print(f"  ↻ salió demasiado larga ({dur:.1f}s, esperado ~{esperado:.1f}s): se regenera", flush=True)
+                if mejor is None: mejor = (0.0, s, sr)
+                continue
+            nota = puntuar(clean_speech(s, sr), sr, to_text(text)) if VOICE_CHECK else None
+            if nota is None: mejor = (1.0, s, sr); break
+            if mejor is None or nota > mejor[0]: mejor = (nota, s, sr)
+            if nota >= 0.75: break
+            print(f"  ↻ no se entiende bien (coincidencia {nota:.0%}): se regenera", flush=True)
+        nota, s, sr = mejor
+        if nota < 0.75: print(f"  ⚠️ mejor intento con {nota:.0%} de coincidencia: revisá esta frase en el vídeo", flush=True)
     else:
         s, sr = _kokoro().create(to_phonemes(text), voice=VOICE, speed=SPEED, lang="es", is_phonemes=True)
     s = np.asarray(s, dtype=np.float32)
