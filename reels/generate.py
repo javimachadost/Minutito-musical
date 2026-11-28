@@ -37,6 +37,8 @@ def load_topics():
 def build_prompt(topic, next_topic, ep_id, label):
     schema = open(os.path.join(os.path.dirname(__file__), "schema.md"), encoding="utf-8").read()
     example = open(os.path.join(os.path.dirname(__file__), "ejemplo_guion.json"), encoding="utf-8").read()
+    lec_p = os.path.join(os.path.dirname(__file__), "lecciones.md")
+    lecciones = open(lec_p, encoding="utf-8").read() if os.path.exists(lec_p) else ""
     return f"""Escribe el guion del episodio de hoy.
 
 Tema: {topic['title']}
@@ -46,6 +48,9 @@ id: {ep_id}
 label: {label}
 
 {schema}
+
+Lecciones aprendidas al revisar vídeos anteriores (respétalas todas):
+{lecciones}
 
 Ejemplo de un guion válido (otro tema):
 {example}
