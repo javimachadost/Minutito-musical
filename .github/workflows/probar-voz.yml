@@ -9,8 +9,8 @@ on:
         description: "Texto a leer (las notas entre corchetes)"
         default: "¡Hola! ¿Sabías que hay cuatro acordes que suenan en miles de canciones? Escuchá: [Do], [Sol], [La] menor y [Fa]. ¡Increíble, no?"
       exageracion:
-        description: "Expresividad: 0.5 neutra · 0.7 cálida · 0.9 muy efusiva"
-        default: "0.7"
+        description: "Expresividad: 0.5 neutra · 0.7 cálida · 0.9 efusiva (elegida)"
+        default: "0.9"
 
 jobs:
   probar:

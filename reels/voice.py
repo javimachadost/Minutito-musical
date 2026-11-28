@@ -77,7 +77,7 @@ def _speak_chatterbox(text):
     m = _chatterbox()
     print("  🗣️ " + to_text(text), flush=True)
     wav = m.generate(to_text(text), language_id="es", audio_prompt_path=VOICE_REF,
-                     exaggeration=float(os.environ.get("VOICE_EXAGGERATION", "0.7")),
+                     exaggeration=float(os.environ.get("VOICE_EXAGGERATION", "0.9")),
                      cfg_weight=float(os.environ.get("VOICE_CFG", "0.4")))
     return np.asarray(wav.squeeze().cpu().numpy(), dtype=np.float32), m.sr
 

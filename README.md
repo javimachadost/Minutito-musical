@@ -92,7 +92,7 @@ Estilo **pizarra del profe**: tiza sobre pizarra verde, y todo se escribe y se d
 Es una voz femenina rioplatense generada en local, sin pagar nada:
 
 - **Base:** la voz «daniela» de Piper (español argentino, dataset OpenSLR 61, licencia **CC BY-SA 4.0**). Está en `assets/voz/base_daniela.wav`.
-- **Motor:** Chatterbox Multilingual (licencia MIT) la clona y la vuelve más natural. Ajustes elegidos: expresividad 0.5, ritmo 0.5 (la opción B de las pruebas).
+- **Motor:** Chatterbox Multilingual (licencia MIT) la clona y la vuelve más natural. Ajustes elegidos: expresividad 0.9 (efusiva), ritmo 0.4.
 - **Crédito:** la licencia CC BY-SA pide atribución, así que cada post incluye una línea de crédito de la voz (se cambia con la variable `CREDITO_VOZ`).
 - **Probar ajustes:** Actions → **"Probar voz"** → Run workflow → descarga `prueba-voz` en *Artifacts*.
 - **Voz de respaldo** (más rápida, más robótica): variable `VOICE_ENGINE` = `kokoro`.
