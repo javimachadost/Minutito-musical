@@ -18,4 +18,10 @@ un vídeo se anota aquí, para que no se repita.
 - Cierre siempre con «¡Seguí a Minutito Musical para no perdértelo!».
 
 ## Revisión de los vídeos 01–09
-(Se completa a medida que revisamos cada vídeo.)
+- Al construir un acorde, explicá las distancias entre sus notas en tonos y semitonos
+  (mayor: 2 tonos + 1½; menor: 1½ + 2) y jugá con la comparación entre ambos.
+- Los intervalos van antes que los acordes que los usan: primero la distancia, después el acorde.
+- Un tema por vídeo: no mezcles familias de acordes que no tienen relación (dim y sus van separados).
+- Cuando un acorde tiene varios símbolos (dim = °, m7b5 = ø, dim7 = °7), mostralos todos y decí cómo se leen.
+- Los primeros vídeos del canal cubren lo básico del cifrado antes de pasar a escalas y progresiones.
+- Vídeos aprobados sin cambios: cifrado (01), aumentados, power chords.

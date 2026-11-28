@@ -127,11 +127,11 @@
     {
       "type": "cta",
       "sub": "Próximamente",
-      "headline": "Cdim7 · Cm7b5",
+      "headline": "CmMaj7",
       "segs": [
         {
-          "say": "Próximamente: los acordes disminuidos y semidisminuidos. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "Próximamente: dim7 y semidisminuido\nSeguí a @minutitomusical"
+          "say": "Próximamente: el acorde menor con séptima mayor. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: el menor con séptima mayor\nSeguí a @minutitomusical"
         }
       ]
     }

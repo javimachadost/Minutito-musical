@@ -1,0 +1,185 @@
+{
+  "id": "intervalos",
+  "topic": "Intervalos: la distancia entre las notas",
+  "label": "Cifrado de acordes",
+  "ig_caption": "Los intervalos: la base de todos los acordes 📏\n\n• Semitono (½ tono): la distancia más chica, Do → Do♯\n• Tono: dos semitonos, Do → Re\n• 3ª menor = 1½ tono · 3ª mayor = 2 tonos\n• 5ª justa = 3½ tonos\n• 7ª menor = 5 tonos · 7ª mayor = 5½ tonos\n\nGuardalo: con esto se arman todos los acordes.",
+  "hashtags": [
+    "teoriamusical",
+    "intervalos",
+    "armonia",
+    "aprendemusica",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [],
+      "headline": "¿Qué es un intervalo?",
+      "segs": [
+        {
+          "say": "Para entender los acordes, primero tenés que entender los intervalos.",
+          "cap": "Todo empieza en los intervalos"
+        },
+        {
+          "say": "¡Te los explico en un minutito!",
+          "cap": "En un minutito"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "Do",
+          "bottom": "inicio",
+          "notes": [
+            "C"
+          ]
+        },
+        {
+          "top": "Do♯",
+          "bottom": "½ tono",
+          "notes": [
+            "C",
+            "C#"
+          ]
+        },
+        {
+          "top": "Re",
+          "bottom": "1 tono",
+          "notes": [
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "segs": [
+        {
+          "say": "Un intervalo es la distancia entre dos notas.",
+          "cap": "Intervalo = distancia entre notas",
+          "item": 0
+        },
+        {
+          "say": "La distancia más chica es el semitono: de [Do] a [Do] sostenido.",
+          "cap": "Semitono: Do → Do♯",
+          "item": 1
+        },
+        {
+          "say": "Dos semitonos forman un tono: de [Do] a [Re].",
+          "cap": "Tono: Do → Re",
+          "item": 2
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "Do–Mi♭",
+          "bottom": "3ª menor · 1½ tono",
+          "notes": [
+            "C",
+            "Eb"
+          ]
+        },
+        {
+          "top": "Do–Mi",
+          "bottom": "3ª mayor · 2 tonos",
+          "notes": [
+            "C",
+            "E"
+          ]
+        }
+      ],
+      "segs": [
+        {
+          "say": "De [Do] a [Mi] bemol hay tono y medio: es una tercera menor.",
+          "cap": "3ª menor: 1½ tono",
+          "item": 0
+        },
+        {
+          "say": "De [Do] a [Mi] hay dos tonos: es una tercera mayor.",
+          "cap": "3ª mayor: 2 tonos",
+          "item": 1
+        },
+        {
+          "play_items": [
+            0,
+            1
+          ],
+          "dur": 1.4,
+          "cap": "Escuchá la diferencia"
+        },
+        {
+          "say": "La tercera define si un acorde es mayor o menor.",
+          "cap": "La 3ª decide: mayor o menor",
+          "item": -1
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "Do–Sol",
+          "bottom": "5ª justa · 3½ tonos",
+          "notes": [
+            "C",
+            "G"
+          ]
+        },
+        {
+          "top": "Do–Si♭",
+          "bottom": "7ª menor · 5 tonos",
+          "notes": [
+            "C",
+            "Bb"
+          ]
+        },
+        {
+          "top": "Do–Si",
+          "bottom": "7ª mayor · 5½ tonos",
+          "notes": [
+            "C",
+            "B"
+          ]
+        }
+      ],
+      "segs": [
+        {
+          "say": "De [Do] a [Sol] hay tres tonos y medio: una quinta justa.",
+          "cap": "5ª justa: 3½ tonos",
+          "item": 0
+        },
+        {
+          "say": "De [Do] a [Si] bemol, cinco tonos: una séptima menor.",
+          "cap": "7ª menor: 5 tonos",
+          "item": 1
+        },
+        {
+          "say": "Y de [Do] a [Si], cinco tonos y medio: una séptima mayor.",
+          "cap": "7ª mayor: 5½ tonos",
+          "item": 2
+        },
+        {
+          "say": "Con estos intervalos se arman todos los acordes que vamos a ver.",
+          "cap": "Con esto se arman los acordes",
+          "item": -1
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "Caug",
+      "segs": [
+        {
+          "say": "Próximamente: los acordes aumentados. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: acordes aumentados\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "id": "acordes-aumentados",
   "topic": "Acordes aumentados",
-  "label": "Acordes",
+  "label": "Cifrado de acordes",
   "ig_caption": "El acorde aumentado: tensión pura en tres notas ✨\n\n• Caug (o C+) = Do, Mi y Sol sostenido\n• Es un acorde mayor con la quinta subida medio tono\n• Ideal para pasar con suspenso de un acorde a otro: C → Caug → F\n\nGuardalo y probalo en tu instrumento.",
   "hashtags": [
     "teoriamusical",
@@ -131,11 +131,11 @@
     {
       "type": "cta",
       "sub": "Próximamente",
-      "headline": "Cdim · Csus4",
+      "headline": "Csus4 · Csus2",
       "segs": [
         {
-          "say": "Próximamente: los acordes disminuidos y suspendidos. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "Próximamente: dim y sus\nSeguí a @minutitomusical"
+          "say": "Próximamente: los acordes suspendidos. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: los acordes sus\nSeguí a @minutitomusical"
         }
       ]
     }

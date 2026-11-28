@@ -369,18 +369,23 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
             lbl = sc.get("diff_label", "nota que cambia")
             write(layer, "○ " + lbl, HAND, 40, dcol, W / 2, regions[-1][3] + (125 if visual[-1] in ("teclado", "guitarra", "bajo") else 80), ease(seg_t / 0.4) if not pg.get("diff") else 1)
     elif t == "grid":
-        items = sc["items"]; li = g.get("item", -1); n = len(items); cw = min(140, 960 / n); x0 = W / 2 - cw * n / 2
+        items = sc["items"]; li = g.get("item", -1); n = len(items); cw = min(320, 960 / n); x0 = W / 2 - cw * n / 2
         ts = fit(max((it["top"] for it in items), key=len), TITLE, 96, cw - 10)
+        bs = min(fit(it.get("bottom", "") or "x", HAND, 46 if cw > 120 else 36, cw - 16) for it in items)
         for i, it in enumerate(items):
             cx = x0 + cw * (i + 0.5); vis = ease((scene_t - 0.12 * i) / 0.4); on = i == li
             write(layer, it["top"], TITLE, ts, AMARILLA if on else TIZA, cx, 330, vis)
             arrow(d, (cx, 400), (cx, 470), GRIS, 4, 40 + i, vis)
-            write(layer, it.get("bottom", ""), HAND, 46 if cw > 120 else 36, AMARILLA if on else TIZA, cx, 520, ease((scene_t - 0.12 * i - 0.3) / 0.4))
-            if on: circle(d, cx, 420, cw * 0.48, 150, AMARILLA, 5, 70 + i, k)
+            write(layer, it.get("bottom", ""), HAND, bs, AMARILLA if on else TIZA, cx, 520, ease((scene_t - 0.12 * i - 0.3) / 0.4))
+            if on: circle(d, cx, 420, min(cw * 0.48, 150), 150, AMARILLA, 5, 70 + i, k)
         # base: pentagrama + teclado también aquí
         from .theory import Note
         notes = []
         for it in items:
+            for nn in it.get("notes", []):
+                L = nn[0]; acc = {"#": 1, "b": -1}.get(nn[1:], 0); base = 60 + NATURAL[L] + acc
+                if notes and base <= notes[-1].midi and len(it["notes"]) > 1 and nn != it["notes"][0]: base += 12
+                notes.append(Note(L, acc, base))
             if it.get("note"):
                 L = it["note"][0]; acc = {"#": 1, "b": -1}.get(it["note"][1:], 0)
                 notes.append(Note(L, acc, 60 + NATURAL[L] + acc))

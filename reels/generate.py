@@ -95,10 +95,12 @@ def validate(spec):
             for it in s.get("items", []):
                 if it.get("chord"): chk_sym(it["chord"], w)
                 if it.get("note") and not re.fullmatch(r"[A-G][#b]?", it["note"]): errs.append(f"{w}: nota inválida {it['note']}.")
+                for nn in it.get("notes", []):
+                    if not re.fullmatch(r"[A-G][#b]?", nn): errs.append(f"{w}: nota inválida {nn}.")
             for g in s["segs"]:
                 if not -1 <= g.get("item", -1) < n: errs.append(f"{w}: item fuera de rango.")
                 for it in g.get("play_items") or []:
-                    if not 0 <= it < n or not s["items"][it].get("chord"): errs.append(f"{w}: play_items debe apuntar a items con 'chord'.")
+                    if not 0 <= it < n or not (s["items"][it].get("chord") or s["items"][it].get("notes")): errs.append(f"{w}: play_items debe apuntar a items con 'chord' o 'notes'.")
         if t == "summary":
             rows = s.get("rows", [])
             if not 2 <= len(rows) <= 6: errs.append(f"{w}: summary necesita 2–6 filas.")

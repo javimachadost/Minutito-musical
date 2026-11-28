@@ -1,0 +1,149 @@
+{
+  "id": "acordes-suspendidos",
+  "topic": "Acordes suspendidos: sus2 y sus4",
+  "label": "Cifrado de acordes",
+  "ig_caption": "Csus4 y Csus2: los acordes sin tercera 🎹\n\n• sus = suspendido: no tiene tercera\n• sus4: la tercera se cambia por la cuarta (Do, Fa, Sol)\n• sus2: la tercera se cambia por la segunda (Do, Re, Sol)\n• Sin tercera no es ni mayor ni menor: suena abierto\n• El sus4 suele resolver al acorde mayor\n\nGuardalo para la próxima vez que lo veas en un cifrado.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "acordes",
+    "cifrado",
+    "aprendemusica",
+    "piano",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "Csus4",
+        "Csus2"
+      ],
+      "headline": "¿Sus?",
+      "segs": [
+        {
+          "say": "¿Viste {Csus4} o {Csus2} en un cifrado y no sabés qué tocar?",
+          "cap": "¿Csus4? ¿Csus2?"
+        },
+        {
+          "say": "¡Te lo explico en un minutito!",
+          "cap": "En un minutito"
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "Csus4",
+      "name": "Do suspendido cuarta",
+      "compare_to": "C",
+      "segs": [
+        {
+          "say": "Sus significa suspendido: es un acorde que no tiene tercera.",
+          "cap": "sus = sin tercera",
+          "show": "compare"
+        },
+        {
+          "say": "En {Csus4}, la tercera se cambia por la cuarta: el [Mi] sube a [Fa].",
+          "cap": "sus4: Mi → Fa",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "Csus2",
+      "name": "Do suspendido segunda",
+      "compare_to": "C",
+      "segs": [
+        {
+          "say": "En {Csus2}, la tercera se cambia por la segunda: el [Mi] baja a [Re].",
+          "cap": "sus2: Mi → Re",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "Csus4",
+          "bottom": "tensión",
+          "chord": "Csus4"
+        },
+        {
+          "top": "C",
+          "bottom": "resolución",
+          "chord": "C"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Sin tercera, el acorde no es ni mayor ni menor: suena abierto.",
+          "cap": "Ni mayor ni menor: suena abierto",
+          "item": -1
+        },
+        {
+          "say": "Por eso el sus cuatro suele resolver al acorde mayor.",
+          "cap": "sus4 → resuelve al mayor",
+          "item": 0
+        },
+        {
+          "play_items": [
+            0,
+            1
+          ],
+          "dur": 1.4,
+          "cap": "Escuchá cómo resuelve"
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "Csus4",
+          "text": "4ª en lugar de 3ª"
+        },
+        {
+          "symbol": "Csus2",
+          "text": "2ª en lugar de 3ª"
+        }
+      ],
+      "segs": [
+        {
+          "say": "En resumen, sus cuatro: la cuarta en lugar de la tercera.",
+          "cap": "sus4 → 4ª en vez de 3ª",
+          "row": 0
+        },
+        {
+          "say": "Y sus dos: la segunda en lugar de la tercera.",
+          "cap": "sus2 → 2ª en vez de 3ª",
+          "row": 1
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "C° · Cø",
+      "segs": [
+        {
+          "say": "Próximamente: los acordes disminuidos y semidisminuidos. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: disminuidos y semidisminuidos\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "id": "power-chords",
   "topic": "Power chords: C5",
-  "label": "Acordes",
+  "label": "Cifrado de acordes",
   "ig_caption": "El power chord: el acorde del rock 🤘\n\n• C5 = solo Do y Sol: fundamental y quinta\n• Sin tercera: ni mayor ni menor\n• Por eso suena tan bien con distorsión\n\nGuardalo y contame qué riff te sale con power chords.",
   "hashtags": [
     "teoriamusical",
@@ -109,11 +109,11 @@
     {
       "type": "cta",
       "sub": "Próximamente",
-      "headline": "G · D · A",
+      "headline": "La barra: C/E",
       "segs": [
         {
-          "say": "Próximamente: los acordes con sostenidos. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "Próximamente: acordes con sostenidos\nSeguí a @minutitomusical"
+          "say": "Próximamente: qué significa la barra en un acorde como {C/E}. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: la barra en C/E\nSeguí a @minutitomusical"
         }
       ]
     }

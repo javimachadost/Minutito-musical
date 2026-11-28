@@ -1,34 +1,35 @@
 {
-  "id": "ejemplo-dim-sus",
-  "topic": "Acordes disminuidos y suspendidos",
+  "id": "disminuidos-y-semidisminuidos",
+  "topic": "Disminuidos y semidisminuidos",
   "label": "Cifrado de acordes",
-  "ig_caption": "¿Cdim? ¿Csus4? Dos símbolos que asustan y son muy simples 🎹\n\n• dim = tercera menor y quinta disminuida\n• sus4 = la tercera se cambia por la cuarta\n• sus2 = la tercera se cambia por la segunda\n\nGuardalo para tu próxima partitura y contame en comentarios qué acorde te cuesta leer.",
+  "ig_caption": "Cdim, Cm7b5 y Cdim7: la familia disminuida 🌙\n\n• Cdim (o C°) = tríada disminuida: dos terceras menores, Do, Mi♭, Sol♭\n• Cm7b5 (o Cø) = semidisminuido: le sumás la séptima menor, Si♭\n• Cdim7 (o C°7) = disminuido con séptima: la séptima baja otro ½ tono, Si𝄫\n\nGuardalo para cuando veas un círculo en un cifrado.",
   "hashtags": [
     "teoriamusical",
     "armonia",
     "acordes",
+    "cifrado",
     "aprendemusica",
     "piano",
-    "guitarra",
-    "musicos"
+    "musicos",
+    "jazz"
   ],
   "scenes": [
     {
       "type": "hook",
       "symbols": [
         "Cdim",
-        "Csus4",
-        "Csus2"
+        "Cm7b5",
+        "Cdim7"
       ],
-      "headline": "¿Y estos?",
+      "headline": "La familia disminuida",
       "segs": [
         {
-          "say": "¿Te encontrás con {Cdim} o {Csus4} en una partitura y no sabés qué tocar?",
-          "cap": "¿Cdim? ¿Csus4? ¿Qué se toca?"
+          "say": "¿Un círculo, un círculo tachado, eme siete bemol cinco? ¿Qué significa todo eso?",
+          "cap": "¿°? ¿ø? ¿m7b5?"
         },
         {
-          "say": "¡Son más fáciles de lo que parecen!",
-          "cap": "Más fáciles de lo que parecen"
+          "say": "¡Te lo explico en un minutito!",
+          "cap": "En un minutito"
         }
       ]
     },
@@ -39,13 +40,13 @@
       "compare_to": "Cm",
       "segs": [
         {
-          "say": "Dim significa disminuido. Parte del acorde menor, {Cm}.",
-          "cap": "dim = disminuido",
+          "say": "Partimos de la tríada menor, {Cm}: una tercera menor y una tercera mayor.",
+          "cap": "Cm: 3ª menor + 3ª mayor",
           "show": "compare"
         },
         {
-          "say": "Y además baja la quinta medio tono.",
-          "cap": "La 5ª baja ½ tono",
+          "say": "Si bajamos la quinta medio tono, tenemos {Cdim}: dos terceras menores.",
+          "cap": "Cdim: 5ª baja ½ tono",
           "show": "chord"
         },
         {
@@ -53,23 +54,23 @@
         },
         {
           "play": true
+        },
+        {
+          "say": "Se escribe dim o con un circulito al lado de la letra.",
+          "cap": "Cdim = C°",
+          "show": "chord"
         }
       ]
     },
     {
       "type": "chord",
-      "symbol": "Csus4",
-      "name": "Do suspendido cuarta",
-      "compare_to": "C",
+      "symbol": "Cm7b5",
+      "name": "Do semidisminuido",
+      "compare_to": "Cdim",
       "segs": [
         {
-          "say": "Sus significa suspendido: el acorde no tiene tercera.",
-          "cap": "sus = sin tercera",
-          "show": "compare"
-        },
-        {
-          "say": "En {Csus4}, la tercera se cambia por la cuarta.",
-          "cap": "sus4: 3ª → 4ª",
+          "say": "Si a la tríada disminuida le sumás una séptima menor, tenés el semidisminuido.",
+          "cap": "Cdim + 7ª menor",
           "show": "chord"
         },
         {
@@ -77,18 +78,23 @@
         },
         {
           "play": true
+        },
+        {
+          "say": "Se escribe eme siete bemol cinco, o con un círculo tachado.",
+          "cap": "Cm7b5 = Cø",
+          "show": "chord"
         }
       ]
     },
     {
       "type": "chord",
-      "symbol": "Csus2",
-      "name": "Do suspendido segunda",
-      "compare_to": "C",
+      "symbol": "Cdim7",
+      "name": "Do disminuido séptima",
+      "compare_to": "Cm7b5",
       "segs": [
         {
-          "say": "Y en {Csus2}, la tercera se cambia por la segunda.",
-          "cap": "sus2: 3ª → 2ª",
+          "say": "Y si esa séptima baja otro medio tono, llegamos a {Cdim7}.",
+          "cap": "La 7ª baja otro ½ tono",
           "show": "chord"
         },
         {
@@ -96,6 +102,11 @@
         },
         {
           "play": true
+        },
+        {
+          "say": "Se escribe dim siete, o con un circulito y un siete.",
+          "cap": "Cdim7 = C°7",
+          "show": "chord"
         }
       ]
     },
@@ -104,31 +115,31 @@
       "rows": [
         {
           "symbol": "Cdim",
-          "text": "menor + 5ª disminuida"
+          "text": "C° · dos 3ª menores"
         },
         {
-          "symbol": "Csus4",
-          "text": "4ª en lugar de 3ª"
+          "symbol": "Cm7b5",
+          "text": "Cø · + 7ª menor"
         },
         {
-          "symbol": "Csus2",
-          "text": "2ª en lugar de 3ª"
+          "symbol": "Cdim7",
+          "text": "C°7 · 7ª disminuida"
         }
       ],
       "segs": [
         {
-          "say": "En resumen, dim: menor con la quinta bajada.",
-          "cap": "dim → 5ª disminuida",
+          "say": "En resumen, el circulito es la tríada disminuida.",
+          "cap": "° → disminuido",
           "row": 0
         },
         {
-          "say": "Sus cuatro: cuarta en vez de tercera.",
-          "cap": "sus4 → 4ª en vez de 3ª",
+          "say": "El círculo tachado es el semidisminuido, con séptima menor.",
+          "cap": "ø → semidisminuido",
           "row": 1
         },
         {
-          "say": "Sus dos: segunda en vez de tercera.",
-          "cap": "sus2 → 2ª en vez de 3ª",
+          "say": "Y el circulito con siete lleva la séptima disminuida.",
+          "cap": "°7 → séptima disminuida",
           "row": 2
         }
       ]
@@ -136,11 +147,11 @@
     {
       "type": "cta",
       "sub": "Próximamente",
-      "headline": "C5",
+      "headline": "C6 · Cadd9",
       "segs": [
         {
-          "say": "Próximamente: los power chords, los acordes del rock. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "Próximamente: los power chords\nSeguí a @minutitomusical"
+          "say": "Próximamente: los acordes de sexta y novena. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: sexta y novena\nSeguí a @minutitomusical"
         }
       ]
     }

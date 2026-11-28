@@ -129,6 +129,9 @@ def compile_spec(spec):
                     for it in sc["items"][:r["item"] + 1]:
                         if it.get("note"): ks.append(60 + NATURAL[it["note"][0]] + {"#": 1, "b": -1}.get(it["note"][1:], 0))
                     r["keys"] = ks
+                elif r["item"] >= 0 and sc["items"][r["item"]].get("notes"):
+                    r["keys"] = notes_midi(sc["items"][r["item"]]["notes"])
+                    if g.get("play"): r["sound"] = r["keys"]
                 elif r["item"] >= 0:
                     it = sc["items"][r["item"]]
                     if it.get("chord"):
@@ -153,6 +156,16 @@ def compile_spec(spec):
         out["segs"] = segs
         scenes.append(out)
     return scenes
+
+def notes_midi(names):
+    """["C", "E"] -> [60, 64]; cada nota sube por encima de la anterior (intervalos ascendentes)."""
+    out = []
+    for nn in names:
+        m = 60 + NATURAL[nn[0]] + {"#": 1, "b": -1}.get(nn[1:], 0)
+        while out and m <= out[-1] and nn != names[0]: m += 12
+        out.append(m)
+    return out
+
 
 def kb_range(ms):
     lo = min(ms) - (min(ms) % 12)

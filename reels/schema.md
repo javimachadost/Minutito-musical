@@ -47,6 +47,7 @@ Un guion es un JSON con esta forma:
  "segs": [{"say": "...", "cap": "...", "item": -1}, {"say": "...", "cap": "...", "item": 0}]}
 ```
 
+Un item puede llevar `"notes": ["C", "E"]` para mostrar (y hacer sonar con play_items) un intervalo: dos notas a la vez.
 Con `"acumular": true` en la escena grid, las notas se van sumando en el teclado (útil para construir un acorde nota a nota).
 Para progresiones, usa items con `"chord"` y un seg `{"play_items": [0, 1, 2, 3], "cap": "Escuchá la progresión"}`:
 cada acorde suena en orden mientras se ilumina (opcional `"dur"`, segundos por acorde, por defecto 1.1).

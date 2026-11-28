@@ -1,7 +1,7 @@
 {
   "id": "sexta-y-novena",
   "topic": "Sexta y novena: C6, Cadd9 y C9",
-  "label": "Acordes",
+  "label": "Cifrado de acordes",
   "ig_caption": "Tres maneras de darle color a un acorde mayor 🎨\n\n• C6: suma la sexta (La)\n• Cadd9: suma la novena (Re), sin séptima\n• C9: séptima menor + novena\n\nGuardalo y contame cuál te gusta más.",
   "hashtags": [
     "teoriamusical",
@@ -126,11 +126,11 @@
     {
       "type": "cta",
       "sub": "Próximamente",
-      "headline": "C9 · Cmaj9",
+      "headline": "C5",
       "segs": [
         {
-          "say": "Próximamente: las séptimas con novena. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "Próximamente: séptimas con novena\nSeguí a @minutitomusical"
+          "say": "Próximamente: los power chords, los acordes del rock. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: los power chords\nSeguí a @minutitomusical"
         }
       ]
     }

@@ -144,11 +144,11 @@
     {
       "type": "cta",
       "sub": "Próximamente",
-      "headline": "El círculo de quintas",
+      "headline": "Acordes relativos",
       "segs": [
         {
-          "say": "Próximamente: el círculo de quintas. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "Próximamente: el círculo de quintas\nSeguí a @minutitomusical"
+          "say": "Próximamente: por qué {C} y {Am} son parientes. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: acordes relativos\nSeguí a @minutitomusical"
         }
       ]
     }
