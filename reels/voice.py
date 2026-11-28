@@ -82,6 +82,27 @@ def _speak_chatterbox(text):
     return np.asarray(wav.squeeze().cpu().numpy(), dtype=np.float32), m.sr
 
 
+def noise_gate(y, sr, thr_db=-24, floor=0.06, attack=0.008, release=0.06):
+    """Baja casi a cero los tramos sin voz (murmullos, respiraciones, siseo) entre palabras."""
+    hop = int(0.01 * sr); n = len(y) // hop
+    if n < 3: return y
+    fr = y[:n * hop].reshape(n, hop)
+    db = 20 * np.log10(np.sqrt((fr ** 2).mean(axis=1)) + 1e-9); db -= db.max()
+    abierto = (db > thr_db).astype(np.float32)
+    # mantener abierta la puerta un poco alrededor de la voz para no comerse consonantes
+    k = np.ones(7, np.float32); abierto = np.minimum(1, np.convolve(abierto, k, mode="same"))
+    g = np.where(abierto > 0, 1.0, floor).astype(np.float32)
+    # suavizado asimétrico: abre rápido, cierra lento
+    out = np.empty_like(g); cur = g[0]
+    a_c, r_c = np.exp(-0.01 / attack), np.exp(-0.01 / release)
+    for i, t in enumerate(g):
+        c = a_c if t > cur else r_c
+        cur = t + (cur - t) * c; out[i] = cur
+    env = np.repeat(out, hop)
+    env = np.concatenate([env, np.full(len(y) - len(env), out[-1], np.float32)])
+    return (y * env).astype(np.float32)
+
+
 def clean_speech(s, sr, thr_db=-24, max_gap=0.45, keep_gap=0.28):
     """Quita murmullos y ruidos fuera de la voz: recorta el principio y el final al primer y último
     tramo con voz real, acorta las pausas internas largas y silencia el ruido de fondo entre palabras."""
@@ -115,6 +136,7 @@ def clean_speech(s, sr, thr_db=-24, max_gap=0.45, keep_gap=0.28):
             while j < end and speech[j]: j += 1
             out.append(s[i * hop:j * hop]); i = j
     y = np.concatenate(out).astype(np.float32)
+    y = noise_gate(y, sr)
     f = min(len(y) // 4, int(0.012 * sr))
     if f > 0: y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f)
     return y
@@ -162,7 +184,7 @@ def puntuar(audio, sr, texto):
 def speak(text, cache_dir=None):
     """Devuelve audio float32 mono a 44.1 kHz, recortado y normalizado."""
     tag = f"cb|{os.path.basename(VOICE_REF)}" if ENGINE == "chatterbox" else f"{VOICE}|{SPEED}|{SESEO}"
-    key = hashlib.sha1(f"v2|{tag}|{text}".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"v3|{tag}|{text}".encode()).hexdigest()[:16]
     if cache_dir:
         os.makedirs(cache_dir, exist_ok=True)
         fn = os.path.join(cache_dir, key + ".npy")
