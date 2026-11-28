@@ -57,7 +57,6 @@ Si algún día quieres que publique sin pedir permiso, activa la variable `AUTO_
    - `ANTHROPIC_API_KEY`: la clave del paso 3
    - `IG_ACCESS_TOKEN`: el token del paso 2
    - `IG_USER_ID`: el ID del paso 2
-   - `GH_PAT`: un token de GitHub para que el sistema pueda renovar el de Instagram. Créalo en https://github.com/settings/personal-access-tokens/new: solo este repositorio, permiso **Secrets: Read and write**, caducidad 1 año.
 
 ### 6. Primera prueba
 1. Pestaña **Actions → "Generar Reel diario" → Run workflow**.

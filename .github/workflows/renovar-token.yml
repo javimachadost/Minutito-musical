@@ -1,7 +1,8 @@
 name: Renovar token de Instagram
 
-# El token de Instagram dura 60 días. Este flujo lo renueva el día 1 y el 15 de cada mes
-# y guarda el nuevo en el secreto IG_ACCESS_TOKEN. Necesita el secreto GH_PAT (ver README).
+# El token de Instagram Login (IG…) dura 60 días. Este flujo lo renueva el día 1 y el 15 de cada mes
+# y guarda el nuevo en el secreto IG_ACCESS_TOKEN (para eso necesita el secreto GH_PAT).
+# Con un token de usuario del sistema (EAA…), que no caduca, este flujo no hace nada.
 on:
   schedule:
     - cron: "17 3 1,15 * *"
@@ -18,11 +19,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q requests
-      - name: Renovar y guardar el token nuevo
+      - name: Renovar y guardar el token nuevo (con token de usuario del sistema no hace nada)
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
           TOKEN_FILE: /tmp/ig_token
         run: |
           python -m reels renovar-token
-          gh secret set IG_ACCESS_TOKEN --repo "${{ github.repository }}" < /tmp/ig_token
-          rm -f /tmp/ig_token
+          if [ -s /tmp/ig_token ]; then
+            gh secret set IG_ACCESS_TOKEN --repo "${{ github.repository }}" < /tmp/ig_token
+            rm -f /tmp/ig_token
+          fi

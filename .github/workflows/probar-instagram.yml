@@ -22,8 +22,9 @@ jobs:
         run: |
           python - <<'PY'
           import os, requests
-          r = requests.get(f"https://graph.instagram.com/v26.0/{os.environ['IG_USER_ID']}/content_publishing_limit",
-                           params={"fields": "quota_usage,config", "access_token": os.environ["IG_ACCESS_TOKEN"]}, timeout=30)
+          from reels.instagram import host
+          r = requests.get(f"{host()}/{os.environ['IG_USER_ID']}/content_publishing_limit",
+                           params={"fields": "quota_usage,config", "access_token": os.environ["IG_ACCESS_TOKEN"].strip()}, timeout=30)
           print(r.status_code, r.json())
           r.raise_for_status()
           PY

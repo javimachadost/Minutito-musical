@@ -148,6 +148,9 @@ def cmd_quien(a):
 def cmd_renovar(a):
     from .instagram import refresh_token
     tok, exp = refresh_token()
+    if tok is None:
+        print("El token es de usuario del sistema (no caduca): no hace falta renovarlo.")
+        return
     if os.environ.get("GITHUB_ACTIONS"): print(f"::add-mask::{tok}")
     dest = os.environ.get("TOKEN_FILE")
     if dest:
