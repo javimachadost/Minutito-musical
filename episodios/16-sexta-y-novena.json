@@ -1,0 +1,142 @@
+{
+  "id": "sexta-y-novena",
+  "topic": "Sexta y novena: C6, Cadd9 y C9",
+  "label": "Acordes",
+  "ig_caption": "Tres maneras de darle color a un acorde mayor 🎨\n\n• C6: suma la sexta (La)\n• Cadd9: suma la novena (Re), sin séptima\n• C9: séptima menor + novena\n\nGuardalo y contame cuál te gusta más.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "acordes",
+    "voicings",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "C6",
+        "Cadd9",
+        "C9"
+      ],
+      "headline": "¿Cuál es cuál?",
+      "segs": [
+        {
+          "say": "{C6}, {Cadd9} y {C9}: tres acordes que se confunden mucho.",
+          "cap": "C6, Cadd9 y C9"
+        },
+        {
+          "say": "¡Te los explico en un minutito!",
+          "cap": "En un minutito"
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "C6",
+      "name": "Do sexta",
+      "segs": [
+        {
+          "say": "{C6} suma a la tríada la sexta: el [La].",
+          "cap": "6 = suma la sexta",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ],
+      "compare_to": "C"
+    },
+    {
+      "type": "chord",
+      "symbol": "Cadd9",
+      "name": "Do con novena agregada",
+      "segs": [
+        {
+          "say": "{Cadd9} suma la novena, el [Re], pero sin séptima.",
+          "cap": "add9 = novena, sin séptima",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ],
+      "compare_to": "C"
+    },
+    {
+      "type": "chord",
+      "symbol": "C9",
+      "name": "Do novena",
+      "segs": [
+        {
+          "say": "En cambio {C9} lleva la séptima menor y además la novena.",
+          "cap": "9 = séptima menor + novena",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ],
+      "compare_to": "C"
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "C6",
+          "text": "+ 6ª"
+        },
+        {
+          "symbol": "Cadd9",
+          "text": "+ 9ª, sin 7ª"
+        },
+        {
+          "symbol": "C9",
+          "text": "+ 7ª menor y 9ª"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen.",
+          "cap": "Resumen"
+        },
+        {
+          "say": "Seis suma la sexta.",
+          "cap": "6 → sexta",
+          "row": 0
+        },
+        {
+          "say": "Add nueve suma solo la novena.",
+          "cap": "add9 → solo la novena",
+          "row": 1
+        },
+        {
+          "say": "Y nueve suma séptima y novena.",
+          "cap": "9 → séptima y novena",
+          "row": 2
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "C9 · Cmaj9",
+      "segs": [
+        {
+          "say": "Próximamente: las séptimas con novena. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: séptimas con novena\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

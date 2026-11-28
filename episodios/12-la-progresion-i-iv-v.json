@@ -1,0 +1,161 @@
+{
+  "id": "la-progresion-i-iv-v",
+  "topic": "La progresión I–IV–V",
+  "label": "Armonía",
+  "ig_caption": "I–IV–V: la base del blues, el rock y el folk 🎸\n\n• En Do: C · F · G\n• En Sol: G · C · D\n• Tres acordes que alcanzan para miles de canciones\n\nGuardalo y tocala en tu instrumento.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "acordes",
+    "blues",
+    "rock",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "C",
+        "F",
+        "G"
+      ],
+      "headline": "Tres acordes",
+      "segs": [
+        {
+          "say": "Con solo tres acordes podés tocar miles de canciones de rock y de blues.",
+          "cap": "3 acordes, miles de canciones"
+        },
+        {
+          "say": "¡Escuchá!",
+          "cap": "Escuchá"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "C",
+          "bottom": "I",
+          "chord": "C"
+        },
+        {
+          "top": "F",
+          "bottom": "IV",
+          "chord": "F"
+        },
+        {
+          "top": "G",
+          "bottom": "V",
+          "chord": "G"
+        }
+      ],
+      "segs": [
+        {
+          "say": "En la tonalidad de [Do] son {C}, {F} y {G}.",
+          "cap": "C · F · G",
+          "item": -1
+        },
+        {
+          "play_items": [
+            0,
+            1,
+            2,
+            0
+          ],
+          "dur": 1.1,
+          "cap": "Escuchá la progresión"
+        },
+        {
+          "say": "Son los grados uno, cuatro y cinco de la escala.",
+          "cap": "I – IV – V",
+          "item": -1
+        },
+        {
+          "say": "El uno es la casa, el cuatro se aleja y el cinco pide volver.",
+          "cap": "Casa · salida · tensión",
+          "item": 2
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "G",
+          "bottom": "I",
+          "chord": "G"
+        },
+        {
+          "top": "C",
+          "bottom": "IV",
+          "chord": "C"
+        },
+        {
+          "top": "D",
+          "bottom": "V",
+          "chord": "D"
+        }
+      ],
+      "segs": [
+        {
+          "say": "En [Sol] sería {G}, {C} y {D}.",
+          "cap": "En Sol: G · C · D",
+          "item": -1
+        },
+        {
+          "play_items": [
+            0,
+            1,
+            2,
+            0
+          ],
+          "dur": 1.1,
+          "cap": "Misma receta, otra tonalidad"
+        },
+        {
+          "say": "Cambian los acordes, pero la sensación de casa, salida y vuelta es la misma.",
+          "cap": "Misma sensación",
+          "item": -1
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "C",
+          "text": "I · casa"
+        },
+        {
+          "symbol": "F",
+          "text": "IV · salida"
+        },
+        {
+          "symbol": "G",
+          "text": "V · tensión"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen: uno, cuatro y cinco. La base del blues, del rock y del folk.",
+          "cap": "I – IV – V",
+          "row": -1
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "4 acordes",
+      "segs": [
+        {
+          "say": "Próximamente: los cuatro acordes que suenan en miles de canciones. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: los 4 acordes del pop\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

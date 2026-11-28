@@ -1,28 +1,12 @@
-# Un tema por línea, en el orden en que se publicarán.
+# Temas para los próximos vídeos automáticos, en orden de publicación.
 # Formato: Título | indicaciones opcionales para el guion
 # Las líneas que empiezan por # se ignoran. Se pueden añadir, quitar o reordenar cuando quieras.
-Cifrado de acordes: letras, mayor y menor | usa una escena grid con C D E F G A B → Do Re Mi Fa Sol La Si; luego C y Cm
-Acordes con séptima: C7, Cmaj7 y Cm7 | compara cada uno con su tríada
-Acordes disminuidos y semidisminuidos | Cdim, Cdim7 y Cm7b5; compara con Cm
-Acordes suspendidos: sus2 y sus4 | compara con C
-Inversiones y la barra: C/E y C/G | explica que la nota tras la barra es el bajo
-Acordes aumentados | Caug comparado con C
-Sexta y novena: C6, Cadd9 y C9 | compara con C
-Cómo se construye una tríada | grid con los grados 1 3 5 sobre Do; usa C y Cm
-Los grados del acorde: tercera, quinta y séptima | usa Cmaj7
-La escala mayor y sus acordes | grid con I ii iii IV V vi vii° en Do y sus acordes
-La progresión I–IV–V | en Do: C, F, G
-La progresión ii–V–I del jazz | en Do: Dm7, G7, Cmaj7
-La progresión de los cuatro acordes: I–V–vi–IV | en Do: C, G, Am, F
-Acorde dominante: por qué G7 quiere ir a C | tritono entre Si y Fa
-Mayor contra menor: qué cambia en el sonido | C contra Cm, G contra Gm
-Acordes en tonalidades con bemoles: F, Bb y Eb | deletrea bien las alteraciones
-Acordes en tonalidades con sostenidos: G, D y A | deletrea bien las alteraciones
-El acorde menor con séptima mayor: CmMaj7 | compara con Cm7
-Acordes de séptima con novena: C9, Cmaj9 y Cm9
-El acorde 7sus4 | compara con C7
-Power chords: C5 | sin tercera; compara con C
-Dominantes alterados: C7b9 y C7#9 | compara con C7
-Acordes relativos: C y Am | comparten dos notas
-El círculo de quintas explicado con acordes | grid C G D A E B
-Intercambio modal: el iv menor (F → Fm) | en Do mayor
+# Ya hechos (episodios/01 a 23): cifrado, tríada, la barra, aumentados, dim y sus, power chords,
+# sostenidos, bemoles, escala mayor, círculo de quintas, relativos, I–IV–V, 4 acordes del pop,
+# dominante, ii–V–I, sexta y novena, séptimas con novena, 7sus4, dim7 y semidisminuido,
+# menor con séptima mayor, tensiones prohibidas, dominantes alterados, iv menor.
+Tensiones en el acorde menor séptima | qué tensiones suenan bien en Cm7: 9 y 11; compara con Cm7
+El ii–V–i en menor | en Do menor: Dm7b5, G7b9, Cm
+Sustitución tritonal | Db7 en lugar de G7 antes de C; comparten el tritono Fa–Si
+Acordes de paso disminuidos | C, C#dim7, Dm7: el disminuido como puente cromático
+La escala menor natural y sus acordes | en La menor: Am, Bdim, C, Dm, Em, F, G

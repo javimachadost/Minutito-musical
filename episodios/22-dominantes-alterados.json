@@ -1,0 +1,124 @@
+{
+  "id": "dominantes-alterados",
+  "topic": "Dominantes alterados: C7b9 y C7#9",
+  "label": "Armonía",
+  "ig_caption": "C7b9 y C7#9: el dominante con picante 🌶️\n\n• C7b9: la novena baja medio tono (Re♭)\n• C7#9: la novena sube medio tono (Re♯)\n• El 7#9 es el famoso «acorde Hendrix»\n\nGuardalo y probalos antes de resolver.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "acordes",
+    "jazz",
+    "blues",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "C7b9",
+        "C7#9"
+      ],
+      "headline": "Con picante",
+      "segs": [
+        {
+          "say": "¿Qué hacen un bemol y un sostenido al lado de la novena?",
+          "cap": "¿C7b9? ¿C7#9?"
+        },
+        {
+          "say": "¡Te lo explico en un minutito!",
+          "cap": "En un minutito"
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "C7",
+      "name": "Do séptima",
+      "segs": [
+        {
+          "say": "Partimos de {C7}, el dominante.",
+          "cap": "Partimos de C7"
+        },
+        {
+          "notes": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "C7b9",
+      "name": "Do séptima con novena menor",
+      "segs": [
+        {
+          "say": "En {C7b9}, la novena baja medio tono: [Re] bemol.",
+          "cap": "b9: la novena baja ½ tono",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ],
+      "compare_to": "C7"
+    },
+    {
+      "type": "chord",
+      "symbol": "C7#9",
+      "name": "Do séptima con novena aumentada",
+      "segs": [
+        {
+          "say": "En {C7#9}, la novena sube medio tono: [Re] sostenido.",
+          "cap": "#9: la novena sube ½ tono",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        },
+        {
+          "say": "Es el famoso acorde Hendrix.",
+          "cap": "¡El acorde Hendrix!",
+          "show": "chord"
+        }
+      ],
+      "compare_to": "C7"
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "C7b9",
+          "text": "9ª baja ½ tono"
+        },
+        {
+          "symbol": "C7#9",
+          "text": "9ª sube ½ tono"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen: alterar la novena le da más tensión al dominante, y la resolución suena más fuerte.",
+          "cap": "Más tensión → mejor resolución",
+          "row": -1
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "El iv menor",
+      "segs": [
+        {
+          "say": "Próximamente: el truco del cuatro menor. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: el iv menor\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

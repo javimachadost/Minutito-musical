@@ -100,6 +100,11 @@
           "item": -1
         },
         {
+          "say": "{C} y {Am}: de [Do] bajás tres semitonos y llegás a [La].",
+          "cap": "Do → La: tres semitonos",
+          "item": 0
+        },
+        {
           "say": "{G} y {Em}.",
           "cap": "G ↔ Em",
           "item": 1
@@ -142,11 +147,11 @@
     {
       "type": "cta",
       "sub": "Próximamente",
-      "headline": "La barra: C/E",
+      "headline": "I – IV – V",
       "segs": [
         {
-          "say": "Próximamente: qué significa la barra en un acorde como {C/E}. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "Próximamente: la barra en C/E\nSeguí a @minutitomusical"
+          "say": "Próximamente: la progresión base del blues y del rock. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: la progresión I–IV–V\nSeguí a @minutitomusical"
         }
       ]
     }

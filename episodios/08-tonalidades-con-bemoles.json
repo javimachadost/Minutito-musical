@@ -1,0 +1,129 @@
+{
+  "id": "tonalidades-con-bemoles",
+  "topic": "Acordes en tonalidades con bemoles: F, Bb y Eb",
+  "label": "Tonalidades",
+  "ig_caption": "Fa, Si♭ y Mi♭ mayor: el mundo de los bemoles ♭\n\n• F = Fa, La, Do\n• Bb = Si♭, Re, Fa\n• Eb = Mi♭, Sol, Si♭\n\nGuardalo: en el jazz y con vientos vas a usarlos todo el tiempo.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "acordes",
+    "tonalidades",
+    "jazz",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "F",
+        "Bb",
+        "Eb"
+      ],
+      "headline": "Con bemoles",
+      "segs": [
+        {
+          "say": "{F}, {Bb} y {Eb}: los acordes favoritos del jazz y de los vientos.",
+          "cap": "F, Bb y Eb"
+        },
+        {
+          "say": "¡Mirá sus notas!",
+          "cap": "Mirá sus notas"
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "F",
+      "name": "Fa mayor",
+      "segs": [
+        {
+          "say": "{F} es el primero: todas sus notas son naturales, sin ninguna alteración.",
+          "cap": "Fa mayor: sin alteraciones"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "Bb",
+      "name": "Si bemol mayor",
+      "segs": [
+        {
+          "say": "{Bb} empieza en una nota con bemol, y el resto de sus notas son naturales.",
+          "cap": "Si♭ mayor",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "Eb",
+      "name": "Mi bemol mayor",
+      "segs": [
+        {
+          "say": "Y {Eb} tiene dos notas con bemol: la fundamental y la quinta.",
+          "cap": "Mi♭ mayor: Mi♭ y Si♭",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "F",
+          "text": "Fa · La · Do"
+        },
+        {
+          "symbol": "Bb",
+          "text": "Si♭ · Re · Fa"
+        },
+        {
+          "symbol": "Eb",
+          "text": "Mi♭ · Sol · Si♭"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen.",
+          "cap": "Resumen"
+        },
+        {
+          "say": "Las tres son tríadas mayores: misma forma, distinta altura.",
+          "cap": "Misma forma, distinta altura",
+          "row": 2
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "La escala mayor",
+      "segs": [
+        {
+          "say": "Próximamente: los siete acordes que esconde la escala mayor. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: los acordes de la escala\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

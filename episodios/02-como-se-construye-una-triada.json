@@ -154,11 +154,11 @@
     {
       "type": "cta",
       "sub": "Próximamente",
-      "headline": "Acordes relativos",
+      "headline": "La barra: C/E",
       "segs": [
         {
-          "say": "Próximamente: por qué {C} y {Am} son parientes. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "Próximamente: acordes relativos\nSeguí a @minutitomusical"
+          "say": "Próximamente: qué significa la barra en un acorde como {C/E}. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: la barra en C/E\nSeguí a @minutitomusical"
         }
       ]
     }

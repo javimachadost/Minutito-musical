@@ -1,0 +1,178 @@
+{
+  "id": "el-circulo-de-quintas",
+  "topic": "El círculo de quintas con acordes",
+  "label": "Tonalidades",
+  "ig_caption": "El círculo de quintas, explicado con acordes 🔄\n\n• Subiendo de quinta en quinta: C · G · D · A · E · B\n• Cada paso suma un sostenido\n• Hacia el otro lado: F · B♭ · E♭ · A♭, sumando bemoles\n\nGuardalo: es el mapa de todas las tonalidades.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "acordes",
+    "tonalidades",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "C",
+        "G",
+        "D"
+      ],
+      "headline": "El círculo",
+      "segs": [
+        {
+          "say": "El círculo de quintas es el mapa de todas las tonalidades.",
+          "cap": "El mapa de las tonalidades"
+        },
+        {
+          "say": "¡Y se arma muy fácil!",
+          "cap": "Se arma muy fácil"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "C",
+          "bottom": "0 ♯",
+          "chord": "C"
+        },
+        {
+          "top": "G",
+          "bottom": "1 ♯",
+          "chord": "G"
+        },
+        {
+          "top": "D",
+          "bottom": "2 ♯",
+          "chord": "D"
+        },
+        {
+          "top": "A",
+          "bottom": "3 ♯",
+          "chord": "A"
+        },
+        {
+          "top": "E",
+          "bottom": "4 ♯",
+          "chord": "E"
+        },
+        {
+          "top": "B",
+          "bottom": "5 ♯",
+          "chord": "B"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Empezá en [Do] y subí de quinta en quinta.",
+          "cap": "Subí de quinta en quinta",
+          "item": 0
+        },
+        {
+          "play_items": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "dur": 0.9,
+          "cap": "C · G · D · A · E · B"
+        },
+        {
+          "say": "Fijate: de [Do] a [Sol] hay una quinta, de [Sol] a [Re] otra, y así sigue.",
+          "cap": "Do → Sol → Re: quintas",
+          "item": 2
+        },
+        {
+          "say": "Cada paso suma un sostenido a la tonalidad.",
+          "cap": "Cada paso suma un ♯",
+          "item": -1
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "F",
+          "bottom": "1 ♭",
+          "chord": "F"
+        },
+        {
+          "top": "Bb",
+          "bottom": "2 ♭",
+          "chord": "Bb"
+        },
+        {
+          "top": "Eb",
+          "bottom": "3 ♭",
+          "chord": "Eb"
+        },
+        {
+          "top": "Ab",
+          "bottom": "4 ♭",
+          "chord": "Ab"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Y si vas para el otro lado, bajando de quinta en quinta, se suman bemoles.",
+          "cap": "Al revés: se suman ♭",
+          "item": -1
+        },
+        {
+          "play_items": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "dur": 0.9,
+          "cap": "F · B♭ · E♭ · A♭"
+        },
+        {
+          "say": "Al final los dos caminos se juntan y el círculo se cierra.",
+          "cap": "Los dos caminos se juntan",
+          "item": -1
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "G",
+          "text": "1 sostenido"
+        },
+        {
+          "symbol": "F",
+          "text": "1 bemol"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen: hacia la derecha, sostenidos. Hacia la izquierda, bemoles.",
+          "cap": "→ sostenidos · ← bemoles",
+          "row": -1
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "Acordes relativos",
+      "segs": [
+        {
+          "say": "Próximamente: por qué {C} y {Am} son parientes. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: acordes relativos\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

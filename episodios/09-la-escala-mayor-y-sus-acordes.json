@@ -1,0 +1,156 @@
+{
+  "id": "la-escala-mayor-y-sus-acordes",
+  "topic": "La escala mayor y sus acordes",
+  "label": "Escalas",
+  "ig_caption": "Cada escala mayor esconde 7 acordes 🎹\n\n• En Do: C · Dm · Em · F · G · Am · Bdim\n• Patrón: mayor, menor, menor, mayor, mayor, menor, disminuido\n• Sirve en cualquier tonalidad\n\nGuardalo: es la base para entender cualquier canción.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "acordes",
+    "escalas",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "C",
+        "Dm",
+        "Em"
+      ],
+      "headline": "7 acordes",
+      "segs": [
+        {
+          "say": "¿Sabías que cada escala mayor esconde siete acordes?",
+          "cap": "Cada escala esconde 7 acordes"
+        },
+        {
+          "say": "¡Vamos a sacarlos!",
+          "cap": "Vamos a sacarlos"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "C",
+          "bottom": "I",
+          "chord": "C"
+        },
+        {
+          "top": "Dm",
+          "bottom": "ii",
+          "chord": "Dm"
+        },
+        {
+          "top": "Em",
+          "bottom": "iii",
+          "chord": "Em"
+        },
+        {
+          "top": "F",
+          "bottom": "IV",
+          "chord": "F"
+        },
+        {
+          "top": "G",
+          "bottom": "V",
+          "chord": "G"
+        },
+        {
+          "top": "Am",
+          "bottom": "vi",
+          "chord": "Am"
+        },
+        {
+          "top": "Bdim",
+          "bottom": "vii°",
+          "chord": "Bdim"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Tomá la escala de [Do] y armá una tríada sobre cada nota, usando solo notas de la escala.",
+          "cap": "Una tríada sobre cada nota",
+          "item": -1
+        },
+        {
+          "play_items": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "dur": 0.9,
+          "cap": "C · Dm · Em · F · G · Am · Bdim"
+        },
+        {
+          "say": "Primero {C}, mayor.",
+          "cap": "I: mayor",
+          "item": 0
+        },
+        {
+          "say": "Después {Dm} y {Em}, menores.",
+          "cap": "ii y iii: menores",
+          "item": 2
+        },
+        {
+          "say": "{F} y {G}, mayores. {Am}, menor.",
+          "cap": "IV y V mayores · vi menor",
+          "item": 5
+        },
+        {
+          "say": "Y por último {Bdim}, disminuido.",
+          "cap": "vii°: disminuido",
+          "item": 6
+        },
+        {
+          "say": "Es la misma receta en todas las tonalidades mayores: ¡aprendela una vez y te sirve para siempre!",
+          "cap": "Misma receta en todas",
+          "item": -1
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "C",
+          "text": "I · IV · V → mayores"
+        },
+        {
+          "symbol": "Dm",
+          "text": "ii · iii · vi → menores"
+        },
+        {
+          "symbol": "Bdim",
+          "text": "vii° → disminuido"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen: mayor, menor, menor, mayor, mayor, menor y disminuido. Y sirve en cualquier tonalidad.",
+          "cap": "M · m · m · M · M · m · dim",
+          "row": -1
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "El círculo de quintas",
+      "segs": [
+        {
+          "say": "Próximamente: el círculo de quintas. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: el círculo de quintas\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

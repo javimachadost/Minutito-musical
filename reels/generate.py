@@ -8,7 +8,7 @@ VISUALES = ("pentagrama", "teclado", "guitarra", "bajo")
 # visuales de instrumento: solo si el tema (o sus indicaciones en temas.txt) habla de ese instrumento
 INSTRUMENTOS = {"guitarra": r"guitarr", "bajo": r"bajist|bajo eléctrico|\bpara bajo\b|\ben el bajo\b"}
 NOTE_RE = re.compile(r"\[(\w+)\]")
-LETTER_READ = re.compile(r"\b(ce|de|efe|ge|be)\s+(menor|mayor|siete|séptima|sus|dim|disminuido|aumentado|barra|eme|seis|nueve|novena|once|trece)\b", re.I)
+LETTER_READ = re.compile(r"\b(ce|efe|ge|je|be)\s+(menor|mayor|siete|séptima|sus|dim|disminuido|aumentado|barra|eme|seis|nueve|novena|once|trece)\b", re.I)
 WRITTEN_SYM = re.compile(r"\b[A-G][#b]?(?:m|maj|dim|sus|aug|add)?\d+\b|\b[A-G][#b]?(?:maj|dim|sus|aug|m)\b|\b[A-G]/[A-G]")
 VALID_NOTES = {"Do", "Re", "Mi", "Fa", "Sol", "La", "Si"}
 

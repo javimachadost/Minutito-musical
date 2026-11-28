@@ -1,0 +1,144 @@
+{
+  "id": "intercambio-modal-iv-menor",
+  "topic": "Intercambio modal: el iv menor",
+  "label": "Armonía",
+  "ig_caption": "El truco del iv menor: emoción instantánea 🥹\n\n• En Do mayor, cambiá F por Fm\n• Ese acorde se toma prestado de Do menor\n• El La baja a La♭ y todo se vuelve nostálgico\n\nGuardalo y probalo en tu próxima canción.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "acordes",
+    "composicion",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "F",
+        "Fm"
+      ],
+      "headline": "El iv menor",
+      "segs": [
+        {
+          "say": "Un solo cambio de acorde que le da emoción a cualquier canción.",
+          "cap": "Un cambio, mucha emoción"
+        },
+        {
+          "say": "¡Escuchá!",
+          "cap": "Escuchá"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "C",
+          "bottom": "I",
+          "chord": "C"
+        },
+        {
+          "top": "F",
+          "bottom": "IV",
+          "chord": "F"
+        },
+        {
+          "top": "Fm",
+          "bottom": "iv",
+          "chord": "Fm"
+        },
+        {
+          "top": "C",
+          "bottom": "I",
+          "chord": "C"
+        }
+      ],
+      "segs": [
+        {
+          "say": "En [Do] mayor, el cuarto grado es {F}.",
+          "cap": "En Do, el IV es F",
+          "item": 1
+        },
+        {
+          "say": "Pero si después lo cambiás por {Fm}, pasa esto.",
+          "cap": "Ahora cambialo por Fm",
+          "item": 2
+        },
+        {
+          "play_items": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "dur": 1.2,
+          "cap": "C → F → Fm → C"
+        },
+        {
+          "say": "¿Escuchaste? Ese acorde le da un color nostálgico y emocionante.",
+          "cap": "Color nostálgico",
+          "item": 2
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "Fm",
+      "name": "Fa menor",
+      "segs": [
+        {
+          "say": "El [La] baja a [La] bemol. Ese acorde se toma prestado de [Do] menor.",
+          "cap": "Prestado de Do menor",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        },
+        {
+          "say": "Por eso se llama intercambio modal, y suena nostálgico.",
+          "cap": "Intercambio modal",
+          "show": "chord"
+        }
+      ],
+      "compare_to": "F",
+      "diff_color": "verde",
+      "diff_label": "la nota prestada"
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "F",
+          "text": "IV · mayor"
+        },
+        {
+          "symbol": "Fm",
+          "text": "iv · prestado de Do menor"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen: cambiá el cuatro mayor por el cuatro menor y vas a sumar emoción.",
+          "cap": "IV → iv = emoción",
+          "row": 1
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "Más armonía",
+      "segs": [
+        {
+          "say": "Próximamente: más secretos de la armonía. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: más armonía\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

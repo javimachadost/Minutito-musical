@@ -1,0 +1,139 @@
+{
+  "id": "el-acorde-7sus4",
+  "topic": "El acorde 7sus4",
+  "label": "Acordes",
+  "ig_caption": "C7sus4: el dominante que se hace esperar ⏳\n\n• Do, Fa, Sol y Si♭\n• La cuarta reemplaza a la tercera\n• Pide resolver a C7 y después a F\n\nGuardalo y probalo antes de un cambio de acorde.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "acordes",
+    "jazz",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "C7sus4"
+      ],
+      "headline": "Sus y siete",
+      "segs": [
+        {
+          "say": "{C7sus4}: un acorde que suena a que algo está por pasar.",
+          "cap": "C7sus4"
+        },
+        {
+          "say": "¡Escuchá por qué!",
+          "cap": "Escuchá por qué"
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "C7",
+      "name": "Do séptima",
+      "segs": [
+        {
+          "say": "Partimos de {C7}, el acorde dominante que ya conocés.",
+          "cap": "Partimos de C7"
+        },
+        {
+          "notes": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "C7sus4",
+      "name": "Do séptima sus cuatro",
+      "segs": [
+        {
+          "say": "En sus cuatro, la tercera se cambia por la cuarta: el [Mi] pasa a [Fa].",
+          "cap": "La 3ª se cambia por la 4ª",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ],
+      "compare_to": "C7"
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "C7sus4",
+          "bottom": "espera",
+          "chord": "C7sus4"
+        },
+        {
+          "top": "C7",
+          "bottom": "tensión",
+          "chord": "C7"
+        },
+        {
+          "top": "F",
+          "bottom": "reposo",
+          "chord": "F"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Ese [Fa] quiere bajar al [Mi], y después el acorde va a {F}.",
+          "cap": "Fa baja a Mi → luego F",
+          "item": -1
+        },
+        {
+          "play_items": [
+            0,
+            1,
+            2
+          ],
+          "dur": 1.3,
+          "cap": "Espera → tensión → reposo"
+        },
+        {
+          "say": "Esa espera es lo que lo hace tan lindo antes de un cambio de acorde.",
+          "cap": "Ideal antes de un cambio",
+          "item": 0
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "C7sus4",
+          "text": "4ª en vez de 3ª"
+        },
+        {
+          "symbol": "C7",
+          "text": "dominante"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen: siete sus cuatro es un dominante con la cuarta en lugar de la tercera.",
+          "cap": "7sus4 = dominante con 4ª",
+          "row": 0
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "Cdim7 · Cm7b5",
+      "segs": [
+        {
+          "say": "Próximamente: los acordes disminuidos y semidisminuidos. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: dim7 y semidisminuido\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

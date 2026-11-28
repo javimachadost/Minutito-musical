@@ -1,0 +1,154 @@
+{
+  "id": "menor-con-septima-mayor",
+  "topic": "El acorde menor con séptima mayor",
+  "label": "Acordes",
+  "ig_caption": "CmMaj7: el acorde del suspenso 🕵️\n\n• Do, Mi♭, Sol y Si\n• Tríada menor + séptima mayor\n• Escuchalo en la línea Cm → CmMaj7 → Cm7 → Cm6\n\nGuardalo y probá esa línea en tu instrumento.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "acordes",
+    "jazz",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "CmMaj7"
+      ],
+      "headline": "¿Menor y mayor?",
+      "segs": [
+        {
+          "say": "Un acorde que es menor… y tiene séptima mayor. Suena a película de suspenso.",
+          "cap": "Menor con séptima mayor"
+        },
+        {
+          "say": "¡Escuchalo!",
+          "cap": "Escuchalo"
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "Cm7",
+      "name": "Do menor séptima",
+      "segs": [
+        {
+          "say": "Partimos de un acorde que ya conocés: {Cm7}.",
+          "cap": "Partimos de Cm7"
+        },
+        {
+          "notes": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "CmMaj7",
+      "name": "Do menor con séptima mayor",
+      "segs": [
+        {
+          "say": "Si la séptima sube medio tono, tenemos {CmMaj7}.",
+          "cap": "La 7ª sube ½ tono",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ],
+      "compare_to": "Cm7"
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "Cm",
+          "bottom": "Do",
+          "chord": "Cm"
+        },
+        {
+          "top": "CmMaj7",
+          "bottom": "Si",
+          "chord": "CmMaj7"
+        },
+        {
+          "top": "Cm7",
+          "bottom": "Si♭",
+          "chord": "Cm7"
+        },
+        {
+          "top": "Cm6",
+          "bottom": "La",
+          "chord": "Cm6"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Escuchalo en esta línea clásica: una nota que va bajando de a medio tono.",
+          "cap": "Una nota que baja de a ½ tono",
+          "item": -1
+        },
+        {
+          "play_items": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "dur": 1.1,
+          "cap": "Cm → CmMaj7 → Cm7 → Cm6"
+        },
+        {
+          "say": "¿Escuchaste cómo cambia el color en cada paso?",
+          "cap": "Cada paso cambia el color",
+          "item": 1
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "Cm7",
+          "text": "menor + 7ª menor"
+        },
+        {
+          "symbol": "CmMaj7",
+          "text": "menor + 7ª mayor"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen.",
+          "cap": "Resumen"
+        },
+        {
+          "say": "Menor séptima lleva la séptima menor.",
+          "cap": "m7 → 7ª menor",
+          "row": 0
+        },
+        {
+          "say": "Y menor con séptima mayor, la séptima mayor. ¡Misterio en un acorde!",
+          "cap": "mMaj7 → 7ª mayor",
+          "row": 1
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "Tensiones",
+      "segs": [
+        {
+          "say": "Próximamente: las notas que no conviene agregarle a un acorde. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: tensiones prohibidas\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

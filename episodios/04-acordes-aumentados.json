@@ -1,0 +1,143 @@
+{
+  "id": "acordes-aumentados",
+  "topic": "Acordes aumentados",
+  "label": "Acordes",
+  "ig_caption": "El acorde aumentado: tensión pura en tres notas ✨\n\n• Caug (o C+) = Do, Mi y Sol sostenido\n• Es un acorde mayor con la quinta subida medio tono\n• Ideal para pasar con suspenso de un acorde a otro: C → Caug → F\n\nGuardalo y probalo en tu instrumento.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "acordes",
+    "aumentado",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "Caug",
+        "C+"
+      ],
+      "headline": "¿Aumentado?",
+      "segs": [
+        {
+          "say": "¿Viste alguna vez un acorde con un más, como {Caug}?",
+          "cap": "¿Caug? ¿C+? ¿Qué es eso?"
+        },
+        {
+          "say": "¡Te lo explico en un minutito!",
+          "cap": "En un minutito"
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "C",
+      "name": "Do mayor",
+      "segs": [
+        {
+          "say": "Partimos de {C}, una tríada mayor de las de siempre.",
+          "cap": "Partimos de Do mayor"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "Caug",
+      "name": "Do aumentado",
+      "segs": [
+        {
+          "say": "Si subimos la quinta medio tono, el [Sol] pasa a [Sol] sostenido.",
+          "cap": "La 5ª sube ½ tono",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        },
+        {
+          "say": "Así nace {Caug}: un sonido suspendido, como de misterio.",
+          "cap": "Suena a misterio",
+          "show": "chord"
+        }
+      ],
+      "compare_to": "C"
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "C",
+          "bottom": "inicio",
+          "chord": "C"
+        },
+        {
+          "top": "Caug",
+          "bottom": "tensión",
+          "chord": "Caug"
+        },
+        {
+          "top": "F",
+          "bottom": "llegada",
+          "chord": "F"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Se usa mucho para pasar de un acorde a otro con suspenso.",
+          "cap": "Un puente con suspenso",
+          "item": -1
+        },
+        {
+          "play_items": [
+            0,
+            1,
+            2
+          ],
+          "dur": 1.3,
+          "cap": "C → Caug → F"
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "C",
+          "text": "mayor"
+        },
+        {
+          "symbol": "Caug",
+          "text": "5ª aumentada"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen: aumentado es un acorde mayor con la quinta subida medio tono.",
+          "cap": "aug / + = 5ª sube ½ tono",
+          "row": 1
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "Cdim · Csus4",
+      "segs": [
+        {
+          "say": "Próximamente: los acordes disminuidos y suspendidos. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: dim y sus\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

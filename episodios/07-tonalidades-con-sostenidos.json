@@ -1,0 +1,132 @@
+{
+  "id": "tonalidades-con-sostenidos",
+  "topic": "Acordes en tonalidades con sostenidos: G, D y A",
+  "label": "Tonalidades",
+  "ig_caption": "Sol, Re y La mayor: cómo se escriben sus notas ♯\n\n• G = Sol, Si, Re\n• D = Re, Fa♯, La\n• A = La, Do♯, Mi\n\nGuardalo para cuando toques en estas tonalidades.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "acordes",
+    "tonalidades",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "G",
+        "D",
+        "A"
+      ],
+      "headline": "Con sostenidos",
+      "segs": [
+        {
+          "say": "{G}, {D} y {A}: tres acordes que vas a usar muchísimo.",
+          "cap": "G, D y A"
+        },
+        {
+          "say": "¡Mirá qué notas tienen!",
+          "cap": "Mirá qué notas tienen"
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "G",
+      "name": "Sol mayor",
+      "segs": [
+        {
+          "say": "{G} es el primero: todas sus notas son naturales, sin ninguna alteración.",
+          "cap": "Sol mayor: sin alteraciones"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "D",
+      "name": "Re mayor",
+      "segs": [
+        {
+          "say": "En {D} aparece el primer sostenido: la tercera es [Fa] sostenido.",
+          "cap": "Re mayor: aparece Fa♯",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ],
+      "compare_to": "Dm",
+      "diff_label": "el sostenido"
+    },
+    {
+      "type": "chord",
+      "symbol": "A",
+      "name": "La mayor",
+      "segs": [
+        {
+          "say": "Y en {A}, la tercera es [Do] sostenido.",
+          "cap": "La mayor: Do♯",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ],
+      "compare_to": "Am",
+      "diff_label": "el sostenido"
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "G",
+          "text": "Sol · Si · Re"
+        },
+        {
+          "symbol": "D",
+          "text": "Re · Fa♯ · La"
+        },
+        {
+          "symbol": "A",
+          "text": "La · Do♯ · Mi"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen.",
+          "cap": "Resumen"
+        },
+        {
+          "say": "Fijate que en los tres la tercera está a dos tonos de la fundamental: por eso son mayores.",
+          "cap": "3ª a dos tonos → mayor",
+          "row": 1
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "F · B♭ · E♭",
+      "segs": [
+        {
+          "say": "Próximamente: los acordes con bemoles. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: acordes con bemoles\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

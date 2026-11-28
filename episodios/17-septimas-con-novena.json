@@ -1,0 +1,134 @@
+{
+  "id": "septimas-con-novena",
+  "topic": "Séptimas con novena: C9, Cmaj9 y Cm9",
+  "label": "Acordes",
+  "ig_caption": "Suma la novena y tu acorde suena a jazz ✨\n\n• C9 = C7 + novena\n• Cmaj9 = Cmaj7 + novena\n• Cm9 = Cm7 + novena\n\nGuardalo y contame cuál suena más a vos.",
+  "hashtags": [
+    "teoriamusical",
+    "armonia",
+    "acordes",
+    "jazz",
+    "voicings",
+    "piano",
+    "guitarra",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "C9",
+        "Cmaj9",
+        "Cm9"
+      ],
+      "headline": "Con novena",
+      "segs": [
+        {
+          "say": "¿Querés que tus acordes suenen a jazz? Sumales la novena.",
+          "cap": "Sumale la novena"
+        },
+        {
+          "say": "¡Mirá qué fácil!",
+          "cap": "Mirá qué fácil"
+        }
+      ]
+    },
+    {
+      "type": "chord",
+      "symbol": "C9",
+      "name": "Do novena",
+      "segs": [
+        {
+          "say": "{C7} más la novena, el [Re], da {C9}.",
+          "cap": "C7 + 9ª = C9",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ],
+      "compare_to": "C7"
+    },
+    {
+      "type": "chord",
+      "symbol": "Cmaj9",
+      "name": "Do séptima mayor con novena",
+      "segs": [
+        {
+          "say": "{Cmaj7} más la novena da {Cmaj9}.",
+          "cap": "Cmaj7 + 9ª = Cmaj9",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ],
+      "compare_to": "Cmaj7"
+    },
+    {
+      "type": "chord",
+      "symbol": "Cm9",
+      "name": "Do menor novena",
+      "segs": [
+        {
+          "say": "Y {Cm7} más la novena da {Cm9}.",
+          "cap": "Cm7 + 9ª = Cm9",
+          "show": "chord"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ],
+      "compare_to": "Cm7"
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "C9",
+          "text": "C7 + 9ª"
+        },
+        {
+          "symbol": "Cmaj9",
+          "text": "Cmaj7 + 9ª"
+        },
+        {
+          "symbol": "Cm9",
+          "text": "Cm7 + 9ª"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Resumen: la novena es la misma nota que la segunda, pero una octava más arriba.",
+          "cap": "9ª = 2ª una octava arriba",
+          "row": -1
+        },
+        {
+          "say": "Se suma arriba de cualquier séptima.",
+          "cap": "Va arriba de cualquier séptima",
+          "row": 1
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "C7sus4",
+      "segs": [
+        {
+          "say": "Próximamente: el acorde séptima sus cuatro. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: el 7sus4\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}
