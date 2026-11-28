@@ -90,7 +90,7 @@
           ]
         },
         {
-          "say": "Y por último, la a, es [La], y la be, es [Si].",
+          "say": "La a, es [La], y la be, es [Si].",
           "cap": "A = La · B = Si",
           "items": [
             5,
@@ -105,7 +105,7 @@
       "name": "Do mayor",
       "segs": [
         {
-          "say": "Una letra sola es un acorde mayor: la ce sola es {C}.",
+          "say": "Una letra sola es un acorde mayor: {C}.",
           "cap": "Letra sola = acorde mayor"
         },
         {
@@ -161,7 +161,7 @@
       "compare_to": "C",
       "segs": [
         {
-          "say": "Si ves máj siete, la séptima es mayor: {Cmaj7}.",
+          "say": "Si ves máj siete, con jota, la séptima es mayor: {Cmaj7}.",
           "cap": "maj7 = suma la 7ª mayor",
           "show": "compare"
         },
@@ -180,7 +180,7 @@
       "compare_to": "C",
       "segs": [
         {
-          "say": "Y eme minúscula siete junta las dos cosas: {Cm7}.",
+          "say": "Y con eme minúscula y siete, junta las dos cosas: {Cm7}.",
           "cap": "m7 = menor + 7ª menor",
           "show": "compare"
         },
@@ -218,7 +218,7 @@
       ],
       "segs": [
         {
-          "say": "En resumen: la letra sola es mayor, y con eme minúscula, es menor.",
+          "say": "En resumen: letra sola, mayor; con eme minúscula, menor.",
           "cap": "Letra sola = mayor · m = menor",
           "rows": [
             0,
@@ -226,7 +226,7 @@
           ]
         },
         {
-          "say": "El siete suma la séptima menor, máj siete la mayor, y eme minúscula siete, las dos cosas.",
+          "say": "El siete suma la séptima menor, máj siete la mayor, y con eme minúscula y siete, las dos.",
           "cap": "7 · maj7 · m7",
           "rows": [
             2,

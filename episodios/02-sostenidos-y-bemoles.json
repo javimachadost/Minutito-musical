@@ -19,7 +19,7 @@
       "headline": "♯ y ♭",
       "segs": [
         {
-          "say": "¿Qué son los sostenidos y los bemoles? ¿Y por qué hay teclas con dos nombres?",
+          "say": "¿Qué son los sostenidos y los bemoles? ¿Y por qué una misma tecla tiene dos nombres distintos?",
           "cap": "¿Sostenidos? ¿Bemoles?"
         },
         {
@@ -64,7 +64,7 @@
       ],
       "segs": [
         {
-          "say": "El sostenido sube una nota medio tono: [Do] sostenido es la tecla negra de al lado.",
+          "say": "El sostenido sube la nota medio tono: [Do] sostenido es la tecla negra de al lado.",
           "cap": "♯ sube ½ tono: Do → Do♯",
           "item": 1
         },

@@ -50,7 +50,7 @@ ENGINE = os.environ.get("VOICE_ENGINE", "chatterbox")  # "chatterbox" (voz elegi
 # elegida por oído en "Probar voces reales". Chatterbox la usa como modelo de timbre y acento.
 VOICE_REF = os.environ.get("VOICE_REF") or os.path.join(os.path.dirname(__file__), "..", "assets", "voz", "base_voz4.wav")
 # Chatterbox lee texto normal: la tilde fuerza el acento en las notas átonas
-NOTE_TXT = {"Do": "Do", "Re": "Ré", "Mi": "Mí", "Fa": "Fa", "Sol": "Sol", "La": "Lá", "Si": "Sí"}  # "Lá": una sola sílaba (sin tilde sonaba "la a")
+NOTE_TXT = {"Do": "Dó", "Re": "Ré", "Mi": "Mí", "Fa": "Fá", "Sol": "Sol", "La": "Lá", "Si": "Sí"}  # "Lá": una sola sílaba (sin tilde sonaba "la a")
 
 _cb = None
 def _chatterbox():
@@ -266,9 +266,11 @@ def _norm(t):
     LET = {"c": "ce", "d": "de", "f": "efe", "g": "ge", "b": "be", "je": "ge", "si": "si"}
     return [LET.get(w, NUM.get(w, w)) for w in t.split()]
 
+UMBRAL = float(os.environ.get("VOICE_UMBRAL", "0.82"))  # cuánto tiene que coincidir lo que se oye con el texto
 CLAVE = {"menor", "mayor", "bemol", "bemoles", "sostenido", "triada", "septima", "tercera", "quinta",
          "cuarta", "segunda", "sexta", "novena", "disminuido", "aumentado", "suspendido", "intervalos", "acordes",
-         "disminuidos", "aumentados", "suspendidos", "barra", "bajo", "subimos", "bajamos", "viste", "sus"}
+         "disminuidos", "aumentados", "suspendidos", "barra", "bajo", "subimos", "bajamos", "viste", "sus",
+         "nota", "notas", "nombres", "tecla", "teclas", "traste", "trastes"}
 ULTIMOS_LIMITES = None  # (inicio, fin) en segundos de la última frase reconocida
 
 def puntuar(audio, sr, texto):
@@ -303,7 +305,7 @@ def speak(text, cache_dir=None):
     """Devuelve audio float32 mono a 44.1 kHz, recortado y normalizado."""
     tag = (f"cb|{os.path.basename(VOICE_REF)}|{os.environ.get('VOICE_EXAGGERATION', '0.9')}|{os.environ.get('VOICE_CFG', '0.4')}|{PULIR}"
            if ENGINE == "chatterbox" else f"{VOICE}|{SPEED}|{SESEO}")
-    key = hashlib.sha1(f"v7|{tag}|{text}".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"v8|{tag}|{text}".encode()).hexdigest()[:16]
     if cache_dir:
         os.makedirs(cache_dir, exist_ok=True)
         fn = os.path.join(cache_dir, key + ".npy")
@@ -329,17 +331,17 @@ def speak(text, cache_dir=None):
             s = recortar_a_palabras(s, sr, ULTIMOS_LIMITES if nota is not None else None)
             if nota is None: mejor = (1.0, s, sr); break
             if mejor is None or nota > mejor[0]: mejor = (nota, s, sr)
-            if slogan and nota >= 0.75:
+            if slogan and nota >= UMBRAL:
                 tomas.append((expresividad(s, sr), s, sr))
                 if len(tomas) < 3: continue
                 e, s, sr = max(tomas, key=lambda x: x[0]); mejor = (nota, s, sr)
                 print(f"  ★ eslogan: elegida la toma más expresiva ({e:.1f} st)", flush=True); break
-            if nota >= 0.75: break
+            if nota >= UMBRAL: break
             print(f"  ↻ no se entiende bien (coincidencia {nota:.0%}): se regenera", flush=True)
         if slogan and tomas and len(tomas) < 3:
-            e, s0, sr0 = max(tomas, key=lambda x: x[0]); mejor = (max(mejor[0], 0.75), s0, sr0)
+            e, s0, sr0 = max(tomas, key=lambda x: x[0]); mejor = (max(mejor[0], UMBRAL), s0, sr0)
         nota, s, sr = mejor
-        if nota < 0.75: print(f"  ⚠️ mejor intento con {nota:.0%} de coincidencia: revisá esta frase en el vídeo", flush=True)
+        if nota < UMBRAL: print(f"  ⚠️ mejor intento con {nota:.0%} de coincidencia: revisá esta frase en el vídeo", flush=True)
     else:
         s, sr = _kokoro().create(to_phonemes(text), voice=VOICE, speed=SPEED, lang="es", is_phonemes=True)
     s = np.asarray(s, dtype=np.float32)

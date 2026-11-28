@@ -47,3 +47,7 @@ un vídeo se anota aquí, para que no se repita.
 - No uses «suspendido» para describir otra cosa que los acordes sus (en aumentados: «tenso»).
 - Contenido de guitarra (power chords, formas): "visual": ["pentagrama", "guitarra"] y "forma": {"cuerda": 5, "traste": 3}.
 - La serie va de lo general a lo particular: primero la escala mayor, después los acordes de la escala.
+- «¡Ojo!» va con signos de exclamación y la frase sigue aparte («¡Ojo! Entre Mi y Fa…»).
+- Las notas se le pasan a la voz con tilde (Dó, Ré, Mí, Fá, Lá, Sí): así no se pegan con «de» («de Dó a Fá»).
+- «máj siete, con jota»: aclarar la jota de palabra; «con eme minúscula y siete» en vez de «eme minúscula siete».
+- En los vídeos de lo básico, mostrar también la guitarra (trastes) cuando ayuda a entender la distancia.
