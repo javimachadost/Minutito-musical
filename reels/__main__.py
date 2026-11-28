@@ -36,7 +36,10 @@ def gh_output(**kv):
 CREDITO_VOZ = os.environ.get("CREDITO_VOZ", "🎙️ Voz generada con IA a partir de «daniela» (Piper · OpenSLR 61, CC BY-SA 4.0)")
 
 def caption_of(spec):
-    tags = " ".join("#" + h.lstrip("#") for h in spec.get("hashtags", []))
+    hs = [h.lstrip("#") for h in spec.get("hashtags", [])]
+    marca = os.environ.get("HASHTAG_MARCA", "minutitomusical")
+    if marca and marca not in hs: hs.insert(0, marca)  # el hashtag propio del canal va siempre
+    tags = " ".join("#" + h for h in hs)
     credito = ("\n\n" + CREDITO_VOZ) if CREDITO_VOZ and os.environ.get("VOICE_ENGINE", "chatterbox") == "chatterbox" else ""
     return spec["ig_caption"].strip() + credito + ("\n\n" + tags if tags else "")
 
@@ -45,9 +48,17 @@ def cmd_generar(a):
     from .generate import load_topics, generate
     from .render import build
     st = load_state(); fecha = a.fecha or datetime.date.today().isoformat()
+    import glob
+    hechos = {e["id"] for e in st["episodios"] if e.get("estado") in ("pendiente", "publicado")}
+    cola = [g for g in sorted(glob.glob(os.path.join(ROOT, "episodios", "*.json")))
+            if json.load(open(g, encoding="utf-8")).get("id") not in hechos]
     if a.guion:
         spec = json.load(open(a.guion, encoding="utf-8")); spec["id"] = spec.get("id") or f"{fecha}-{slug(spec['topic'])}"
-    else:
+    elif cola:  # primero, los guiones ya escritos en episodios/, en orden
+        a.guion = cola[0]
+        spec = json.load(open(a.guion, encoding="utf-8"))
+        print(f"Siguiente guion de la cola: {os.path.basename(a.guion)}")
+    else:  # cola vacía: Claude escribe uno nuevo con el siguiente tema de temas.txt
         topics = load_topics(); i = st["siguiente_tema"]
         if i >= len(topics): sys.exit("No quedan temas en temas.txt: añade más.")
         topic = topics[i]; nxt = topics[i + 1] if i + 1 < len(topics) else None
@@ -55,9 +66,12 @@ def cmd_generar(a):
         spec = generate(topic, nxt, ep_id, label=os.environ.get("REEL_LABEL", "Música"))
         st["siguiente_tema"] = i + 1
     out = os.path.join(ROOT, "build", spec["id"]); os.makedirs(out, exist_ok=True)
-    json.dump(spec, open(os.path.join(ROOT, "episodios", spec["id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    if not a.guion:
+        n = len(glob.glob(os.path.join(ROOT, "episodios", "*.json"))) + 1
+        json.dump(spec, open(os.path.join(ROOT, "episodios", f"{n:02d}-{spec['id']}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     r = build(spec, os.path.join(out, "reel.mp4"), os.path.join(out, "work"))
     open(os.path.join(out, "caption.txt"), "w", encoding="utf-8").write(caption_of(spec))
+    st["episodios"] = [e for e in st["episodios"] if e["id"] != spec["id"]]
     st["episodios"].append({"id": spec["id"], "tema": spec["topic"], "fecha": fecha, "estado": "pendiente",
                             "duracion_s": round(r["total"], 1)})
     save_state(st)
@@ -107,7 +121,9 @@ def cmd_todos(a):
 
 def cmd_publicar(a):
     from .instagram import publish_reel
-    spec = json.load(open(os.path.join(ROOT, "episodios", a.id + ".json"), encoding="utf-8"))
+    import glob
+    spec = next(json.load(open(g, encoding="utf-8")) for g in sorted(glob.glob(os.path.join(ROOT, "episodios", "*.json")))
+                if json.load(open(g, encoding="utf-8")).get("id") == a.id)
     res = publish_reel(a.url, caption_of(spec), ai_label=os.environ.get("IG_AI_LABEL", "true") == "true")
     st = load_state()
     for e in st["episodios"]:
