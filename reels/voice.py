@@ -71,14 +71,28 @@ def to_text(text):
     for a, b in LETRAS_FIX: t = re.sub(a, b, t)
     return t
 
-def _speak_chatterbox(text):
+# El eslogan se repite en todos los vídeos: va con más energía y se elige la toma más expresiva
+SLOGAN_RE = re.compile(r"te lo explico en un minutito", re.I)
+SLOGAN_EXAG = float(os.environ.get("VOICE_SLOGAN_EXAG", "1.4"))
+
+def expresividad(y, sr):
+    """Cuánto varía la entonación (desvío del tono en semitonos): más alto = más expresivo."""
+    try:
+        import librosa
+        f0, voiced, _ = librosa.pyin(y.astype(np.float32), fmin=120, fmax=500, sr=sr, frame_length=1024)
+        f0 = f0[voiced & ~np.isnan(f0)]
+        return float(np.std(12 * np.log2(f0 / np.median(f0)))) if len(f0) > 5 else 0.0
+    except Exception:
+        return 0.0
+
+def _speak_chatterbox(text, exag=None):
     if not os.path.exists(VOICE_REF):
         raise FileNotFoundError(f"No encuentro el audio de referencia VOICE_REF={VOICE_REF!r}")
     m = _chatterbox()
     print("  🗣️ " + to_text(text), flush=True)
     wav = m.generate(to_text(text), language_id="es", audio_prompt_path=VOICE_REF,
-                     exaggeration=float(os.environ.get("VOICE_EXAGGERATION", "0.9")),
-                     cfg_weight=float(os.environ.get("VOICE_CFG", "0.4")))
+                     exaggeration=exag if exag is not None else float(os.environ.get("VOICE_EXAGGERATION", "0.9")),
+                     cfg_weight=0.3 if exag is not None else float(os.environ.get("VOICE_CFG", "0.4")))
     return np.asarray(wav.squeeze().cpu().numpy(), dtype=np.float32), m.sr
 
 
@@ -142,6 +156,62 @@ def clean_speech(s, sr, thr_db=-24, max_gap=0.45, keep_gap=0.28):
     return y
 
 
+def recortar_a_palabras(s, sr, limites, antes=0.06, despues=0.15):
+    """Corta todo lo que hay antes de la primera palabra y después de la última que oyó Whisper:
+    ahí viven los murmullos y respiraciones que la voz B agrega al principio y al final de cada frase."""
+    if not limites: return s
+    a = max(0, int((limites[0] - antes) * sr)); b = min(len(s), int((limites[1] + despues) * sr))
+    if b - a < int(0.3 * sr): return s
+    y = s[a:b].copy(); f = min(len(y) // 4, int(0.015 * sr))
+    y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f)
+    return y
+
+
+PULIR = os.environ.get("VOICE_PULIR", "1") == "1"
+
+def pulir(y, sr):
+    """Saca el siseo de fondo y le da calidez a la voz: quita graves sucios, suma cuerpo en los medios-graves,
+    suaviza la zona metálica (3–8 kHz) y comprime un poco para que suene pareja y cercana."""
+    if not PULIR or len(y) < sr // 4: return y
+    try:
+        import noisereduce as nr
+        y = nr.reduce_noise(y=y, sr=sr, stationary=True, prop_decrease=0.75).astype(np.float32)
+    except Exception:
+        pass
+    try:
+        from scipy.signal import sosfilt, butter
+    except Exception:
+        return y
+    def biquad(kind, f0, gain_db=0.0, q=0.707):
+        A = 10 ** (gain_db / 40); w = 2 * np.pi * f0 / sr; c, s_ = np.cos(w), np.sin(w); al = s_ / (2 * q)
+        if kind == "peak":
+            b = [1 + al * A, -2 * c, 1 - al * A]; a = [1 + al / A, -2 * c, 1 - al / A]
+        else:  # shelves
+            sq = 2 * np.sqrt(A) * al
+            if kind == "low":
+                b = [A * ((A + 1) - (A - 1) * c + sq), 2 * A * ((A - 1) - (A + 1) * c), A * ((A + 1) - (A - 1) * c - sq)]
+                a = [(A + 1) + (A - 1) * c + sq, -2 * ((A - 1) + (A + 1) * c), (A + 1) + (A - 1) * c - sq]
+            else:
+                b = [A * ((A + 1) + (A - 1) * c + sq), -2 * A * ((A - 1) + (A + 1) * c), A * ((A + 1) + (A - 1) * c - sq)]
+                a = [(A + 1) - (A - 1) * c + sq, 2 * ((A - 1) - (A + 1) * c), (A + 1) - (A - 1) * c - sq]
+        b, a = np.array(b) / a[0], np.array(a) / a[0]
+        return np.concatenate([b, a])[None, :]
+    sos = np.vstack([butter(2, 75, "highpass", fs=sr, output="sos"),
+                     biquad("low", 220, +2.5),        # cuerpo
+                     biquad("peak", 3200, -2.5, 1.0),  # menos metálico
+                     biquad("high", 7500, -3.0)])      # menos siseo
+    y = sosfilt(sos, y).astype(np.float32)
+    # compresión suave (2.5:1 por encima de -18 dB)
+    hop = max(1, int(0.005 * sr)); n = len(y) // hop
+    if n > 2:
+        env = np.sqrt(np.convolve((y[:n * hop] ** 2).reshape(n, hop).mean(1), np.ones(6) / 6, "same")) + 1e-9
+        env /= env.max(); db = 20 * np.log10(env)
+        gr = np.where(db > -18, (db + 18) * (1 / 2.5 - 1), 0.0)
+        g = np.repeat(10 ** (gr / 20), hop); g = np.concatenate([g, np.full(len(y) - len(g), g[-1])])
+        y = (y * g).astype(np.float32)
+    return y
+
+
 # ---------- control por escucha (Whisper) ----------
 # Después de generar cada frase con la voz B, un reconocedor de voz la transcribe y se compara con el texto.
 # Si no coincide (palabras repetidas, letras mal dichas, murmullos), se regenera. Requiere faster-whisper;
@@ -168,12 +238,19 @@ def _norm(t):
     LET = {"c": "ce", "d": "de", "f": "efe", "g": "ge", "b": "be", "je": "ge", "si": "si"}
     return [LET.get(w, NUM.get(w, w)) for w in t.split()]
 
+ULTIMOS_LIMITES = None  # (inicio, fin) en segundos de la última frase reconocida
+
 def puntuar(audio, sr, texto):
     """0..1: cuánto se parece lo que se oye al texto. None si no hay reconocedor."""
     m = _whisper()
     if not m: return None
     a16 = np.interp(np.linspace(0, len(audio) - 1, int(len(audio) * 16000 / sr)), np.arange(len(audio)), audio).astype(np.float32)
-    segs, _ = m.transcribe(a16, language="es", beam_size=1, vad_filter=False, condition_on_previous_text=False)
+    segs, _ = m.transcribe(a16, language="es", beam_size=1, vad_filter=False, condition_on_previous_text=False,
+                           word_timestamps=True)
+    segs = list(segs)
+    global ULTIMOS_LIMITES
+    pal = [w for x in segs for w in (getattr(x, "words", None) or [])]
+    ULTIMOS_LIMITES = (pal[0].start, pal[-1].end) if pal else None
     oido = _norm(" ".join(x.text for x in segs)); esperado = _norm(texto)
     import difflib
     ratio = difflib.SequenceMatcher(None, esperado, oido).ratio()
@@ -184,7 +261,7 @@ def puntuar(audio, sr, texto):
 def speak(text, cache_dir=None):
     """Devuelve audio float32 mono a 44.1 kHz, recortado y normalizado."""
     tag = f"cb|{os.path.basename(VOICE_REF)}" if ENGINE == "chatterbox" else f"{VOICE}|{SPEED}|{SESEO}"
-    key = hashlib.sha1(f"v3|{tag}|{text}".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"v4|{tag}|{text}".encode()).hexdigest()[:16]
     if cache_dir:
         os.makedirs(cache_dir, exist_ok=True)
         fn = os.path.join(cache_dir, key + ".npy")
@@ -195,19 +272,30 @@ def speak(text, cache_dir=None):
         palabras = len(to_text(text).split())
         esperado = 0.42 * palabras + 0.8
         mejor = None
-        for intento in range(4):
-            s, sr = _speak_chatterbox(text)
+        slogan = bool(SLOGAN_RE.search(text))
+        tomas = []  # para el eslogan: varias tomas buenas y gana la más expresiva
+        for intento in range(6 if slogan else 4):
+            s, sr = _speak_chatterbox(text, SLOGAN_EXAG if slogan else None)
             s = np.asarray(s, np.float32)
             dur = len(clean_speech(s, sr)) / sr
             if dur > esperado * 1.9 + 1.0:
                 print(f"  ↻ salió demasiado larga ({dur:.1f}s, esperado ~{esperado:.1f}s): se regenera", flush=True)
                 if mejor is None: mejor = (0.0, s, sr)
                 continue
-            nota = puntuar(clean_speech(s, sr), sr, to_text(text)) if VOICE_CHECK else None
+            s = clean_speech(s, sr)
+            nota = puntuar(s, sr, to_text(text)) if VOICE_CHECK else None
+            s = recortar_a_palabras(s, sr, ULTIMOS_LIMITES if nota is not None else None)
             if nota is None: mejor = (1.0, s, sr); break
             if mejor is None or nota > mejor[0]: mejor = (nota, s, sr)
+            if slogan and nota >= 0.75:
+                tomas.append((expresividad(s, sr), s, sr))
+                if len(tomas) < 3: continue
+                e, s, sr = max(tomas, key=lambda x: x[0]); mejor = (nota, s, sr)
+                print(f"  ★ eslogan: elegida la toma más expresiva ({e:.1f} st)", flush=True); break
             if nota >= 0.75: break
             print(f"  ↻ no se entiende bien (coincidencia {nota:.0%}): se regenera", flush=True)
+        if slogan and tomas and len(tomas) < 3:
+            e, s0, sr0 = max(tomas, key=lambda x: x[0]); mejor = (max(mejor[0], 0.75), s0, sr0)
         nota, s, sr = mejor
         if nota < 0.75: print(f"  ⚠️ mejor intento con {nota:.0%} de coincidencia: revisá esta frase en el vídeo", flush=True)
     else:
@@ -215,7 +303,8 @@ def speak(text, cache_dir=None):
     s = np.asarray(s, dtype=np.float32)
     n = int(len(s) * SR_OUT / sr)
     s = np.interp(np.linspace(0, len(s) - 1, n), np.arange(len(s)), s).astype(np.float32)
-    s = clean_speech(s, SR_OUT)
+    if ENGINE != "chatterbox": s = clean_speech(s, SR_OUT)  # la voz B ya se limpió y recortó arriba
+    s = pulir(s, SR_OUT)
     s = s / (np.max(np.abs(s)) + 1e-9) * 0.8
     if cache_dir:
         np.save(fn, s)

@@ -28,7 +28,7 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: voz-b-y-whisper-v2
-      - run: pip install -q chatterbox-tts soundfile numpy "setuptools<81" faster-whisper
+      - run: pip install -q chatterbox-tts soundfile numpy "setuptools<81" faster-whisper noisereduce
       - name: Generar audio
         env:
           TEXTO: ${{ inputs.texto }}

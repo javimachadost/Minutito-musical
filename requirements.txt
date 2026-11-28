@@ -5,3 +5,4 @@ soundfile>=0.12
 anthropic>=0.40
 requests>=2.31
 imageio-ffmpeg>=0.5
+noisereduce

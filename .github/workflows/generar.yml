@@ -75,7 +75,7 @@ jobs:
 
       - name: Voz (Chatterbox) — instalar modelo
         if: ${{ vars.VOICE_ENGINE != 'kokoro' }}
-        run: pip install -q chatterbox-tts "setuptools<81" faster-whisper
+        run: pip install -q chatterbox-tts "setuptools<81" faster-whisper noisereduce
 
       - name: Voz — caché del modelo
         if: ${{ vars.VOICE_ENGINE != 'kokoro' }}

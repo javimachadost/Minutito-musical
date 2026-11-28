@@ -13,6 +13,7 @@ un vídeo se anota aquí, para que no se repita.
 - Nada de «Resumen.» solo: integrá la palabra en la frase («En resumen, …»).
 
 ## Contenido y marca
+- El eslogan es siempre exactamente «¡Te lo explico en un minutito!» (sin «los» ni «la»), como frase sola en el gancho.
 - No uses la palabra «Teoría» como sección; elegí algo concreto (Acordes, Armonía, Cifrado…).
 - No prometas fechas ni frecuencia («mañana», «un Reel por día»): usá «Próximamente».
 - Cierre siempre con «¡Seguí a Minutito Musical para no perdértelo!».

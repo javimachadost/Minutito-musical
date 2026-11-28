@@ -1,0 +1,44 @@
+name: Probar voces reales
+
+# Prueba voces de referencia sacadas de grabaciones reales de mujeres argentinas (OpenSLR 61, CC BY-SA 4.0).
+# Actions → "Probar voces reales" → Run workflow. Al terminar, descargá "voces-reales" en Artifacts:
+# cada voz trae su referencia (la grabación real) y la prueba con la voz B ya limpia y pulida.
+on:
+  workflow_dispatch:
+    inputs:
+      cantidad:
+        description: "Cuántas voces probar"
+        default: "8"
+      exageracion:
+        description: "Expresividad: 0.5 neutra · 0.7 cálida · 0.9 efusiva"
+        default: "0.9"
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      VOICE_ENGINE: chatterbox
+      VOICE_EXAGGERATION: ${{ inputs.exageracion }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: voz-b-y-whisper-v2
+      - run: pip install -q -r requirements.txt chatterbox-tts "setuptools<81" faster-whisper noisereduce
+      - name: Descargar grabaciones (OpenSLR 61, mujeres de Argentina)
+        run: |
+          for host in https://www.openslr.org https://us.openslr.org https://openslr.elda.org https://openslr.magicdatatech.com; do
+            curl -fL --retry 3 -o es_ar_female.zip "$host/resources/61/es_ar_female.zip" && break
+          done
+          unzip -q es_ar_female.zip -d dataset && rm es_ar_female.zip
+      - name: Generar pruebas
+        run: python herramientas/probar_referencias.py dataset voces-reales "${{ inputs.cantidad }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voces-reales
+          path: voces-reales
