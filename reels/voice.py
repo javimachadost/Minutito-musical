@@ -168,7 +168,7 @@ def recortar_a_palabras(s, sr, limites, antes=0.10, despues=0.35):
     return y
 
 
-TEMPO = float(os.environ.get("VOICE_TEMPO", "1.08"))  # un poco más ágil, sin cambiar el tono
+TEMPO = float(os.environ.get("VOICE_TEMPO", "1.0"))  # 1.0 = velocidad natural (se puede acelerar sin cambiar el tono)
 
 def acelerar(y, sr):
     """Acelera la voz sin cambiar el tono (atempo de ffmpeg). Ayuda a que el Reel entre en un minuto."""

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       guion:
-        description: "Opcional: un solo guion (p. ej. episodios/06-los-cuatro-acordes-del-pop.json). Vacío = todos."
+        description: "Opcional: número del vídeo (p. ej. 01) o varios separados por coma (01,03). Vacío = todos."
         required: false
       expresividad:
         description: "Expresividad de la voz: 0.5 neutra · 0.7 cálida · 0.9 efusiva (elegida)"
@@ -26,7 +26,7 @@ jobs:
       - id: l
         run: |
           if [ -n "${{ inputs.guion }}" ]; then
-            echo "guiones=[\"${{ inputs.guion }}\"]" >> "$GITHUB_OUTPUT"
+            echo "guiones=$(GUION='${{ inputs.guion }}' python3 -c 'import os,glob,json; print(json.dumps(sorted(f for x in os.environ["GUION"].split(",") for f in (glob.glob(f"episodios/{x.strip()}-*.json") if x.strip().isdigit() else [x.strip()]))))')" >> "$GITHUB_OUTPUT"
           else
             echo "guiones=$(ls episodios/*.json | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin]))')" >> "$GITHUB_OUTPUT"
           fi
