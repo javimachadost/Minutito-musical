@@ -1,4 +1,4 @@
-# Canal de música — Reels automáticos para Instagram
+# Minutito Musical (@minutitomusical) — Reels automáticos para Instagram
 
 Un canal para músicos: teoría y armonía, y más adelante instrumentos, estilos, lectura musical…
 

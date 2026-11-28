@@ -53,7 +53,8 @@ Un guion es un JSON con esta forma:
  "segs": [{"say": "Resumen.", "cap": "Resumen"}, {"say": "...", "cap": "...", "row": 0}]}
 ```
 
-**cta**: cierre con el tema de mañana.
+**cta**: cierre con el tema de mañana. El canal se llama **Minutito Musical** (@minutitomusical): el último `say`
+termina siempre con «Seguí a Minutito Musical para no perdértelo.» y su `cap` con «Seguí a @minutitomusical».
 ```json
 {"type": "cta", "sub": "Mañana", "headline": "Inversiones: C/E",
  "segs": [{"say": "...", "cap": "..."}]}

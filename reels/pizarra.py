@@ -20,6 +20,8 @@ TIZA = (238, 236, 226); AMARILLA = (247, 214, 102); ROJA = (242, 118, 118); VERD
 CELESTE = (132, 196, 245); GRIS = (170, 182, 176)
 DIFF_COLORS = {"rojo": ROJA, "verde": VERDE, None: CELESTE}
 
+MARCA = os.environ.get("REEL_MARCA", "Minutito Musical")
+USUARIO = os.environ.get("REEL_USUARIO", "@minutitomusical")
 TITLE, HAND, HANDR, SYMF, MUS = "CabinSketch-Bold.ttf", "Kalam-Bold.ttf", "Kalam-Regular.ttf", "DejaVuSans.ttf", "NotoMusic-Regular.ttf"
 
 @lru_cache(maxsize=None)
@@ -313,8 +315,10 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
     cap, cap_t = segs[ci].get("cap", ""), T - segs_t[ci][0]
 
     # cabecera: etiqueta + barra de progreso en tiza
-    write(layer, spec.get("label", "Música").upper(), TITLE, 40, GRIS, W / 2, 92)
-    underline(d, 70, 70 + (W - 140) * T / total, 134, AMARILLA, 5, 1)
+    # cabecera: marca del canal + sección
+    write(layer, MARCA, TITLE, 46, AMARILLA, W / 2, 78)
+    write(layer, spec.get("label", "Música").upper(), HAND, 32, GRIS, W / 2, 128)
+    underline(d, 70, 70 + (W - 140) * T / total, 160, AMARILLA, 5, 1)
 
     keys, pkeys, diff = g.get("keys", []), pg.get("keys", []), g.get("diff", [])
     a = {}
@@ -403,8 +407,10 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
             write(layer, sc["headline"], TITLE, hs, AMARILLA, W / 2, 600, ease((scene_t - 0.3) / 0.6))
             hw = tlen(sc["headline"], F(TITLE, hs))
             circle(d, W / 2, 610, hw / 2 + 60, 110, TIZA, 5, 5, ease((scene_t - 0.9) / 0.7))
-        write(layer, "♪", SYMF, 110, AMARILLA, 190, 900, ease((scene_t - 1.2) / 0.3), alpha=220)
-        write(layer, "♪", SYMF, 80, TIZA, 880, 960, ease((scene_t - 1.4) / 0.3), alpha=200)
+        write(layer, USUARIO, HAND, 72, TIZA, W / 2, 900, ease((scene_t - 1.0) / 0.6))
+        underline(d, W / 2 - 260, W / 2 + 260, 950, AMARILLA, 6, 9, ease((scene_t - 1.6) / 0.4))
+        write(layer, "♪", SYMF, 110, AMARILLA, 150, 1060, ease((scene_t - 1.2) / 0.3), alpha=220)
+        write(layer, "♪", SYMF, 80, TIZA, 930, 1100, ease((scene_t - 1.4) / 0.3), alpha=200)
 
     # subtítulo manuscrito
     if cap:

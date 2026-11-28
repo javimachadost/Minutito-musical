@@ -12,7 +12,7 @@ LETTER_READ = re.compile(r"\b(ce|de|efe|ge|be)\s+(menor|mayor|siete|séptima|sus
 WRITTEN_SYM = re.compile(r"\b[A-G][#b]?(?:m|maj|dim|sus|aug|add)?\d+\b|\b[A-G][#b]?(?:maj|dim|sus|aug|m)\b|\b[A-G]/[A-G]")
 VALID_NOTES = {"Do", "Re", "Mi", "Fa", "Sol", "La", "Si"}
 
-SYSTEM = """Eres guionista de un canal de Instagram de música en español para músicos (guitarristas, pianistas y músicos en general).
+SYSTEM = """Eres guionista de Minutito Musical (@minutitomusical), un canal de Instagram de música en español para músicos (guitarristas, pianistas y músicos en general).
 El canal toca teoría y armonía, pero también instrumentos, estilos, lectura musical y otros temas: adapta el guion al tema que te toque.
 Escribes Reels verticales de 45–70 segundos: claros, directos, sin relleno, con un solo concepto por vídeo.
 Tono cercano y seguro. {dialecto} Teoría siempre correcta: si dudas de algo, no lo digas.
@@ -110,6 +110,8 @@ def validate(spec):
                 if len(g["say"].split()) > 22: errs.append(f"{w}: frase demasiado larga ({g['say'][:40]}…).")
             if max(map(len, g.get("cap", "").split("\n"))) > 45: errs.append(f"{w}: subtítulo de más de 45 caracteres ({g['cap']!r}).")
             if not ("say" in g or g.get("notes") or g.get("play")): errs.append(f"{w}: seg vacío.")
+    last = sc[-1]["segs"][-1] if sc and sc[-1].get("segs") else {}
+    if "Minutito Musical" not in last.get("say", ""): errs.append("El cierre (cta) debe terminar con «Seguí a Minutito Musical para no perdértelo.».")
     if not 90 <= words <= 200: errs.append(f"El texto hablado tiene {words} palabras; debe tener 110–190.")
     return errs
 
