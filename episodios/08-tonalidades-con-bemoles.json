@@ -28,7 +28,7 @@
           "cap": "F, Bb y Eb"
         },
         {
-          "say": "¡Mirá sus notas!",
+          "say": "¡Mirá las notas de cada uno!",
           "cap": "Mirá sus notas"
         }
       ]
@@ -104,11 +104,7 @@
       ],
       "segs": [
         {
-          "say": "Resumen.",
-          "cap": "Resumen"
-        },
-        {
-          "say": "Las tres son tríadas mayores: misma forma, distinta altura.",
+          "say": "En resumen, las tres son tríadas mayores: misma forma, distinta altura.",
           "cap": "Misma forma, distinta altura",
           "row": 2
         }

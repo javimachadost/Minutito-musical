@@ -136,11 +136,7 @@
       ],
       "segs": [
         {
-          "say": "Resumen.",
-          "cap": "Resumen"
-        },
-        {
-          "say": "Fundamental, tercera y quinta: tríada mayor.",
+          "say": "En resumen, fundamental, tercera y quinta: tríada mayor.",
           "cap": "1 · 3 · 5 → mayor",
           "row": 0
         },

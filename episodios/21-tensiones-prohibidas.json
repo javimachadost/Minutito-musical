@@ -147,11 +147,7 @@
       ],
       "segs": [
         {
-          "say": "La regla rápida:",
-          "cap": "La regla rápida"
-        },
-        {
-          "say": "si la tensión queda medio tono arriba de una nota del acorde, evitala.",
+          "say": "La regla rápida: si la tensión queda medio tono arriba de una nota del acorde, evitala.",
           "cap": "½ tono sobre una nota del acorde → evitar",
           "row": 1
         },

@@ -28,7 +28,7 @@
           "cap": "3 acordes, miles de canciones"
         },
         {
-          "say": "¡Escuchá!",
+          "say": "¡Escuchá bien cómo suena esto!",
           "cap": "Escuchá"
         }
       ]
@@ -140,7 +140,7 @@
       ],
       "segs": [
         {
-          "say": "Resumen: uno, cuatro y cinco. La base del blues, del rock y del folk.",
+          "say": "En resumen, uno, cuatro y cinco. La base del blues, del rock y del folk.",
           "cap": "I – IV – V",
           "row": -1
         }

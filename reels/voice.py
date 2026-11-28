@@ -64,7 +64,7 @@ def _chatterbox():
     return _cb
 
 # nombres de letras que el modelo lee mal: G se dice "ge" (sonido de jota), no "ye"
-LETRAS_FIX = [(r"\bGe\b", "Je"), (r"\bge\b", "je")]
+LETRAS_FIX = []  # "la letra ge" se lee bien en contexto; "Je" sonaba a "ye"
 
 def to_text(text):
     t = re.sub(r"\[(\w+)\]", lambda m: NOTE_TXT[m.group(1)], text)
@@ -130,7 +130,14 @@ def speak(text, cache_dir=None):
         if os.path.exists(fn):
             return np.load(fn)
     if ENGINE == "chatterbox":
-        s, sr = _speak_chatterbox(text)
+        # la voz B a veces repite palabras: si el audio dura mucho más de lo esperado, se regenera
+        palabras = len(to_text(text).split())
+        esperado = 0.42 * palabras + 0.8
+        for intento in range(3):
+            s, sr = _speak_chatterbox(text)
+            dur = len(clean_speech(np.asarray(s, np.float32), sr)) / sr
+            if dur <= esperado * 1.9 + 1.0: break
+            print(f"  ↻ la frase salió demasiado larga ({dur:.1f}s, esperado ~{esperado:.1f}s): se regenera", flush=True)
     else:
         s, sr = _kokoro().create(to_phonemes(text), voice=VOICE, speed=SPEED, lang="es", is_phonemes=True)
     s = np.asarray(s, dtype=np.float32)

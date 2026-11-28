@@ -28,7 +28,7 @@
           "cap": "Sumale la novena"
         },
         {
-          "say": "¡Mirá qué fácil!",
+          "say": "¡Mirá qué fácil es hacerlo!",
           "cap": "Mirá qué fácil"
         }
       ]
@@ -108,7 +108,7 @@
       ],
       "segs": [
         {
-          "say": "Resumen: la novena es la misma nota que la segunda, pero una octava más arriba.",
+          "say": "En resumen, la novena es la misma nota que la segunda, pero una octava más arriba.",
           "cap": "9ª = 2ª una octava arriba",
           "row": -1
         },

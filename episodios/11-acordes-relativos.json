@@ -26,7 +26,7 @@
           "cap": "C y Am: ¿parientes?"
         },
         {
-          "say": "¡Te muestro por qué!",
+          "say": "¡Te muestro por qué en un minutito!",
           "cap": "Te muestro por qué"
         }
       ]
@@ -57,7 +57,7 @@
       "diff_label": "la única nota nueva",
       "segs": [
         {
-          "say": "Ahora {Am}.",
+          "say": "Ahora mirá las notas de {Am}.",
           "cap": "La menor",
           "show": "chord"
         },
@@ -134,11 +134,7 @@
       ],
       "segs": [
         {
-          "say": "Resumen.",
-          "cap": "Resumen"
-        },
-        {
-          "say": "Como comparten casi todo, muchas veces podés usar uno en lugar del otro.",
+          "say": "En resumen, como comparten casi todo, muchas veces podés usar uno en lugar del otro.",
           "cap": "Podés cambiar uno por otro",
           "row": 0
         }

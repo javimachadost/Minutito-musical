@@ -27,7 +27,7 @@
           "cap": "G, D y A"
         },
         {
-          "say": "¡Mirá qué notas tienen!",
+          "say": "¡Mirá qué notas tiene cada uno!",
           "cap": "Mirá qué notas tienen"
         }
       ]
@@ -107,11 +107,7 @@
       ],
       "segs": [
         {
-          "say": "Resumen.",
-          "cap": "Resumen"
-        },
-        {
-          "say": "Fijate que en los tres la tercera está a dos tonos de la fundamental: por eso son mayores.",
+          "say": "En resumen, fijate que en los tres la tercera está a dos tonos de la fundamental: por eso son mayores.",
           "cap": "3ª a dos tonos → mayor",
           "row": 1
         }

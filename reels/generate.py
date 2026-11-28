@@ -108,6 +108,8 @@ def validate(spec):
                 try: words += len(expand_say(g["say"]).split())
                 except Exception: words += len(g["say"].split())
                 for sym in BRACE_RE.findall(g["say"]): chk_sym(sym.strip(), w)
+                if re.search(r"\b[A-G]\b", BRACE_RE.sub("", re.sub(r"\[\w+\]", "", g["say"]))):
+                    errs.append(f"{w}: letra de acorde suelta en {g['say']!r}; la voz no sabe leerla. Usa {{C}} o escribe el nombre de la letra (ce, de, e, efe, ge, a, be).")
                 if WRITTEN_SYM.search(BRACE_RE.sub("", g["say"])):
                     errs.append(f"{w}: 'say' contiene un cifrado sin llaves ({g['say']!r}); escribe los acordes entre llaves, p. ej. {{Cmaj7}}.")
                 if LETTER_READ.search(g["say"]):
@@ -115,6 +117,9 @@ def validate(spec):
                 for n in NOTE_RE.findall(g["say"]):
                     if n not in VALID_NOTES: errs.append(f"{w}: [{n}] no es una nota válida.")
                 if len(g["say"].split()) > 22: errs.append(f"{w}: frase demasiado larga ({g['say'][:40]}…).")
+                try: n_pal = len(expand_say(g["say"]).replace("[", "").replace("]", "").split())
+                except Exception: n_pal = len(g["say"].split())
+                if n_pal < 5: errs.append(f"{w}: frase demasiado corta ({g['say']!r}); la voz falla con menos de 5 palabras.")
             if max(map(len, g.get("cap", "").split("\n"))) > 45: errs.append(f"{w}: subtítulo de más de 45 caracteres ({g['cap']!r}).")
             if not ("say" in g or g.get("notes") or g.get("play") or g.get("play_items")): errs.append(f"{w}: seg vacío.")
     textos = " ".join([spec.get("ig_caption", "")] + [g.get("say", "") + " " + g.get("cap", "") for s_ in sc for g in s_.get("segs", [])]

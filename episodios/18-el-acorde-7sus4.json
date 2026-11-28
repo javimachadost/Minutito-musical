@@ -25,7 +25,7 @@
           "cap": "C7sus4"
         },
         {
-          "say": "¡Escuchá por qué!",
+          "say": "¡Escuchá por qué suena así!",
           "cap": "Escuchá por qué"
         }
       ]
@@ -118,7 +118,7 @@
       ],
       "segs": [
         {
-          "say": "Resumen: siete sus cuatro es un dominante con la cuarta en lugar de la tercera.",
+          "say": "En resumen, siete sus cuatro es un dominante con la cuarta en lugar de la tercera.",
           "cap": "7sus4 = dominante con 4ª",
           "row": 0
         }

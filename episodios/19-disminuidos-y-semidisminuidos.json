@@ -102,11 +102,7 @@
       ],
       "segs": [
         {
-          "say": "Resumen.",
-          "cap": "Resumen"
-        },
-        {
-          "say": "Semidisminuido: menor séptima con la quinta baja.",
+          "say": "En resumen, semidisminuido: menor séptima con la quinta baja.",
           "cap": "m7b5 = m7 con 5ª baja",
           "row": 0
         },

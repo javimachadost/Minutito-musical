@@ -107,11 +107,7 @@
       ],
       "segs": [
         {
-          "say": "Resumen.",
-          "cap": "Resumen"
-        },
-        {
-          "say": "Seis suma la sexta.",
+          "say": "En resumen, el seis le suma la sexta.",
           "cap": "6 → sexta",
           "row": 0
         },

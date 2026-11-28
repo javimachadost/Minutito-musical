@@ -27,7 +27,7 @@
           "cap": "4 acordes, miles de canciones"
         },
         {
-          "say": "¡Seguro ya los escuchaste!",
+          "say": "¡Seguro que ya los escuchaste mil veces!",
           "cap": "Seguro ya los escuchaste"
         }
       ]
@@ -151,7 +151,7 @@
       ],
       "segs": [
         {
-          "say": "Resumen: uno, cinco, seis menor y cuatro. La receta de miles de canciones pop.",
+          "say": "En resumen, uno, cinco, seis menor y cuatro. La receta de miles de canciones pop.",
           "cap": "I – V – vi – IV = pop"
         }
       ]

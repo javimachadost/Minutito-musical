@@ -25,7 +25,7 @@
           "cap": "Menor con séptima mayor"
         },
         {
-          "say": "¡Escuchalo!",
+          "say": "¡Escuchá cómo suena este acorde!",
           "cap": "Escuchalo"
         }
       ]
@@ -124,11 +124,7 @@
       ],
       "segs": [
         {
-          "say": "Resumen.",
-          "cap": "Resumen"
-        },
-        {
-          "say": "Menor séptima lleva la séptima menor.",
+          "say": "En resumen, menor séptima lleva la séptima menor.",
           "cap": "m7 → 7ª menor",
           "row": 0
         },

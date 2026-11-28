@@ -78,37 +78,37 @@
           "item": -1
         },
         {
-          "say": "Ce, [Do].",
+          "say": "La letra ce es [Do].",
           "cap": "C = Do",
           "item": 0
         },
         {
-          "say": "De, [Re].",
+          "say": "La letra de es [Re].",
           "cap": "D = Re",
           "item": 1
         },
         {
-          "say": "E, [Mi].",
+          "say": "La letra e es [Mi].",
           "cap": "E = Mi",
           "item": 2
         },
         {
-          "say": "Efe, [Fa].",
+          "say": "La letra efe es [Fa].",
           "cap": "F = Fa",
           "item": 3
         },
         {
-          "say": "Je, [Sol].",
+          "say": "La letra ge es [Sol].",
           "cap": "G = Sol",
           "item": 4
         },
         {
-          "say": "A, [La].",
+          "say": "La letra a es [La].",
           "cap": "A = La",
           "item": 5
         },
         {
-          "say": "Be, [Si].",
+          "say": "La letra be es [Si].",
           "cap": "B = Si",
           "item": 6
         }
@@ -120,7 +120,7 @@
       "name": "Do mayor",
       "segs": [
         {
-          "say": "Una letra sola es un acorde mayor: C es {C}.",
+          "say": "Una letra sola es un acorde mayor: la ce sola es {C}.",
           "cap": "Letra sola = acorde mayor"
         },
         {
@@ -238,31 +238,27 @@
       ],
       "segs": [
         {
-          "say": "Resumen.",
-          "cap": "Resumen"
-        },
-        {
-          "say": "{C}.",
+          "say": "En resumen, una letra sola es {C}.",
           "cap": "C → Do mayor",
           "row": 0
         },
         {
-          "say": "{Cm}.",
+          "say": "Con la eme minúscula, {Cm}.",
           "cap": "Cm → Do menor",
           "row": 1
         },
         {
-          "say": "{C7}.",
+          "say": "Con un siete, {C7}.",
           "cap": "C7 → Do séptima",
           "row": 2
         },
         {
-          "say": "{Cmaj7}.",
+          "say": "Con eme, a, jota y siete, {Cmaj7}.",
           "cap": "Cmaj7 → Do séptima mayor",
           "row": 3
         },
         {
-          "say": "{Cm7}.",
+          "say": "Y con eme y siete, {Cm7}.",
           "cap": "Cm7 → Do menor séptima",
           "row": 4
         }

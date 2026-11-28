@@ -106,11 +106,7 @@
       ],
       "segs": [
         {
-          "say": "Resumen.",
-          "cap": "Resumen"
-        },
-        {
-          "say": "La barra no cambia el acorde: solo dice qué nota va abajo.",
+          "say": "En resumen, la barra no cambia el acorde: solo dice qué nota va abajo.",
           "cap": "La barra solo cambia el bajo",
           "row": 1
         }

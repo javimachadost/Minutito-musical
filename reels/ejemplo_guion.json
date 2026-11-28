@@ -117,11 +117,7 @@
       ],
       "segs": [
         {
-          "say": "Resumen.",
-          "cap": "Resumen"
-        },
-        {
-          "say": "Dim: menor con la quinta bajada.",
+          "say": "En resumen, dim: menor con la quinta bajada.",
           "cap": "dim → 5ª disminuida",
           "row": 0
         },

@@ -27,7 +27,7 @@
           "cap": "Cada escala esconde 7 acordes"
         },
         {
-          "say": "¡Vamos a sacarlos!",
+          "say": "¡Vamos a sacarlos uno por uno!",
           "cap": "Vamos a sacarlos"
         }
       ]
@@ -91,7 +91,7 @@
           "cap": "C · Dm · Em · F · G · Am · Bdim"
         },
         {
-          "say": "Primero {C}, mayor.",
+          "say": "El primero es {C}.",
           "cap": "I: mayor",
           "item": 0
         },
@@ -135,7 +135,7 @@
       ],
       "segs": [
         {
-          "say": "Resumen: mayor, menor, menor, mayor, mayor, menor y disminuido. Y sirve en cualquier tonalidad.",
+          "say": "En resumen, mayor, menor, menor, mayor, mayor, menor y disminuido. Y sirve en cualquier tonalidad.",
           "cap": "M · m · m · M · M · m · dim",
           "row": -1
         }

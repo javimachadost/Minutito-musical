@@ -73,7 +73,7 @@ termina siempre con «¡Seguí a Minutito Musical para no perdértelo!» y su `c
   escríbela «Je» (suena con jota); las demás: Ce, De, E, Efe, A, Be.
 - Los nombres de notas van entre corchetes para que se pronuncien bien: `[Do]`, `[Re]`, `[Mi]`, `[Fa]`, `[Sol]`, `[La]`, `[Si]`.
   Alteraciones con palabra: `[Mi] bemol`, `[Fa] sostenido`.
-- Frases cortas (máx. ~15 palabras). Todo el vídeo: 110–190 palabras habladas (45–70 s).
+- Cada frase entre 5 y 15 palabras: la voz repite o pronuncia mal las frases de menos de 5 palabras («Resumen.», «Do menor.»). Todo el vídeo: 110–190 palabras habladas (45–70 s).
 
 ## Subtítulos (`cap`)
 
