@@ -26,7 +26,7 @@
           "cap": "Todo empieza en la tríada"
         },
         {
-          "say": "Te la explico en un minutito.",
+          "say": "¡Te la explico en un minutito!",
           "cap": "En un minutito"
         }
       ]
@@ -157,7 +157,7 @@
       "headline": "Acordes relativos",
       "segs": [
         {
-          "say": "Próximamente: por qué {C} y {Am} son parientes. Seguí a Minutito Musical para no perdértelo.",
+          "say": "Próximamente: por qué {C} y {Am} son parientes. ¡Seguí a Minutito Musical para no perdértelo!",
           "cap": "Próximamente: acordes relativos\nSeguí a @minutitomusical"
         }
       ]

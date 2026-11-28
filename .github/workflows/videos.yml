@@ -9,6 +9,12 @@ on:
       guion:
         description: "Opcional: un solo guion (p. ej. episodios/06-los-cuatro-acordes-del-pop.json). Vacío = todos."
         required: false
+      expresividad:
+        description: "Expresividad de la voz: 0.5 neutra · 0.7 cálida (por defecto) · 0.9 muy efusiva"
+        default: "0.7"
+      ritmo:
+        description: "Ritmo: más bajo = más pausado (0.3–0.5)"
+        default: "0.4"
 
 jobs:
   lista:
@@ -35,6 +41,8 @@ jobs:
         guion: ${{ fromJson(needs.lista.outputs.guiones) }}
     env:
       VOICE_ENGINE: chatterbox
+      VOICE_EXAGGERATION: ${{ inputs.expresividad || '0.7' }}
+      VOICE_CFG: ${{ inputs.ritmo || '0.4' }}
     steps:
       - uses: actions/checkout@v4
 

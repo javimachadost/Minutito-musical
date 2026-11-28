@@ -27,8 +27,8 @@
           "cap": "¿Ves C, Am o G7 y no sabés leerlos?"
         },
         {
-          "say": "Te lo explico en un minuto.",
-          "cap": "Te lo explico en 1 minuto"
+          "say": "¡Te lo explico en un minutito!",
+          "cap": "Te lo explico en un minutito"
         }
       ]
     },
@@ -274,7 +274,7 @@
       "headline": "La tríada",
       "segs": [
         {
-          "say": "Próximamente: cómo se construye una tríada. Seguí a Minutito Musical para no perdértelo.",
+          "say": "Próximamente: cómo se construye una tríada. ¡Seguí a Minutito Musical para no perdértelo!",
           "cap": "Próximamente: cómo se arma una tríada\nSeguí a @minutitomusical"
         }
       ]

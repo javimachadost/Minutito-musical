@@ -26,7 +26,7 @@
           "cap": "¿Qué significa la barra?"
         },
         {
-          "say": "Es más fácil de lo que parece.",
+          "say": "¡Es más fácil de lo que parece!",
           "cap": "Más fácil de lo que parece"
         }
       ]
@@ -122,7 +122,7 @@
       "headline": "Cdim · Csus4",
       "segs": [
         {
-          "say": "Próximamente: acordes disminuidos y suspendidos. Seguí a Minutito Musical para no perdértelo.",
+          "say": "Próximamente: acordes disminuidos y suspendidos. ¡Seguí a Minutito Musical para no perdértelo!",
           "cap": "Próximamente: dim y sus\nSeguí a @minutitomusical"
         }
       ]

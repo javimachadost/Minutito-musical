@@ -27,7 +27,7 @@
           "cap": "4 acordes, miles de canciones"
         },
         {
-          "say": "Seguro ya los escuchaste.",
+          "say": "¡Seguro ya los escuchaste!",
           "cap": "Seguro ya los escuchaste"
         }
       ]
@@ -162,7 +162,7 @@
       "headline": "El dominante",
       "segs": [
         {
-          "say": "Próximamente: por qué {G7} siempre quiere ir a {C}. Seguí a Minutito Musical para no perdértelo.",
+          "say": "Próximamente: por qué {G7} siempre quiere ir a {C}. ¡Seguí a Minutito Musical para no perdértelo!",
           "cap": "Próximamente: el acorde dominante\nSeguí a @minutitomusical"
         }
       ]

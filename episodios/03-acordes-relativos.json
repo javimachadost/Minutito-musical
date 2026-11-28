@@ -26,7 +26,7 @@
           "cap": "C y Am: ¿parientes?"
         },
         {
-          "say": "Te muestro por qué.",
+          "say": "¡Te muestro por qué!",
           "cap": "Te muestro por qué"
         }
       ]
@@ -145,7 +145,7 @@
       "headline": "La barra: C/E",
       "segs": [
         {
-          "say": "Próximamente: qué significa la barra en un acorde como {C/E}. Seguí a Minutito Musical para no perdértelo.",
+          "say": "Próximamente: qué significa la barra en un acorde como {C/E}. ¡Seguí a Minutito Musical para no perdértelo!",
           "cap": "Próximamente: la barra en C/E\nSeguí a @minutitomusical"
         }
       ]

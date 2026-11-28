@@ -27,7 +27,7 @@
           "cap": "La progresión del jazz"
         },
         {
-          "say": "La escuchás en la intro de cada vídeo.",
+          "say": "¡La escuchás en la intro de cada vídeo!",
           "cap": "Es la de nuestra intro"
         }
       ]
@@ -145,7 +145,7 @@
       "headline": "Tensiones",
       "segs": [
         {
-          "say": "Próximamente: qué notas no conviene agregarle a un acorde. Seguí a Minutito Musical para no perdértelo.",
+          "say": "Próximamente: qué notas no conviene agregarle a un acorde. ¡Seguí a Minutito Musical para no perdértelo!",
           "cap": "Próximamente: tensiones prohibidas\nSeguí a @minutitomusical"
         }
       ]

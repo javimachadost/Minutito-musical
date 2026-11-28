@@ -26,7 +26,7 @@
           "cap": "Hay notas que no conviene agregar"
         },
         {
-          "say": "Se llaman tensiones prohibidas, o notas a evitar.",
+          "say": "¡Se llaman tensiones prohibidas, o notas a evitar!",
           "cap": "Tensiones prohibidas"
         }
       ]
@@ -168,7 +168,7 @@
       "headline": "Tensiones en m7",
       "segs": [
         {
-          "say": "Próximamente: qué tensiones podés usar en un acorde menor séptima. Seguí a Minutito Musical para no perdértelo.",
+          "say": "Próximamente: qué tensiones podés usar en un acorde menor séptima. ¡Seguí a Minutito Musical para no perdértelo!",
           "cap": "Próximamente: tensiones en m7\nSeguí a @minutitomusical"
         }
       ]

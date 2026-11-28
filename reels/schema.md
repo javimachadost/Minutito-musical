@@ -58,7 +58,7 @@ cada acorde suena en orden mientras se ilumina (opcional `"dur"`, segundos por a
 ```
 
 **cta**: cierre anunciando un próximo tema con «Próximamente», sin fecha. Nunca prometas frecuencia ni fechas («mañana», «un Reel por día», «todos los días»…). El canal se llama **Minutito Musical** (@minutitomusical): el último `say`
-termina siempre con «Seguí a Minutito Musical para no perdértelo.» y su `cap` con «Seguí a @minutitomusical».
+termina siempre con «¡Seguí a Minutito Musical para no perdértelo!» y su `cap` con «Seguí a @minutitomusical».
 ```json
 {"type": "cta", "sub": "Próximamente", "headline": "Inversiones: C/E",
  "segs": [{"say": "...", "cap": "..."}]}

@@ -27,7 +27,7 @@
           "cap": "¿Cdim? ¿Csus4? ¿Qué se toca?"
         },
         {
-          "say": "Son más fáciles de lo que parecen.",
+          "say": "¡Son más fáciles de lo que parecen!",
           "cap": "Más fáciles de lo que parecen"
         }
       ]
@@ -143,7 +143,7 @@
       "headline": "4 acordes",
       "segs": [
         {
-          "say": "Próximamente: los cuatro acordes que suenan en miles de canciones. Seguí a Minutito Musical para no perdértelo.",
+          "say": "Próximamente: los cuatro acordes que suenan en miles de canciones. ¡Seguí a Minutito Musical para no perdértelo!",
           "cap": "Próximamente: los 4 acordes del pop\nSeguí a @minutitomusical"
         }
       ]

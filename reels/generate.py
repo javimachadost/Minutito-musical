@@ -15,7 +15,7 @@ VALID_NOTES = {"Do", "Re", "Mi", "Fa", "Sol", "La", "Si"}
 SYSTEM = """Eres guionista de Minutito Musical (@minutitomusical), un canal de Instagram de música en español para músicos (guitarristas, pianistas y músicos en general).
 El canal toca teoría y armonía, pero también instrumentos, estilos, lectura musical y otros temas: adapta el guion al tema que te toque.
 Escribes Reels verticales de 45–70 segundos: claros, directos, sin relleno, con un solo concepto por vídeo.
-Tono cercano y seguro. {dialecto} Teoría siempre correcta: si dudas de algo, no lo digas.
+Tono cálido, entusiasta y cercano, como un profe que disfruta lo que enseña: usá exclamaciones naturales (¡Escuchá!, ¡Mirá qué fácil!) sin exagerar. {dialecto} Teoría siempre correcta: si dudas de algo, no lo digas.
 Respondes SOLO con el JSON del guion, sin texto antes ni después y sin bloques de código."""
 
 DIALECTOS = {
@@ -122,7 +122,7 @@ def validate(spec):
     if re.search(r"mañana|por d[ií]a|cada d[ií]a|todos los d[ií]as|diari[oa]|semanal|cada semana", textos, re.I):
         errs.append("No prometas fechas ni frecuencia (mañana, un Reel por día, todos los días…): usa «Próximamente».")
     last = sc[-1]["segs"][-1] if sc and sc[-1].get("segs") else {}
-    if "Minutito Musical" not in last.get("say", ""): errs.append("El cierre (cta) debe terminar con «Seguí a Minutito Musical para no perdértelo.».")
+    if "Minutito Musical" not in last.get("say", ""): errs.append("El cierre (cta) debe terminar con «¡Seguí a Minutito Musical para no perdértelo!».")
     if not 95 <= words <= 210: errs.append(f"El texto hablado tiene {words} palabras (contando acordes y notas); debe tener 100–200.")
     return errs
 
