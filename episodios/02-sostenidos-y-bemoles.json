@@ -83,7 +83,8 @@
           "cap": "Do♯ = Re♭: misma tecla",
           "item": 3
         }
-      ]
+      ],
+      "melodico": true
     },
     {
       "type": "grid",
@@ -141,7 +142,8 @@
             3
           ]
         }
-      ]
+      ],
+      "melodico": true
     },
     {
       "type": "summary",
@@ -184,7 +186,8 @@
           "cap": "Una tecla, dos nombres",
           "row": 2
         }
-      ]
+      ],
+      "melodico": true
     },
     {
       "type": "cta",
