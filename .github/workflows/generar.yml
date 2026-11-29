@@ -4,8 +4,10 @@ name: Preparar siguiente Reel
 # lo deja en una URL pública y abre un issue para aprobarlo. Con /publicar se sube a Instagram.
 # Para que corra solo, descomenta el bloque schedule y elige la frecuencia.
 on:
-  # schedule:
-  #   - cron: "43 7 * * 1,3,5"   # ejemplo: lunes, miércoles y viernes a las 07:43 UTC
+  # Publicación automática en Instagram: día por medio a las 18:17 de Madrid (17:17 UTC en invierno).
+  # Solo publica si el próximo vídeo de la lista ya está aprobado (aprobados/NN-tema.mp4); si no, no hace nada.
+  schedule:
+    - cron: "17 17 */2 * *"
   workflow_dispatch:
     inputs:
       guion:
@@ -50,41 +52,68 @@ jobs:
           python-version: "3.11"
           cache: pip
 
+      - name: ¿Qué toca publicar?
+        id: check
+        run: |
+          python - <<'PY'
+          import glob, json, os
+          st = json.load(open("estado.json", encoding="utf-8"))
+          hechos = {e["id"] for e in st["episodios"] if e.get("estado") in ("pendiente", "publicado")}
+          cola = [g for g in sorted(glob.glob("episodios/*.json")) if json.load(open(g, encoding="utf-8")).get("id") not in hechos]
+          sig = os.environ.get("GUION") or (cola[0] if cola else "")
+          aprobado = bool(sig) and os.path.exists("aprobados/" + os.path.basename(sig)[:-5] + ".mp4")
+          programado = os.environ["EVENTO"] == "schedule"
+          listo = aprobado or (not programado)  # lo programado solo publica vídeos aprobados
+          print(f"Siguiente: {sig or '(nada en la cola)'} · aprobado: {aprobado} · {'sigo' if listo else 'no hay vídeo aprobado: no publico nada hoy'}")
+          listos = [os.path.basename(g)[:-5] for g in cola if os.path.exists("aprobados/" + os.path.basename(g)[:-5] + ".mp4")]
+          print(f"Vídeos aprobados esperando en la cola: {len(listos)} → {', '.join(listos) or 'ninguno'}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(f"### Cola de Instagram\n- Siguiente: `{os.path.basename(sig) or '—'}` ({'aprobado' if aprobado else 'sin aprobar'})\n"
+                      f"- Aprobados esperando: **{len(listos)}** (≈ {len(listos) * 2} días de publicaciones)\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"listo={'1' if listo else '0'}\nrender={'0' if aprobado else '1'}\n")
+          PY
+        env:
+          EVENTO: ${{ github.event_name }}
+          GUION: ${{ inputs.guion }}
+
       - name: Instalar ffmpeg y dependencias
+        if: ${{ steps.check.outputs.listo == '1' }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q -r requirements.txt
 
       - name: Voz de respaldo (Kokoro) — instalar
-        if: ${{ vars.VOICE_ENGINE == 'kokoro' }}
+        if: ${{ steps.check.outputs.listo == '1' && steps.check.outputs.render == '1' && (vars.VOICE_ENGINE == 'kokoro') }}
         run: pip install -q kokoro-onnx==0.6.1
 
       - name: Voz de respaldo (Kokoro) — caché del modelo
-        if: ${{ vars.VOICE_ENGINE == 'kokoro' }}
+        if: ${{ steps.check.outputs.listo == '1' && steps.check.outputs.render == '1' && (vars.VOICE_ENGINE == 'kokoro') }}
         uses: actions/cache@v4
         with:
           path: models
           key: kokoro-v1.0
 
       - name: Voz de respaldo (Kokoro) — descargar modelo (solo la primera vez)
-        if: ${{ vars.VOICE_ENGINE == 'kokoro' }}
+        if: ${{ steps.check.outputs.listo == '1' && steps.check.outputs.render == '1' && (vars.VOICE_ENGINE == 'kokoro') }}
         run: |
           mkdir -p models
           [ -f models/kokoro.onnx ] || curl -sSL -o models/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
           [ -f models/voices.bin ] || curl -sSL -o models/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
 
       - name: Voz (Chatterbox) — instalar modelo
-        if: ${{ vars.VOICE_ENGINE != 'kokoro' }}
+        if: ${{ steps.check.outputs.listo == '1' && steps.check.outputs.render == '1' && (vars.VOICE_ENGINE != 'kokoro') }}
         run: pip install -q chatterbox-tts "setuptools<81" faster-whisper noisereduce
 
       - name: Voz — caché del modelo
-        if: ${{ vars.VOICE_ENGINE != 'kokoro' }}
+        if: ${{ steps.check.outputs.listo == '1' && steps.check.outputs.render == '1' && (vars.VOICE_ENGINE != 'kokoro') }}
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
           key: voz-b-y-whisper-v2
 
       - name: Guion + vídeo
+        if: ${{ steps.check.outputs.listo == '1' }}
         id: gen
         run: |
           if [ -n "${{ inputs.guion }}" ]; then
@@ -94,6 +123,7 @@ jobs:
           fi
 
       - name: Guardar guion y estado en el repositorio
+        if: ${{ steps.check.outputs.listo == '1' }}
         run: |
           git config user.name "reels-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -102,6 +132,7 @@ jobs:
           git pull --rebase -q && git push -q
 
       - name: Guardar el vídeo en la rama media (últimos 15)
+        if: ${{ steps.check.outputs.listo == '1' }}
         run: |
           set -e
           if git ls-remote --exit-code --heads origin media >/dev/null; then
@@ -118,14 +149,17 @@ jobs:
           rm -rf .git
 
       - uses: actions/upload-pages-artifact@v3
+        if: ${{ steps.check.outputs.listo == '1' }}
         with:
           path: /tmp/media
 
       - name: Publicar en GitHub Pages
+        if: ${{ steps.check.outputs.listo == '1' }}
         id: pages
         uses: actions/deploy-pages@v4
 
       - name: Esperar a que el vídeo esté en línea
+        if: ${{ steps.check.outputs.listo == '1' }}
         id: url
         run: |
           BASE="${{ vars.VIDEO_BASE_URL || steps.pages.outputs.page_url }}"
@@ -135,6 +169,7 @@ jobs:
           echo "url=$URL" >> "$GITHUB_OUTPUT"
 
       - name: Crear issue de aprobación
+        if: ${{ steps.check.outputs.listo == '1' }}
         id: issue
         run: |
           gh label create reel-pendiente --color F5C542 --description "Reel esperando aprobación" 2>/dev/null || true
@@ -168,8 +203,8 @@ jobs:
           URL=$(gh issue create --title "Reel: ${{ steps.gen.outputs.topic }}" --label reel-pendiente --body-file /tmp/body.md)
           echo "number=${URL##*/}" >> "$GITHUB_OUTPUT"
 
-      - name: Publicación automática (si AUTO_PUBLISH = true)
-        if: ${{ vars.AUTO_PUBLISH == 'true' }}
+      - name: Publicación automática (programada, o si AUTO_PUBLISH = true)
+        if: ${{ steps.check.outputs.listo == '1' && (github.event_name == 'schedule' || vars.AUTO_PUBLISH == 'true') }}
         run: |
           python -m reels publicar --id "${{ steps.gen.outputs.id }}" --url "${{ steps.url.outputs.url }}" | tee /tmp/pub.txt
           git add estado.json && git commit -qm "Publicado ${{ steps.gen.outputs.id }}" && git pull --rebase -q && git push -q
