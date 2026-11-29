@@ -2,7 +2,7 @@
   "id": "como-se-construye-una-triada",
   "topic": "Cómo se construye una tríada",
   "label": "Cifrado de acordes",
-  "ig_caption": "¿Cómo se arma un acorde? Con tres notas y dos distancias 🎹\n\n• Tríada = fundamental + tercera + quinta\n• Mayor: 2 tonos y después 1½ tono (Do–Mi–Sol)\n• Menor: al revés, 1½ tono y después 2 tonos (Do–Mi♭–Sol)\n• Las dos tienen la 5ª justa: 3½ tonos (Do–Sol)\n\nGuardalo y probá armar tríadas desde otras notas.",
+  "ig_caption": "¿Cómo se arma un acorde? Con tres notas y dos distancias 🎹\n\n• Tríada = fundamental + tercera + quinta justa\n• Mayor: 2 tonos y después 1½ tono (Do–Mi–Sol)\n• Menor: al revés, 1½ tono y después 2 tonos (Do–Mi♭–Sol)\n\nGuardalo y probá armar tríadas desde otras notas.",
   "hashtags": [
     "teoriamusical",
     "armonia",
@@ -40,12 +40,12 @@
           "note": "C"
         },
         {
-          "top": "3",
+          "top": "3ª mayor",
           "bottom": "Mi",
           "note": "E"
         },
         {
-          "top": "5",
+          "top": "5ª justa",
           "bottom": "Sol",
           "note": "G"
         }
@@ -57,13 +57,13 @@
           "item": 0
         },
         {
-          "say": "Saltá una nota y sumá la tercera: [Mi].",
-          "cap": "Tercera: Mi",
+          "say": "Saltá una nota y sumá la tercera mayor: [Mi].",
+          "cap": "Tercera mayor: Mi",
           "item": 1
         },
         {
-          "say": "Saltá otra más y llegás a la quinta: [Sol].",
-          "cap": "Quinta: Sol",
+          "say": "Saltá otra más y llegás a la quinta justa: [Sol].",
+          "cap": "Quinta justa: Sol",
           "item": 2
         }
       ],
@@ -87,14 +87,6 @@
           "top": "Sol",
           "bottom": "+1½ tono",
           "note": "G"
-        },
-        {
-          "top": "Do–Sol",
-          "bottom": "3½ tonos · 5ª justa",
-          "notes": [
-            "C",
-            "G"
-          ]
         }
       ],
       "segs": [
@@ -107,11 +99,6 @@
           "say": "Y de [Mi] a [Sol] hay tono y medio: una tercera menor.",
           "cap": "Mi → Sol: 1½ tono",
           "item": 2
-        },
-        {
-          "say": "Y de [Do] a [Sol] hay tres tonos y medio: [Sol] es la quinta justa de [Do].",
-          "cap": "Do → Sol: 3½ tonos (5ª justa)",
-          "item": 3
         }
       ]
     },
@@ -199,14 +186,6 @@
         {
           "symbol": "Cm",
           "text": "1½ tono + 2 tonos"
-        },
-        {
-          "symbol": "5ª justa",
-          "text": "en los dos: 3½ tonos",
-          "notes": [
-            "C",
-            "G"
-          ]
         }
       ],
       "segs": [
@@ -217,11 +196,6 @@
             0,
             1
           ]
-        },
-        {
-          "say": "Y los dos tienen la quinta justa, a tres tonos y medio de la fundamental.",
-          "cap": "Los dos: 5ª justa (3½ tonos)",
-          "row": 2
         }
       ]
     },
