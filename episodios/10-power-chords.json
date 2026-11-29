@@ -133,12 +133,12 @@
     },
     {
       "type": "cta",
-      "sub": "Próximamente",
+      "sub": "Mañana",
       "headline": "La barra: C/E",
       "segs": [
         {
-          "say": "Próximamente: los acordes con barra. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "Próximamente: los acordes con barra\nSeguí a @minutitomusical"
+          "say": "Mañana: los acordes con barra. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Mañana: los acordes con barra\nSeguí a @minutitomusical"
         }
       ]
     }

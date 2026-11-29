@@ -76,3 +76,5 @@ un vídeo se anota aquí, para que no se repita.
 - Lo que se ve en un instrumento tiene que coincidir con el pentagrama y el teclado (power chord con octava: "octava": true en los tres).
 - Cuando la escena muestra distancias (tonos, semitonos, intervalos), las notas suenan una después de la otra ("melodico": true); los acordes suenan juntos.
 - En el pentagrama, notas que suenan juntas (acorde) van apiladas en la misma vertical; notas que suenan una tras otra ("melodico") van una al lado de la otra.
+- Cierre: «Mañana: …» cuando el siguiente ya está en la cola (se publica uno por día); «Próximamente: …» si todavía es borrador. Lo pone herramientas/encadenar.py.
+- Si se dice que una nota se puede omitir, mostrar y tocar el acorde sin esa nota ("sin_repetir": true).

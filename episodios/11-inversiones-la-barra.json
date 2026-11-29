@@ -72,8 +72,13 @@
         },
         {
           "say": "Y la nota que pasa al bajo no hace falta repetirla arriba: muchas veces se toca una sola vez.",
-          "cap": "El bajo no hace falta repetirlo arriba",
-          "show": "chord"
+          "cap": "Sin repetir el Mi: Mi · Do · Sol",
+          "sin_repetir": true
+        },
+        {
+          "sin_repetir": true,
+          "play": true,
+          "cap": "Así suena sin repetirla"
         }
       ]
     },

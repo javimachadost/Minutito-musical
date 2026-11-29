@@ -131,6 +131,10 @@ def compile_spec(spec):
                         r.update(sound=p.midi)
                         if sc.get("timbre"): r["timbre"] = sc["timbre"]  # p. ej. "guitarra_distorsion"
                         if "keys" not in r: r.update(keys=p.midi, diff=diff_notes(p, cmp_) if cmp_ and p is ch else [])
+                    if g.get("sin_repetir") and ch.bass:  # la nota del bajo no se repite arriba (C/E sin el Mi de arriba)
+                        ms = [ch.bass.midi] + [n.midi for n in ch.notes if n.midi % 12 != ch.bass.midi % 12]
+                        r.update(keys=ms, diff=[])
+                        if g.get("play") or g.get("tocar"): r["sound"] = ms
                     if "say" in g: r.update(say=g["say"], cap=g.get("cap", ""))
                 segs.append(r)
             allk = ch.midi + (cmp_.midi if cmp_ else [])

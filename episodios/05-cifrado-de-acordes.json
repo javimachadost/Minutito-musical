@@ -238,12 +238,12 @@
     },
     {
       "type": "cta",
-      "sub": "Próximamente",
+      "sub": "Mañana",
       "headline": "Caug",
       "segs": [
         {
-          "say": "Próximamente: los acordes aumentados. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "Próximamente: acordes aumentados\nSeguí a @minutitomusical"
+          "say": "Mañana: los acordes aumentados. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Mañana: acordes aumentados\nSeguí a @minutitomusical"
         }
       ]
     }

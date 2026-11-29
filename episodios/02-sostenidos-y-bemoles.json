@@ -191,12 +191,12 @@
     },
     {
       "type": "cta",
-      "sub": "Próximamente",
+      "sub": "Mañana",
       "headline": "Los intervalos",
       "segs": [
         {
-          "say": "Próximamente: los intervalos, de la segunda a la octava. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "Próximamente: los intervalos\nSeguí a @minutitomusical"
+          "say": "Mañana: los intervalos, de la segunda a la octava. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Mañana: los intervalos\nSeguí a @minutitomusical"
         }
       ]
     }

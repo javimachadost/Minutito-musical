@@ -136,12 +136,12 @@
     },
     {
       "type": "cta",
-      "sub": "Próximamente",
+      "sub": "Mañana",
       "headline": "C° · Cø",
       "segs": [
         {
-          "say": "Próximamente: los acordes disminuidos y semidisminuidos. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "Próximamente: disminuidos y semidisminuidos\nSeguí a @minutitomusical"
+          "say": "Mañana: los acordes disminuidos y semidisminuidos. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Mañana: disminuidos y semidisminuidos\nSeguí a @minutitomusical"
         }
       ]
     }

@@ -31,18 +31,24 @@ ANUNCIO = {
 }
 slug = lambda n: n.split("-", 1)[1]
 
+def de_la_serie(f):  # solo la serie principal (armonía); las otras series (ritmo) se encadenan aparte
+    return json.load(open(f, encoding="utf-8")).get("serie", "armonia") == "armonia"
+
 def main(orden):
-    lanz = {slug(os.path.basename(f)[:-5]): f for f in glob.glob("episodios/*.json")}
-    seq = [lanz.pop(s) for s in orden] + sorted(lanz.values()) + sorted(glob.glob("episodios/borradores/*.json"))
+    lanz = {slug(os.path.basename(f)[:-5]): f for f in glob.glob("episodios/*.json") if de_la_serie(f)}
+    seq = [lanz.pop(s) for s in orden] + sorted(lanz.values()) + sorted(f for f in glob.glob("episodios/borradores/*.json") if de_la_serie(f))
     specs = [(os.path.dirname(f), slug(os.path.basename(f)[:-5]), json.load(open(f, encoding="utf-8"))) for f in seq]
     salida = []
     for i, (d, sl, s) in enumerate(specs):
+        # «Mañana» cuando el siguiente ya está en la cola de publicación (se publica uno por día);
+        # «Próximamente» cuando el siguiente todavía es un borrador
+        palabra = "Mañana" if i + 1 < len(specs) and os.path.dirname(seq[i + 1]) == "episodios" else "Próximamente"
         if i + 1 < len(specs):
             h, st, ct = ANUNCIO[specs[i + 1][1]]
-            say, cap = f"Próximamente: {st}. {B}", f"Próximamente: {ct}\nSeguí a @minutitomusical"
+            say, cap = f"{palabra}: {st}. {B}", f"{palabra}: {ct}\nSeguí a @minutitomusical"
         else:
-            h, say, cap = "Más armonía", f"Próximamente: más secretos de la armonía. {B}", "Próximamente: más armonía\nSeguí a @minutitomusical"
-        s["scenes"][-1] = {"type": "cta", "sub": "Próximamente", "headline": h, "segs": [{"say": say, "cap": cap}]}
+            h, say, cap = "Más armonía", f"{palabra}: más secretos de la armonía. {B}", f"{palabra}: más armonía\nSeguí a @minutitomusical"
+        s["scenes"][-1] = {"type": "cta", "sub": palabra, "headline": h, "segs": [{"say": say, "cap": cap}]}
         salida.append((os.path.join(d, f"{i + 1:02d}-{sl}.json"), s))
     for f in seq: os.remove(f)  # se borra recién cuando todo está listo en memoria
     for new, s in salida:
