@@ -86,6 +86,16 @@ def chord_audio(ms, dur, vel=0.32, strum=0.018):
         n = note_audio(m, dur, vel / max(1, len(ms) / 4)); o = int(i * strum * SR); out[o:o + len(n)] += n
     return out
 
+def sonar(ms, dur, melodico=False, vel=0.32):
+    """Acorde (notas juntas) o, en escenas de distancias ("melodico": true), una nota y después la otra."""
+    if not melodico or len(ms) < 2: return chord_audio(ms, dur, vel=vel)
+    paso = min(0.55, dur / (len(ms) + 0.6))
+    out = np.zeros(int((dur + 0.6) * SR), np.float32)
+    for i, m in enumerate(sorted(ms)):
+        c = chord_audio([m], paso * 1.8, vel=vel * 1.6); o = int(i * paso * SR)
+        n = min(len(c), len(out) - o); out[o:o + n] += c[:n]
+    return out
+
 # ---------------- compilar el guion ----------------
 def compile_spec(spec):
     """Resuelve acordes, notas a decir, teclas y sonidos. Devuelve escenas listas para dibujar."""
@@ -395,10 +405,11 @@ def build(spec, out_path, workdir, preview_times=None):
                     from . import sonido
                     c = sonido.guitarra_distorsion([m - 12 for m in g["sound"]], max(1.2, du + 0.3))
                 else:
-                    c = chord_audio(g["sound"], max(1.0, du + 0.3))
+                    c = sonar(g["sound"], max(1.0, du + 0.3), sc.get("melodico"))
                 o = int(st * SR); n = min(len(c), len(aud) - o); aud[o:o + n] += c[:n]
             if g.get("under"):
-                c = chord_audio(g["under"], du + 0.4, vel=0.14); o = int(st * SR); aud[o:o + len(c)] += c
+                c = sonar(g["under"], du + 0.4, sc.get("melodico"), vel=0.14); o = int(st * SR)
+                n = min(len(c), len(aud) - o); aud[o:o + n] += c[:n]
             if g.get("ritmo"):
                 from . import ritmo
                 c = ritmo.audio(sc["figuras"], sc.get("compas", "4/4"), sc.get("tempo", 80), SR)
@@ -406,7 +417,8 @@ def build(spec, out_path, workdir, preview_times=None):
             for i, m in enumerate(g.get("unders", [])):  # acordes de las filas, uno tras otro durante la frase
                 paso = du / len(g["unders"])
                 if not m: continue
-                c = chord_audio(m, paso + 0.3, vel=0.14); o = int((st + i * paso) * SR); aud[o:o + len(c)] += c
+                c = sonar(m, paso + 0.3, sc.get("melodico"), vel=0.14); o = int((st + i * paso) * SR)
+                n = min(len(c), len(aud) - o); aud[o:o + n] += c[:n]
     if jazz:
         voice_sp, chord_sp, soft_sp = [], [], []
         for si, sc in enumerate(scenes):

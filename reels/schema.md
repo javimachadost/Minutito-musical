@@ -101,3 +101,6 @@ termina siempre con «¡Seguí a Minutito Musical para no perdértelo!» y su `c
 - `"resaltar": [0, 2]` en un seg con `say` pinta esas figuras de amarillo mientras se habla.
 - `"nombres": true` escribe el nombre debajo de cada figura (solo si hay pocas por compás).
 - Los guiones de ritmo llevan `"serie": "ritmo"` y `"label": "Ritmo"`; el cierre anuncia el próximo de la serie.
+
+- `"melodico": true` en un grid o resumen: las notas de cada casilla suenan una después de la otra (para mostrar
+  distancias: tonos, semitonos, intervalos). Sin él suenan juntas, como acorde.

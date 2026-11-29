@@ -70,7 +70,8 @@
           "cap": "Tono = 2 semitonos: Do → Re",
           "item": 2
         }
-      ]
+      ],
+      "melodico": true
     },
     {
       "type": "grid",
@@ -116,7 +117,8 @@
           "cap": "Do → Fa: 2½ tonos",
           "item": 2
         }
-      ]
+      ],
+      "melodico": true
     },
     {
       "type": "grid",
@@ -165,7 +167,8 @@
           "cap": "Mi → Fa: 1 traste",
           "item": 2
         }
-      ]
+      ],
+      "melodico": true
     },
     {
       "type": "summary",
@@ -209,7 +212,8 @@
           "cap": "Mi–Fa y Si–Do: ½ tono",
           "row": 2
         }
-      ]
+      ],
+      "melodico": true
     },
     {
       "type": "cta",
