@@ -68,6 +68,7 @@ un vídeo se anota aquí, para que no se repita.
 - Trabajamos por series (armonía, ritmo): cada vídeo anuncia el próximo de su serie, no el próximo que se publica.
 - En la serie de ritmo, siempre se escucha el ritmo con metrónomo («tocar») después de explicarlo, y se cuenta en voz alta en la pizarra.
 - Las alteraciones (♭, ♯, ♮) van en la misma línea o espacio que la nota que alteran: la panza del ♭ sobre la línea de su nota.
+  En acordes, todas en la misma columna vertical mientras entren; solo se corre la que chocaría (zigzag, nunca escalera).
 - Comas para separar «en cambio»: «En cambio, Do novena, lleva…».
 - Lo que suena tiene que coincidir con lo que se dice: si se habla de guitarra con distorsión, suena guitarra con distorsión ("timbre": "guitarra_distorsion").
 - En las inversiones: la nota que pasa al bajo no hace falta repetirla arriba (es común no volver a tocarla).

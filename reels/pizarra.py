@@ -183,20 +183,32 @@ def write(layer, s, fname, size, col, x, y, prog=1.0, anchor="c", alpha=255):
     x0 = x - im.width / 2 if anchor == "c" else x - 10
     layer.alpha_composite(part, (int(x0), int(y - im.height / 2)))
 
+@lru_cache(maxsize=64)
+def acc_extent(sym, size):
+    """Cuánta tinta tiene una alteración por encima y por debajo de su punto de anclaje (en píxeles)."""
+    im = _text_img(sym, MUS, int(size), TIZA)
+    bb = im.getchannel("A").getbbox()
+    if not bb: return (0, 0)
+    ay = _ancla_acc(im, sym, bb)
+    return (ay - bb[1], bb[3] - ay)
+
+def _ancla_acc(im, sym, bb):
+    l, tp, r, bt = bb; ink_h = bt - tp
+    if sym in ("♭", "𝄫"):  # la panza: centro de la tinta del 40 % de abajo del glifo
+        a = np.asarray(im.getchannel("A"), dtype=np.float32)[int(bt - 0.4 * ink_h):bt, l:r]
+        filas = a.sum(axis=1)
+        return (bt - 0.4 * ink_h) + (np.arange(len(filas)) * filas).sum() / max(1.0, filas.sum())
+    a = np.asarray(im.getchannel("A"), dtype=np.float32)[tp:bt, l:r]  # ♯ y ♮: el centro de la tinta
+    filas = a.sum(axis=1)
+    return tp + (np.arange(len(filas)) * filas).sum() / max(1.0, filas.sum())
+
 def write_acc(layer, sym, size, col, x, y, alpha=255):
     """Dibuja una alteración alineada con su nota: el centro del ♯/♮, o la panza del ♭/𝄫, queda a la altura y."""
     im = _text_img(sym, MUS, int(size), col)
     bb = im.getchannel("A").getbbox()
     if not bb: return
-    l, tp, r, bt = bb; ink_h = bt - tp
-    if sym in ("♭", "𝄫"):  # la panza: centro de la tinta del 40 % de abajo del glifo
-        a = np.asarray(im.getchannel("A"), dtype=np.float32)[int(bt - 0.4 * ink_h):bt, l:r]
-        filas = a.sum(axis=1)
-        ancla_y = (bt - 0.4 * ink_h) + (np.arange(len(filas)) * filas).sum() / max(1.0, filas.sum())
-    else:  # ♯ y ♮: el centro de la tinta
-        a = np.asarray(im.getchannel("A"), dtype=np.float32)[tp:bt, l:r]
-        filas = a.sum(axis=1)
-        ancla_y = tp + (np.arange(len(filas)) * filas).sum() / max(1.0, filas.sum())
+    l, tp, r, bt = bb
+    ancla_y = _ancla_acc(im, sym, bb)
     if alpha < 255:
         im = im.copy(); im.putalpha(im.getchannel("A").point(lambda p: int(p * alpha / 255)))
     layer.alpha_composite(im, (int(x - (l + r) / 2), int(y - ancla_y)))
@@ -271,17 +283,20 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False)
     def cost(k): return sum(max(0, -2 - rel_of(n, k)) + max(0, rel_of(n, k) - 10) for n in notes) + (0 if k == 0 else 0.5)
     oct_shift = min((0, -1, 1, -2), key=cost) if notes else 0
     visibles = [n for n in sorted(notes, key=lambda n: n.midi) if a.get(n.midi, 0) >= 0.02]
-    # alteraciones en un acorde: de arriba hacia abajo, cada una en la primera columna (hacia la izquierda)
-    # donde no choque con otra a menos de una sexta (regla de grabado musical)
+    # alteraciones en un acorde: todas en la misma columna vertical mientras haya lugar; solo se corre a la
+    # izquierda la que chocaría de verdad con otra (se mide la tinta real de cada símbolo)
     def _step(n): return LETTERS.index(n.letter) + 7 * ((n.midi - n.acc) // 12 - 1 + oct_shift)
     col_acc = {}
     if not melodico:
         columnas = []
         for n in sorted([n for n in visibles if n.acc], key=_step, reverse=True):
+            yn = bottom - (_step(n) - (2 + 7 * 4)) * g / 2
+            arriba, abajo = acc_extent(ACC_SYM[n.acc], g * 2.0)
+            rango = (yn - arriba, yn + abajo)
             c = 0
-            while c < len(columnas) and any(abs(_step(n) - s) < 6 for s in columnas[c]): c += 1
+            while c < len(columnas) and any(not (rango[1] - 2 < r0 or rango[0] + 2 > r1) for r0, r1 in columnas[c]): c += 1
             if c == len(columnas): columnas.append([])
-            columnas[c].append(_step(n)); col_acc[n.midi] = c
+            columnas[c].append(rango); col_acc[n.midi] = c
     for n in sorted(notes, key=lambda n: n.midi):
         al = a.get(n.midi, 0)
         if al < 0.02: continue
@@ -310,7 +325,7 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False)
         circle(d, x, y, g * 0.72, g * 0.5, col, 8, n.midi, ease(al))
         if n.acc:
             ax = x - g * 1.9 - col_acc.get(n.midi, 0) * g * 1.5
-            write_acc(layer, ACC_SYM[n.acc], g * 2.2, col, ax, y, alpha=int(255 * al))
+            write_acc(layer, ACC_SYM[n.acc], g * 2.0, col, ax, y, alpha=int(255 * al))
         if n.midi in diff:
             write(layer, "←", SYMF, g * 1.3, col, x + g * 2.8, y, alpha=int(255 * al))
 
