@@ -30,7 +30,6 @@
     },
     {
       "type": "grid",
-      "acumular": true,
       "items": [
         {
           "top": "2ª",

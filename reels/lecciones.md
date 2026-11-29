@@ -57,4 +57,11 @@ un vídeo se anota aquí, para que no se repita.
 - Si el relato nombra símbolos (círculo, círculo tachado), tienen que verse en ese momento: en el gancho, "Cdim · C°".
 - En los ganchos, preguntas cortas y una idea por frase («¿Qué es un tono? ¿Y qué es un semitono?» / «Son la base…»).
 - No pongas cifrados largos dentro de una pregunta del gancho: la voz se traba («¿Viste acordes con una barra en el medio?»).
-- En sexta y novena entran C6, Cadd9, C9 y Cmaj9.
+- En sexta y novena entran C6, C6/9, Cadd9, C9 y Cmaj9, y todos aparecen ya en el gancho.
+- En el pentagrama, la barra de compás va solo entre la misma nota con distinta alteración (Re♭ y Re):
+  si no, la alteración vale para las dos. En los demás intervalos, sin barra. El teclado nombra la tecla igual que la casilla (Re♭, no Do♯).
+- Cada vez que se nombra un intervalo o una nota, se ve en el pentagrama y en el teclado y suena suave.
+- Las alteraciones van a la altura exacta de su nota (misma línea o espacio) y, en acordes, en columnas que no se pisan.
+- El gancho presenta todos los acordes del vídeo (de a dos por línea si son muchos: "C6 · C6/9").
+- Explicá el concepto que da nombre al vídeo (p. ej. «inversiones»), no solo la notación.
+- El resumen recorre cada fila con su propia frase (o "rows" en orden); nunca una sola frase con una fila iluminada.

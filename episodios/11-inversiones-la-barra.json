@@ -1,8 +1,8 @@
 {
   "id": "inversiones-la-barra",
-  "topic": "Inversiones: la barra en C/E",
+  "topic": "Acordes con barra e inversiones: C, C/E y C/G",
   "label": "Cifrado de acordes",
-  "ig_caption": "¿C/E? ¿G/B? La barra es más simple de lo que parece 🎹\n\n• Lo que va antes de la barra es el acorde\n• Lo que va después es la nota del bajo\n• C/E = Do mayor con Mi en el bajo\n\nGuardalo para tu próxima partitura.",
+  "ig_caption": "La barra en el cifrado y las inversiones 🎹\n\n• Lo que va después de la barra es el bajo: la nota más grave\n• C: posición fundamental (Do en el bajo)\n• C/E: primera inversión (la 3ª, Mi, en el bajo)\n• C/G: segunda inversión (la 5ª, Sol, en el bajo)\n\nMismo acorde, distinto color. Guardalo para tu próximo cifrado.",
   "hashtags": [
     "teoriamusical",
     "armonia",
@@ -17,9 +17,9 @@
       "type": "hook",
       "symbols": [
         "C/E",
-        "G/B"
+        "C/G"
       ],
-      "headline": "¿Y la barra?",
+      "headline": "La barra y las inversiones",
       "segs": [
         {
           "say": "¿Viste acordes escritos con una barra en el medio?",
@@ -27,18 +27,18 @@
         },
         {
           "say": "¡Te lo explico en un minutito!",
-          "cap": "Más fácil de lo que parece"
+          "cap": "¡Te lo explico en un minutito!"
         }
       ]
     },
     {
       "type": "chord",
       "symbol": "C",
-      "name": "Do mayor",
+      "name": "Posición fundamental",
       "segs": [
         {
-          "say": "Primero, {C}, con la fundamental en el bajo.",
-          "cap": "Do mayor, con Do abajo"
+          "say": "Partimos de {C}, con la fundamental en el bajo: es la posición fundamental.",
+          "cap": "C: Do en el bajo"
         },
         {
           "notes": true
@@ -51,7 +51,8 @@
     {
       "type": "chord",
       "symbol": "C/E",
-      "name": "Do mayor con bajo en Mi",
+      "name": "Primera inversión",
+      "compare_to": "C",
       "segs": [
         {
           "say": "Lo que va después de la barra es la nota más grave: el bajo.",
@@ -59,26 +60,28 @@
           "show": "chord"
         },
         {
+          "say": "En {C/E}, la tercera pasa abajo. Eso se llama primera inversión.",
+          "cap": "C/E: 1ª inversión (3ª en el bajo)",
+          "show": "chord"
+        },
+        {
           "notes": true
         },
         {
           "play": true
-        },
-        {
-          "say": "Mismo acorde, pero con [Mi] abajo: suena más liviano.",
-          "cap": "Mismo acorde, otro bajo",
-          "show": "chord"
         }
       ]
     },
     {
       "type": "chord",
       "symbol": "C/G",
-      "name": "Do mayor con bajo en Sol",
+      "name": "Segunda inversión",
+      "compare_to": "C",
       "segs": [
         {
-          "say": "Y {C/G} pone el [Sol] en el bajo.",
-          "cap": "C/G: Sol en el bajo"
+          "say": "Y en {C/G}, la quinta va en el bajo: es la segunda inversión.",
+          "cap": "C/G: 2ª inversión (5ª en el bajo)",
+          "show": "chord"
         },
         {
           "notes": true
@@ -93,22 +96,37 @@
       "rows": [
         {
           "symbol": "C",
-          "text": "bajo: Do"
+          "text": "fundamental en el bajo"
         },
         {
           "symbol": "C/E",
-          "text": "bajo: Mi"
+          "text": "1ª inversión: 3ª abajo"
         },
         {
           "symbol": "C/G",
-          "text": "bajo: Sol"
+          "text": "2ª inversión: 5ª abajo"
         }
       ],
       "segs": [
         {
-          "say": "En resumen, la barra no cambia el acorde: solo dice qué nota va abajo.",
-          "cap": "La barra solo cambia el bajo",
+          "say": "En resumen: Do mayor, con la fundamental en el bajo.",
+          "cap": "C: posición fundamental",
+          "row": 0
+        },
+        {
+          "say": "Con barra en [Mi], primera inversión: la tercera abajo.",
+          "cap": "C/E: 1ª inversión",
           "row": 1
+        },
+        {
+          "say": "Con barra en [Sol], segunda inversión: la quinta abajo.",
+          "cap": "C/G: 2ª inversión",
+          "row": 2
+        },
+        {
+          "say": "Mismas notas, mismo acorde: solo cambia cuál va en el bajo.",
+          "cap": "Mismo acorde, otro bajo",
+          "row": -1
         }
       ]
     },

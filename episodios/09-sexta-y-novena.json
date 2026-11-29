@@ -1,6 +1,6 @@
 {
   "id": "sexta-y-novena",
-  "topic": "Sexta y novena: C6, Cadd9 y C9",
+  "topic": "Sexta y novena: C6, C6/9, Cadd9, C9 y Cmaj9",
   "label": "Cifrado de acordes",
   "ig_caption": "Tres maneras de darle color a un acorde mayor 🎨\n\n• C6: suma la sexta (La)\n• Cadd9: suma la novena (Re), sin séptima\n• C9: séptima menor + novena\n\nGuardalo y contame cuál te gusta más.",
   "hashtags": [
@@ -16,15 +16,15 @@
     {
       "type": "hook",
       "symbols": [
-        "C6",
-        "Cadd9",
-        "C9"
+        "C6 · C6/9",
+        "Cadd9 · C9",
+        "Cmaj9"
       ],
       "headline": "¿Cuál es cuál?",
       "segs": [
         {
-          "say": "¿Sexta, ad nueve, novena o máj nueve? Son acordes que se confunden mucho.",
-          "cap": "C6, Cadd9 y C9"
+          "say": "¿Sexta, seis nueve, ad nueve, novena o máj nueve? Se confunden mucho.",
+          "cap": "¿6? ¿6/9? ¿add9? ¿9? ¿maj9?"
         },
         {
           "say": "¡Te lo explico en un minutito!",
@@ -50,6 +50,25 @@
         }
       ],
       "compare_to": "C"
+    },
+    {
+      "type": "chord",
+      "symbol": "C6/9",
+      "name": "Do seis nueve",
+      "compare_to": "C6",
+      "segs": [
+        {
+          "say": "Y {C6/9} suma la sexta y también la novena, sin séptima.",
+          "cap": "6/9 = sexta + novena",
+          "show": "compare"
+        },
+        {
+          "notes": true
+        },
+        {
+          "play": true
+        }
+      ]
     },
     {
       "type": "chord",
@@ -116,6 +135,10 @@
           "text": "+ 6ª"
         },
         {
+          "symbol": "C6/9",
+          "text": "6ª + 9ª"
+        },
+        {
           "symbol": "Cadd9",
           "text": "+ 9ª, sin 7ª"
         },
@@ -130,19 +153,24 @@
       ],
       "segs": [
         {
-          "say": "En resumen: el seis suma la sexta, y ad nueve, solo la novena.",
-          "cap": "6 = sexta · add9 = solo novena",
+          "say": "En resumen: el seis suma la sexta, y seis nueve, sexta y novena.",
+          "cap": "6 = sexta · 6/9 = sexta + novena",
           "rows": [
             0,
             1
           ]
         },
         {
-          "say": "El nueve suma séptima menor y novena, y máj nueve, séptima mayor y novena.",
+          "say": "Ad nueve suma solo la novena, sin séptima.",
+          "cap": "add9 = solo novena",
+          "row": 2
+        },
+        {
+          "say": "El nueve, séptima menor y novena, y máj nueve, séptima mayor y novena.",
           "cap": "9 = 7ª menor + 9ª · maj9 = 7ª mayor + 9ª",
           "rows": [
-            2,
-            3
+            3,
+            4
           ]
         }
       ]

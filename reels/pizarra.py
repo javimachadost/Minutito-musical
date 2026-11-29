@@ -183,6 +183,17 @@ def write(layer, s, fname, size, col, x, y, prog=1.0, anchor="c", alpha=255):
     x0 = x - im.width / 2 if anchor == "c" else x - 10
     layer.alpha_composite(part, (int(x0), int(y - im.height / 2)))
 
+def write_acc(layer, sym, size, col, x, y, alpha=255):
+    """Dibuja una alteración alineada con su nota: el centro del ♯/♮, o la panza del ♭/𝄫, queda a la altura y."""
+    im = _text_img(sym, MUS, int(size), col)
+    bb = im.getchannel("A").getbbox()
+    if not bb: return
+    l, tp, r, bt = bb; ink_h = bt - tp
+    ancla_y = bt - 0.27 * ink_h if sym in ("♭", "𝄫") else (tp + bt) / 2
+    if alpha < 255:
+        im = im.copy(); im.putalpha(im.getchannel("A").point(lambda p: int(p * alpha / 255)))
+    layer.alpha_composite(im, (int(x - (l + r) / 2), int(y - ancla_y)))
+
 def fit(s, fname, size, maxw):
     while size > 30 and tlen(s, F(fname, size)) > maxw: size -= 4
     return size
@@ -253,6 +264,17 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False)
     def cost(k): return sum(max(0, -2 - rel_of(n, k)) + max(0, rel_of(n, k) - 10) for n in notes) + (0 if k == 0 else 0.5)
     oct_shift = min((0, -1, 1, -2), key=cost) if notes else 0
     visibles = [n for n in sorted(notes, key=lambda n: n.midi) if a.get(n.midi, 0) >= 0.02]
+    # alteraciones en un acorde: de arriba hacia abajo, cada una en la primera columna (hacia la izquierda)
+    # donde no choque con otra a menos de una sexta (regla de grabado musical)
+    def _step(n): return LETTERS.index(n.letter) + 7 * ((n.midi - n.acc) // 12 - 1 + oct_shift)
+    col_acc = {}
+    if not melodico:
+        columnas = []
+        for n in sorted([n for n in visibles if n.acc], key=_step, reverse=True):
+            c = 0
+            while c < len(columnas) and any(abs(_step(n) - s) < 6 for s in columnas[c]): c += 1
+            if c == len(columnas): columnas.append([])
+            columnas[c].append(_step(n)); col_acc[n.midi] = c
     for n in sorted(notes, key=lambda n: n.midi):
         al = a.get(n.midi, 0)
         if al < 0.02: continue
@@ -263,6 +285,12 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False)
         if melodico and len(visibles) > 1:  # una al lado de la otra, con lugar para la alteración
             esp = g * 4.6; pos = visibles.index(n)
             x = cx - esp * (len(visibles) - 1) / 2 + esp * pos
+            ant = visibles[pos - 1] if pos > 0 else None
+            if ant is not None and ant.letter == n.letter and ant.acc != n.acc:
+                # barra de compás solo si hace falta: misma nota con otra alteración (Re♭ → Re);
+                # sin la barra, el ♭ valdría también para la segunda
+                bx = x - esp * 0.42
+                line(d, (bx, bottom), (bx, bottom - 4 * g), TIZA, 5, seed + 90 + pos, al)
         else:
             shift = (prev_step is not None and step - prev_step == 1 and not shift)
             x = cx + (g * 1.5 if shift else 0)
@@ -274,7 +302,8 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False)
             yy = bottom - ls * g / 2; line(d, (x - g * 1.1, yy), (x + g * 1.1, yy), TIZA, 5, seed + 60 + ls, al)
         circle(d, x, y, g * 0.72, g * 0.5, col, 8, n.midi, ease(al))
         if n.acc:
-            write(layer, ACC_SYM[n.acc], MUS, g * 2.2, col, x - g * 1.9, y + g * 0.1, alpha=int(255 * al))
+            ax = x - g * 1.9 - col_acc.get(n.midi, 0) * g * 1.5
+            write_acc(layer, ACC_SYM[n.acc], g * 2.2, col, ax, y, alpha=int(255 * al))
         if n.midi in diff:
             write(layer, "←", SYMF, g * 1.3, col, x + g * 2.8, y, alpha=int(255 * al))
 
@@ -401,10 +430,11 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
         notes = []
         orden = ([items[li]] if 0 <= li < len(items) else []) + items  # la casilla actual decide cómo se escribe (Do♯ o Re♭)
         for it in orden:
-            for nn in it.get("notes", []):
+            prev = None
+            for nn in it.get("notes", []):  # cada nota de la casilla sube por encima de la anterior (la 8ª queda arriba)
                 L = nn[0]; acc = {"#": 1, "b": -1}.get(nn[1:], 0); base = 60 + NATURAL[L] + acc
-                if notes and base <= notes[-1].midi and len(it["notes"]) > 1 and nn != it["notes"][0]: base += 12
-                notes.append(Note(L, acc, base))
+                while prev is not None and base <= prev: base += 12
+                notes.append(Note(L, acc, base)); prev = base
             if it.get("note"):
                 L = it["note"][0]; acc = {"#": 1, "b": -1}.get(it["note"][1:], 0)
                 notes.append(Note(L, acc, 60 + NATURAL[L] + acc))
@@ -419,7 +449,9 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
                     if n.midi in a: vistas.setdefault(n.midi, n)
                 staff(layer, d, box, list(vistas.values()), a, [], CELESTE, scene_t, melodico=not sc.get("acumular"))
             elif v == "teclado":
-                keyboard(layer, d, sc["range"], box, a, [], CELESTE, {}, scene_t)
+                nombres = {}
+                for n in notes: nombres.setdefault(n.midi, n.es)  # la tecla se llama como en la casilla (Re♭, no Do♯)
+                keyboard(layer, d, sc["range"], box, a, [], CELESTE, nombres, scene_t)
             elif v in AFINACIONES:
                 fretboard(layer, d, box, list(a), (min(a) % 12) if a else 0, a, [], CELESTE, scene_t,
                           instrumento=v, cuerda=sc.get("cuerda"), leyenda=False)

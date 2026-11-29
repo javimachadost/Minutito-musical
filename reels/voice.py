@@ -68,7 +68,8 @@ def _chatterbox():
 LETRAS_FIX = []  # "la letra ge" se lee bien en contexto; "Je" sonaba a "ye"
 
 # palabras que la voz pronuncia mal tal como se escriben: se le pasan escritas de otra forma
-VOZ_REEMPLAZOS = [(r"\bbarra\b", "barrra"), (r"\bBarra\b", "Barrra")]
+VOZ_REEMPLAZOS = [(r"\bbarra\b", "barrra"), (r"\bBarra\b", "Barrra"),
+                  (r"\bbaja\b", "bája"), (r"\bBaja\b", "Bája")]  # «bája», no «bajá»
 
 def to_text(text):
     t = re.sub(r"\[(\w+)\]", lambda m: NOTE_TXT[m.group(1)], text)
@@ -310,7 +311,7 @@ def speak(text, cache_dir=None):
     """Devuelve audio float32 mono a 44.1 kHz, recortado y normalizado."""
     tag = (f"cb|{os.path.basename(VOICE_REF)}|{os.environ.get('VOICE_EXAGGERATION', '0.9')}|{os.environ.get('VOICE_CFG', '0.4')}|{PULIR}"
            if ENGINE == "chatterbox" else f"{VOICE}|{SPEED}|{SESEO}")
-    key = hashlib.sha1(f"v9|{tag}|{text}".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"v10|{tag}|{text}".encode()).hexdigest()[:16]
     if cache_dir:
         os.makedirs(cache_dir, exist_ok=True)
         fn = os.path.join(cache_dir, key + ".npy")

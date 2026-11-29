@@ -129,10 +129,15 @@ def compile_spec(spec):
                                            if sc["items"][i].get("note") else Chord(sc["items"][i]["chord"]).midi if sc["items"][i].get("chord") else [])
                                      for i in g["items"]]
                     r["keys"] = sorted({m for ks in r["keys_seq"] for m in ks})
+                    if r.get("say"): r["unders"] = [ks or None for ks in r["keys_seq"]]  # cada casilla suena al nombrarla
                     segs.append(r); continue
                 r = dict(say=g.get("say"), cap=g.get("cap", ""), item=g.get("item", -1))
                 if g.get("play"): r["dur"] = g.get("dur", 1.5)
-                if r["item"] >= 0 and sc.get("acumular"):  # las notas se van sumando (1, 1+3, 1+3+5)
+                if r["item"] >= 0 and sc["items"][r["item"]].get("notes"):  # casilla con sus notas (intervalos)
+                    r["keys"] = notes_midi(sc["items"][r["item"]]["notes"])
+                    if g.get("play"): r["sound"] = r["keys"]
+                    elif r.get("say"): r["under"] = r["keys"]  # suena suave mientras se nombra
+                elif r["item"] >= 0 and sc.get("acumular"):  # las notas se van sumando (1, 1+3, 1+3+5)
                     ks = []
                     for it in sc["items"][:r["item"] + 1]:
                         if it.get("note"): ks.append(60 + NATURAL[it["note"][0]] + {"#": 1, "b": -1}.get(it["note"][1:], 0))
@@ -180,7 +185,7 @@ def notes_midi(names):
     out = []
     for nn in names:
         m = 60 + NATURAL[nn[0]] + {"#": 1, "b": -1}.get(nn[1:], 0)
-        while out and m <= out[-1] and nn != names[0]: m += 12
+        while out and m <= out[-1]: m += 12  # (["C", "C"] = octava: 60, 72)
         out.append(m)
     return out
 
