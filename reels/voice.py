@@ -296,6 +296,10 @@ def puntuar(audio, sr, texto):
     # palabra repetida seguida («abierto abierto») que no está así en el texto
     pares = lambda ws: {(a, b) for a, b in zip(ws, ws[1:]) if a == b}
     if pares(oido) - pares(esperado): ratio *= 0.6
+    # un pedazo de 2 o 3 palabras repetido seguido («y si bemol y si bemol») que el texto no repite
+    def repetidos(ws):
+        return {tuple(ws[i:i + n]) for n in (2, 3) for i in range(len(ws) - 2 * n + 1) if ws[i:i + n] == ws[i + n:i + 2 * n]}
+    if repetidos(oido) - repetidos(esperado): ratio *= 0.6
     if len(oido) > len(esperado) * 1.35 + 1: ratio *= 0.6  # sobran palabras: repitió algo
     # palabras clave de música que tienen que oírse completas («meno», «bemo», «tiada» no valen)
     faltan = [w for w in esperado if w in CLAVE and w not in oido]
@@ -311,7 +315,7 @@ def speak(text, cache_dir=None):
     """Devuelve audio float32 mono a 44.1 kHz, recortado y normalizado."""
     tag = (f"cb|{os.path.basename(VOICE_REF)}|{os.environ.get('VOICE_EXAGGERATION', '0.9')}|{os.environ.get('VOICE_CFG', '0.4')}|{PULIR}"
            if ENGINE == "chatterbox" else f"{VOICE}|{SPEED}|{SESEO}")
-    key = hashlib.sha1(f"v10|{tag}|{text}".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"v11|{tag}|{text}".encode()).hexdigest()[:16]
     if cache_dir:
         os.makedirs(cache_dir, exist_ok=True)
         fn = os.path.join(cache_dir, key + ".npy")

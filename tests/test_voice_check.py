@@ -40,3 +40,10 @@ def test_penaliza_nota_agregada(monkeypatch):
         def transcribe(self, a, **k): return [Seg("Do Mi Sol mi")], None
     monkeypatch.setattr(v, "_wh", M())
     assert v.puntuar(np.zeros(16000, np.float32), 16000, "Do Mi Sol") < 0.75
+
+def test_penaliza_pedazo_repetido(monkeypatch):
+    _setup(monkeypatch, [])
+    class M:
+        def transcribe(self, a, **k): return [Seg("Do, Mi bemol, Sol bemol y Si bemol y Si bemol")], None
+    monkeypatch.setattr(v, "_wh", M())
+    assert v.puntuar(np.zeros(16000, np.float32), 16000, "Do, Mi bemol, Sol bemol y Si bemol.") < v.UMBRAL
