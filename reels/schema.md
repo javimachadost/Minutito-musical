@@ -85,3 +85,19 @@ termina siempre con «¡Seguí a Minutito Musical para no perdértelo!» y su `c
 ## Subtítulos (`cap`)
 
 - Máximo 45 caracteres. Aquí sí se usa el cifrado escrito (Cm7) y los símbolos ♭ ♯ ª ½ →.
+
+## Serie «Ritmo»: escena "ritmo"
+
+```json
+{"type": "ritmo", "titulo": "Negra", "compas": "4/4", "figuras": ["n", "n", "n", "n"], "tempo": 80, "nombres": true,
+ "segs": [{"say": "La negra dura un tiempo: es la que marca el pulso.", "cap": "Negra = 1 tiempo"},
+          {"tocar": true, "cap": "1 · 2 · 3 · 4"}]}
+```
+- Figuras: `r` redonda · `b` blanca · `n` negra · `c` corchea · `s` semicorchea. `-n` = silencio de negra,
+  `n.` = con puntillo, `t3c` = corchea de tresillo (van de a tres), `"|"` = barra de compás.
+- Cada compás tiene que sumar lo que pide la cifra (4/4 = 4 negras, 3/4 = 3, 6/8 = 3 negras = 6 corcheas).
+- `"tocar": true` hace sonar el ritmo con metrónomo; la figura que suena y el tiempo que se cuenta se iluminan.
+  Toda escena de ritmo lleva al menos un `tocar`.
+- `"resaltar": [0, 2]` en un seg con `say` pinta esas figuras de amarillo mientras se habla.
+- `"nombres": true` escribe el nombre debajo de cada figura (solo si hay pocas por compás).
+- Los guiones de ritmo llevan `"serie": "ritmo"` y `"label": "Ritmo"`; el cierre anuncia el próximo de la serie.

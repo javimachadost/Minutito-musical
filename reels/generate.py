@@ -74,7 +74,11 @@ def validate(spec):
         except Exception as e: errs.append(f"{where}: {e}")
     for i, s in enumerate(sc):
         t = s.get("type"); w = f"escena {i + 1} ({t})"
-        if t not in ("hook", "chord", "grid", "summary", "cta"): errs.append(f"{w}: tipo desconocido."); continue
+        if t not in ("hook", "chord", "grid", "summary", "cta", "ritmo"): errs.append(f"{w}: tipo desconocido."); continue
+        if t == "ritmo":
+            from .ritmo import validar as validar_ritmo
+            for e in validar_ritmo(s.get("figuras", []), s.get("compas", "4/4")): errs.append(f"{w}: {e}.")
+            if not any(g.get("tocar") for g in s["segs"]): errs.append(f"{w}: falta un seg con \"tocar\": true (que se escuche el ritmo).")
         if not s.get("segs"): errs.append(f"{w}: no tiene segs."); continue
         if t == "hook":
             for x in s.get("symbols", []):
@@ -132,7 +136,7 @@ def validate(spec):
                 except Exception: n_pal = len(g["say"].split())
                 if n_pal < 5: errs.append(f"{w}: frase demasiado corta ({g['say']!r}); la voz falla con menos de 5 palabras.")
             if max(map(len, g.get("cap", "").split("\n"))) > 45: errs.append(f"{w}: subtítulo de más de 45 caracteres ({g['cap']!r}).")
-            if not ("say" in g or g.get("notes") or g.get("play") or g.get("play_items")): errs.append(f"{w}: seg vacío.")
+            if not ("say" in g or g.get("notes") or g.get("play") or g.get("play_items") or g.get("tocar")): errs.append(f"{w}: seg vacío.")
     textos = " ".join([spec.get("ig_caption", "")] + [g.get("say", "") + " " + g.get("cap", "") for s_ in sc for g in s_.get("segs", [])]
                       + [s_.get("headline", "") + " " + s_.get("sub", "") for s_ in sc])
     if re.search(r"mañana|por d[ií]a|cada d[ií]a|todos los d[ií]as|diari[oa]|semanal|cada semana", textos, re.I):

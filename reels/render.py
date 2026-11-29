@@ -155,6 +155,15 @@ def compile_spec(spec):
                 segs.append(r)
             ks = [k for g in segs for k in g.get("keys", [])]
             out["range"] = kb_range(ks or [60])
+        elif t == "ritmo":  # serie Ritmo: figuras y compases (reels/ritmo.py)
+            from . import ritmo
+            for g in sc["segs"]:
+                r = dict(say=g.get("say"), cap=g.get("cap", ""), resaltar=list(g.get("resaltar", [])))
+                if g.get("tocar"):
+                    r["ritmo"] = True
+                    r["dur"] = ritmo.duracion(sc["figuras"], sc.get("compas", "4/4"), sc.get("tempo", 80)) + 0.6
+                if r["say"] is None: del r["say"]
+                segs.append(r)
         elif t == "summary":
             for g in sc["segs"]:
                 r = dict(say=g["say"], cap=g.get("cap", ""), row=g.get("row", -1))
@@ -354,7 +363,7 @@ def build(spec, out_path, workdir, preview_times=None):
         for gi, g in enumerate(sc["segs"]):
             if g.get("say"):
                 clips[(si, gi)] = voice.speak(g["say"], cache); dur = len(clips[(si, gi)]) / SR + 0.28
-            elif g.get("sound"): dur = g.get("dur", 1.5)
+            elif g.get("sound") or g.get("ritmo"): dur = g.get("dur", 1.5)
             else: dur = 1.2
             segs_t.append((t, dur)); t += dur
         t += 0.25; tl.append(dict(start=st, end=t, segs=segs_t))
@@ -379,6 +388,10 @@ def build(spec, out_path, workdir, preview_times=None):
                 c = chord_audio(g["sound"], max(1.0, du + 0.3)); o = int(st * SR); aud[o:o + len(c)] += c
             if g.get("under"):
                 c = chord_audio(g["under"], du + 0.4, vel=0.14); o = int(st * SR); aud[o:o + len(c)] += c
+            if g.get("ritmo"):
+                from . import ritmo
+                c = ritmo.audio(sc["figuras"], sc.get("compas", "4/4"), sc.get("tempo", 80), SR)
+                o = int((st + 0.1) * SR); n = min(len(c), len(aud) - o); aud[o:o + n] += c[:n]
             for i, m in enumerate(g.get("unders", [])):  # acordes de las filas, uno tras otro durante la frase
                 paso = du / len(g["unders"])
                 if not m: continue
@@ -390,7 +403,7 @@ def build(spec, out_path, workdir, preview_times=None):
             for gi, g in enumerate(sc["segs"]):
                 st, du = tl[si]["segs"][gi]
                 if (si, gi) in clips: voice_sp.append((st + 0.08, st + 0.08 + len(clips[(si, gi)]) / SR))
-                if g.get("sound"): chord_sp.append((st, st + du + 0.3))
+                if g.get("sound") or g.get("ritmo"): chord_sp.append((st, st + du + 0.3))
                 if g.get("under") or g.get("unders"): soft_sp.append((st, st + du + 0.4))
                 if g.get("cap") and g["cap"] != prev_cap:  # se escribe un subtítulo nuevo: tiza
                     sonido._add(aud, sonido.chalk(0.5, 0.05, si * 31 + gi), st); prev_cap = g["cap"]

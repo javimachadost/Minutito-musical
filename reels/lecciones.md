@@ -65,3 +65,5 @@ un vídeo se anota aquí, para que no se repita.
 - El gancho presenta todos los acordes del vídeo (de a dos por línea si son muchos: "C6 · C6/9").
 - Explicá el concepto que da nombre al vídeo (p. ej. «inversiones»), no solo la notación.
 - El resumen recorre cada fila con su propia frase (o "rows" en orden); nunca una sola frase con una fila iluminada.
+- Trabajamos por series (armonía, ritmo): cada vídeo anuncia el próximo de su serie, no el próximo que se publica.
+- En la serie de ritmo, siempre se escucha el ritmo con metrónomo («tocar») después de explicarlo, y se cuenta en voz alta en la pizarra.

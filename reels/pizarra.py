@@ -455,6 +455,23 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
             elif v in AFINACIONES:
                 fretboard(layer, d, box, list(a), (min(a) % 12) if a else 0, a, [], CELESTE, scene_t,
                           instrumento=v, cuerda=sc.get("cuerda"), leyenda=False)
+    elif t == "ritmo":
+        from . import ritmo
+        comp = sc.get("compas", "4/4"); tempo = sc.get("tempo", 80)
+        if sc.get("titulo"):
+            ts = fit(sc["titulo"], TITLE, 120, 960)
+            write(layer, sc["titulo"], TITLE, ts, TIZA, W / 2, 300, ease(scene_t / 0.5))
+        actual = pulso = None
+        if g.get("ritmo"):
+            tb = (seg_t - 0.1) * tempo / 60.0  # posición en negras
+            num, den, largo = ritmo.compas(comp)
+            for e in ritmo.parse(sc["figuras"], comp):
+                if e["inicio"] <= tb < e["inicio"] + e["dur"]: actual = e["idx"]
+            if 0 <= tb < ritmo.duracion(sc["figuras"], comp, tempo) * tempo / 60.0:
+                paso = 4 / den
+                pulso = (int(tb // largo), int((tb % largo) // paso))
+        ritmo.dibujar(layer, d, (50, 520, 1030, 1250), sc["figuras"], comp, scene_t, actual=actual, pulso=pulso,
+                      resaltar=g.get("resaltar", []), nombres=sc.get("nombres", False))
     elif t == "summary":
         rows = sc["rows"]; r = g.get("row", -1); rh = min(190, 1000 / len(rows)); y0 = 230
         if g.get("rows"):  # la fila iluminada avanza a lo largo de la frase

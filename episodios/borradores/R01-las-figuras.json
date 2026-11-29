@@ -1,0 +1,163 @@
+{
+  "id": "las-figuras",
+  "serie": "ritmo",
+  "topic": "Las figuras: redonda, blanca y negra",
+  "label": "Ritmo",
+  "ig_caption": "Las figuras: cuánto dura cada nota 🥁\n\n• Redonda: 4 tiempos\n• Blanca: 2 tiempos\n• Negra: 1 tiempo (marca el pulso)\n• En un compás de 4/4 entran 4 tiempos: una redonda, dos blancas o cuatro negras\n\nGuardalo y contá en voz alta mientras escuchás.",
+  "hashtags": [
+    "teoriamusical",
+    "ritmo",
+    "lecturamusical",
+    "figurasmusicales",
+    "aprendemusica",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [],
+      "headline": "Las figuras",
+      "segs": [
+        {
+          "say": "¿Cuánto dura una nota? Depende de su figura.",
+          "cap": "¿Cuánto dura una nota?"
+        },
+        {
+          "say": "¡Te lo explico en un minutito!",
+          "cap": "¡Te lo explico en un minutito!"
+        }
+      ]
+    },
+    {
+      "type": "ritmo",
+      "titulo": "Redonda",
+      "compas": "4/4",
+      "figuras": [
+        "r"
+      ],
+      "tempo": 80,
+      "nombres": true,
+      "segs": [
+        {
+          "say": "La redonda dura cuatro tiempos: llena un compás entero de cuatro por cuatro.",
+          "cap": "Redonda = 4 tiempos"
+        },
+        {
+          "tocar": true,
+          "cap": "1 – 2 – 3 – 4"
+        }
+      ]
+    },
+    {
+      "type": "ritmo",
+      "titulo": "Blanca",
+      "compas": "4/4",
+      "figuras": [
+        "b",
+        "b"
+      ],
+      "tempo": 80,
+      "nombres": true,
+      "segs": [
+        {
+          "say": "La blanca dura dos tiempos: entran dos en el mismo compás.",
+          "cap": "Blanca = 2 tiempos"
+        },
+        {
+          "tocar": true,
+          "cap": "1 – 2 · 3 – 4"
+        }
+      ]
+    },
+    {
+      "type": "ritmo",
+      "titulo": "Negra",
+      "compas": "4/4",
+      "figuras": [
+        "n",
+        "n",
+        "n",
+        "n"
+      ],
+      "tempo": 80,
+      "nombres": true,
+      "segs": [
+        {
+          "say": "La negra dura un tiempo: es la que marca el pulso.",
+          "cap": "Negra = 1 tiempo"
+        },
+        {
+          "tocar": true,
+          "cap": "1 · 2 · 3 · 4"
+        }
+      ]
+    },
+    {
+      "type": "ritmo",
+      "titulo": "Todas juntas",
+      "compas": "4/4",
+      "figuras": [
+        "b",
+        "n",
+        "n",
+        "|",
+        "n",
+        "n",
+        "b"
+      ],
+      "tempo": 80,
+      "segs": [
+        {
+          "say": "Y se pueden combinar, siempre que cada compás sume cuatro tiempos.",
+          "cap": "Cada compás suma 4"
+        },
+        {
+          "tocar": true,
+          "cap": "Escuchá y contá"
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "Redonda",
+          "text": "4 tiempos",
+          "texto": true
+        },
+        {
+          "symbol": "Blanca",
+          "text": "2 tiempos",
+          "texto": true
+        },
+        {
+          "symbol": "Negra",
+          "text": "1 tiempo",
+          "texto": true
+        }
+      ],
+      "segs": [
+        {
+          "say": "En resumen: la redonda dura cuatro tiempos, la blanca dos, y la negra uno.",
+          "cap": "4 · 2 · 1",
+          "rows": [
+            0,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "Próximamente",
+      "headline": "Corcheas y semicorcheas",
+      "segs": [
+        {
+          "say": "Próximamente: las corcheas y las semicorcheas. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "Próximamente: corcheas y semicorcheas\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}
