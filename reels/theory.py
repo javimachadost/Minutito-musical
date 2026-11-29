@@ -105,6 +105,11 @@ class Chord:
     def all_notes(self):
         return ([self.bass] if self.bass else []) + self.notes
 
+    def con_octava(self):
+        """Suma la fundamental una octava arriba (power chords en la guitarra: Do, Sol y Do)."""
+        r = self.root; self.notes = self.notes + [Note(r.letter, r.acc, r.midi + 12)]
+        return self
+
     @property
     def midi(self):
         return [n.midi for n in self.all_notes]

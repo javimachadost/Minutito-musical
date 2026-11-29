@@ -77,6 +77,10 @@ def note_audio(m, dur, vel):
     rel = np.ones_like(t); r = int(0.25 * SR); rel[-r:] = np.linspace(1, 0, r)
     return (s * env * rel * vel).astype(np.float32)
 def chord_audio(ms, dur, vel=0.32, strum=0.018):
+    """Los acordes de ejemplo suenan con el mismo Rhodes de la intro (TECLADO=piano para el sonido anterior)."""
+    if os.environ.get("TECLADO", "rhodes") == "rhodes":
+        from . import sonido
+        return sonido.rhodes_chord(list(ms), dur + 0.4, vel=vel * 0.9 / max(1, len(ms) / 4), strum=strum)
     out = np.zeros(int((dur + strum * len(ms)) * SR), np.float32)
     for i, m in enumerate(ms):
         n = note_audio(m, dur, vel / max(1, len(ms) / 4)); o = int(i * strum * SR); out[o:o + len(n)] += n
@@ -94,6 +98,7 @@ def compile_spec(spec):
         t = sc["type"]; out = dict(sc); segs = []
         if t == "chord":
             ch = Chord(sc["symbol"]); cmp_ = Chord(sc["compare_to"]) if sc.get("compare_to") else None
+            if sc.get("octava"): ch.con_octava()  # la fundamental repetida arriba, como se toca en la guitarra
             out["chord"] = ch
             for g in sc["segs"]:
                 r = {}

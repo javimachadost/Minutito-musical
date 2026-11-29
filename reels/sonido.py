@@ -188,8 +188,63 @@ def _pluck(m, d, seed=0):
         buf[i % per] = 0.5 * (buf[i % per] + buf[(i + 1) % per]) * 0.996
     return out
 
+SF2 = [__import__("os").environ.get("GUITARRA_SF2", ""), "/usr/share/sounds/sf2/FluidR3_GM.sf2"]
+
+def _fluid(prog, notas, d, det=0, retraso=0.0):
+    """Toca notas con un banco de sonidos grabados (FluidR3, licencia MIT) usando fluidsynth."""
+    import os, shutil, subprocess, tempfile, soundfile as sf
+    import mido
+    sf2 = next((s for s in SF2 if s and os.path.exists(s)), None)
+    if not sf2 or not shutil.which("fluidsynth"): return None
+    with tempfile.TemporaryDirectory() as tmp:
+        mid = mido.MidiFile(ticks_per_beat=480); tr = mido.MidiTrack(); mid.tracks.append(tr)
+        tr.append(mido.MetaMessage("set_tempo", tempo=500000))  # 1 tick = 1/960 s
+        tr.append(mido.Message("program_change", program=prog, time=0))
+        if det: tr.append(mido.Message("pitchwheel", pitch=det, time=0))
+        for i, n in enumerate(notas):
+            tr.append(mido.Message("note_on", note=int(n), velocity=118, time=int(retraso * 960) if i == 0 else 6))
+        tr.append(mido.Message("note_off", note=int(notas[0]), velocity=0, time=int(d * 960)))
+        for n in notas[1:]: tr.append(mido.Message("note_off", note=int(n), velocity=0, time=0))
+        tr.append(mido.MetaMessage("end_of_track", time=500))
+        mid.save(os.path.join(tmp, "g.mid"))
+        r = subprocess.run(["fluidsynth", "-ni", "-g", "0.8", "-r", str(SR), "-F", os.path.join(tmp, "g.wav"), sf2,
+                            os.path.join(tmp, "g.mid")], capture_output=True)
+        if r.returncode: return None
+        y, _ = sf.read(os.path.join(tmp, "g.wav"), dtype="float32")
+    return y.mean(axis=1) if y.ndim > 1 else y
+
+def _peq(y, f0, g, q):
+    from scipy.signal import lfilter
+    w = 2 * np.pi * f0 / SR; A = 10 ** (g / 40); al = np.sin(w) / (2 * q)
+    b = [1 + al * A, -2 * np.cos(w), 1 - al * A]; a = [1 + al / A, -2 * np.cos(w), 1 - al / A]
+    return lfilter(np.array(b) / a[0], np.array(a) / a[0], y)
+
+def _amp_marshall(y):
+    """Amplificador valvular de alta ganancia estilo Marshall: pedal de medios, dos etapas de válvulas y caja 4x12."""
+    from scipy.signal import butter, sosfilt
+    y = y / (np.max(np.abs(y)) + 1e-9)
+    y = sosfilt(butter(2, 120, "highpass", fs=SR, output="sos"), y)
+    y = _peq(y, 800, 6, 0.7)
+    for gan, bias in [(8, 0.2), (6, 0.1)]:
+        y = np.tanh(gan * y + bias) - np.tanh(bias)
+        y = sosfilt(butter(1, [60, 7000], "bandpass", fs=SR, output="sos"), y)
+    for f0, g, q in [(700, 3, 0.8), (3200, 3, 1.0)]: y = _peq(y, f0, g, q)
+    y = sosfilt(butter(4, 5200, "lowpass", fs=SR, output="sos"), y)
+    y = _peq(_peq(y, 2400, 3, 1.5), 120, 2, 0.8)
+    return y
+
 def guitarra_distorsion(ms, d=1.8, vel=0.5):
-    """Power chord en guitarra eléctrica con distorsión: cuerdas pulsadas, saturación y caja de amplificador."""
+    """Power chord en guitarra eléctrica: guitarra limpia grabada (dos tomas) por un amplificador valvular estilo
+    Marshall. Si no hay fluidsynth, una guitarra sintetizada de respaldo."""
+    L = _fluid(27, ms, d); R = _fluid(27, ms, d, det=60, retraso=0.012)
+    if L is not None and R is not None:
+        n = min(len(L), len(R)); y = _amp_marshall(L[:n]) + _amp_marshall(R[:n])
+        out = y.copy()
+        for dl, gn in [(0.029, 0.08), (0.043, 0.06), (0.071, 0.05)]:
+            k = int(dl * SR); out[k:] += y[:-k] * gn
+        out = out[:int((d + 0.4) * SR)]
+        env = np.ones_like(out); r = int(0.25 * SR); env[-r:] = np.linspace(1, 0, r)
+        return (out * env / (np.max(np.abs(out)) + 1e-9) * vel).astype(np.float32)
     from scipy.signal import butter, sosfilt
     y = np.zeros(int(d * SR), np.float32)
     for i, m in enumerate(ms):  # rasgueo hacia abajo: la nota grave primero

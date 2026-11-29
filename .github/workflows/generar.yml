@@ -80,7 +80,7 @@ jobs:
       - name: Instalar ffmpeg y dependencias
         if: ${{ steps.check.outputs.listo == '1' }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fluidsynth fluid-soundfont-gm
           pip install -q -r requirements.txt
 
       - name: Voz de respaldo (Kokoro) — instalar

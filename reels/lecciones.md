@@ -72,3 +72,5 @@ un vídeo se anota aquí, para que no se repita.
 - Comas para separar «en cambio»: «En cambio, Do novena, lleva…».
 - Lo que suena tiene que coincidir con lo que se dice: si se habla de guitarra con distorsión, suena guitarra con distorsión ("timbre": "guitarra_distorsion").
 - En las inversiones: la nota que pasa al bajo no hace falta repetirla arriba (es común no volver a tocarla).
+- Los acordes de ejemplo suenan con el Rhodes de la intro (el mismo sonido en todo el vídeo).
+- Lo que se ve en un instrumento tiene que coincidir con el pentagrama y el teclado (power chord con octava: "octava": true en los tres).

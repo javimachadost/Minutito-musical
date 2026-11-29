@@ -2,7 +2,7 @@
   "id": "power-chords",
   "topic": "Power chords: los acordes del rock en la guitarra",
   "label": "Cifrado de acordes",
-  "ig_caption": "El power chord: el acorde del rock 🤘\n\n• C5 = solo Do y Sol: fundamental y quinta\n• Sin tercera: ni mayor ni menor\n• En la guitarra: la misma forma con la fundamental en la 6ª o en la 5ª cuerda\n• Por eso suena tan bien con distorsión\n\nGuardalo y contame qué riff te sale con power chords.",
+  "ig_caption": "El power chord: el acorde del rock 🤘\n\n• C5 = solo Do y Sol: fundamental y quinta\n• Sin tercera: ni mayor ni menor\n• En la guitarra: se suma la fundamental una octava arriba para darle fuerza (Do, Sol y Do)\n• La misma forma sirve con la fundamental en la 6ª o en la 5ª cuerda\n• Por eso suena tan bien con distorsión\n\nGuardalo y contame qué riff te sale con power chords.",
   "hashtags": [
     "teoriamusical",
     "armonia",
@@ -57,13 +57,18 @@
           "show": "chord"
         },
         {
+          "say": "En la guitarra se suele sumar la fundamental una octava arriba: le da más fuerza al acorde.",
+          "cap": "La octava arriba le da fuerza",
+          "show": "chord"
+        },
+        {
           "notes": true
         },
         {
           "play": true
         },
         {
-          "say": "No tiene tercera, así que no es ni mayor ni menor. En la guitarra, con la fundamental en la quinta cuerda.",
+          "say": "No tiene tercera, así que no es ni mayor ni menor.",
           "cap": "Sin tercera: ni mayor ni menor",
           "show": "chord"
         }
@@ -76,7 +81,8 @@
         "cuerda": 5,
         "traste": 3
       },
-      "timbre": "guitarra_distorsion"
+      "timbre": "guitarra_distorsion",
+      "octava": true
     },
     {
       "type": "chord",
@@ -102,7 +108,8 @@
         "cuerda": 6,
         "traste": 3
       },
-      "timbre": "guitarra_distorsion"
+      "timbre": "guitarra_distorsion",
+      "octava": true
     },
     {
       "type": "summary",

@@ -53,7 +53,7 @@ jobs:
 
       - name: Instalar dependencias y voz
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fluidsynth fluid-soundfont-gm
           pip install -q -r requirements.txt chatterbox-tts "setuptools<81" faster-whisper noisereduce
 
       - name: Caché del modelo de voz
