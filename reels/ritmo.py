@@ -159,11 +159,10 @@ def dibujar(layer, d, box, figuras, comp, t_scene, actual=None, pulso=None, resa
             _silencio(layer, e["fig"], g, col, x, mid, int(255 * vis))
         else:
             lleno = e["fig"] in "ncs"
-            w_ = rx * (1.2 if e["fig"] == "r" else 1)
-            circle(d, x, mid, w_, ry, col, 6, seed + 50 + e["idx"], vis)
-            if lleno:  # cabeza llena: anillos concéntricos de tiza
-                for k in (0.7, 0.45, 0.2):
-                    circle(d, x, mid, w_ * k, ry * k, col, 6, seed + 60 + e["idx"], vis)
+            if e["fig"] == "r": w_ = rx * 1.15
+            elif lleno: w_ = rx * 0.8       # cabeza llena: más chica y compacta, como en la partitura
+            else: w_ = rx * 0.9
+            _cabeza(d, x, mid, w_, ry * (0.82 if lleno else 0.92), col, lleno, vis, recta=e["fig"] == "r")
             if e["fig"] != "r":
                 sx = x + w_ - 3
                 line(d, (sx, mid), (sx, mid - stem), col, 5, seed + 70 + e["idx"], vis)
@@ -214,3 +213,20 @@ def _silencio(layer, fig, g, col, x, mid, alpha):
     if alpha < 255:
         im = im.copy(); im.putalpha(im.getchannel("A").point(lambda p: int(p * alpha / 255)))
     layer.alpha_composite(im, (int(x - (l + r) / 2), int(y - ancla)))
+
+
+def _cabeza(d, x, y, rx, ry, col, llena, vis, recta=False):
+    """Cabeza de nota inclinada (como en la partitura): llena para negras y corcheas, hueca para blancas y redondas."""
+    if vis <= 0: return
+    ang = 0 if recta else -0.35
+    pts = []
+    for k in range(40):
+        a = 2 * np.pi * k / 40
+        px, py = rx * np.cos(a), ry * np.sin(a)
+        pts.append((x + px * np.cos(ang) - py * np.sin(ang), y + px * np.sin(ang) + py * np.cos(ang)))
+    c = col + (int(255 * vis),)
+    if llena:
+        d.polygon(pts, fill=c)
+    else:
+        d.line(pts + [pts[0]], fill=c, width=7, joint="curve")
+        # el hueco de la redonda y la blanca es más fino arriba y abajo, como la tinta real
