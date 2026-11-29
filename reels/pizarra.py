@@ -469,7 +469,8 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
                 vistas = {}
                 for n in notes:  # una sola vez cada nota
                     if n.midi in a: vistas.setdefault(n.midi, n)
-                staff(layer, d, box, list(vistas.values()), a, [], CELESTE, scene_t, melodico=not sc.get("acumular"))
+                # notas que suenan una tras otra ("melodico"): una al lado de la otra. Notas que suenan juntas (acorde): apiladas
+                staff(layer, d, box, list(vistas.values()), a, [], CELESTE, scene_t, melodico=bool(sc.get("melodico")))
             elif v == "teclado":
                 nombres = {}
                 for n in notes: nombres.setdefault(n.midi, n.es)  # la tecla se llama como en la casilla (Re♭, no Do♯)
