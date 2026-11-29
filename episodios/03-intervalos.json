@@ -125,7 +125,7 @@
           "item": 6
         }
       ],
-      "melodico": "ambos"
+      "melodico": true
     },
     {
       "type": "grid",
@@ -180,7 +180,7 @@
           "cap": "Escuchá: mayor y menor"
         }
       ],
-      "melodico": "ambos"
+      "melodico": true
     },
     {
       "type": "summary",
@@ -214,7 +214,7 @@
           "row": 1
         }
       ],
-      "melodico": "ambos"
+      "melodico": true
     },
     {
       "type": "cta",
