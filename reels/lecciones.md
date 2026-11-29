@@ -58,8 +58,8 @@ un vídeo se anota aquí, para que no se repita.
 - En los ganchos, preguntas cortas y una idea por frase («¿Qué es un tono? ¿Y qué es un semitono?» / «Son la base…»).
 - No pongas cifrados largos dentro de una pregunta del gancho: la voz se traba («¿Viste acordes con una barra en el medio?»).
 - En sexta y novena entran C6, C6/9, Cadd9, C9 y Cmaj9, y todos aparecen ya en el gancho.
-- En el pentagrama, la barra de compás va solo entre la misma nota con distinta alteración (Re♭ y Re):
-  si no, la alteración vale para las dos. En los demás intervalos, sin barra. El teclado nombra la tecla igual que la casilla (Re♭, no Do♯).
+- En el pentagrama, la barra de compás va solo cuando una nota alterada va seguida de la misma nota natural (Re♭ → Re):
+  si no, la alteración vale para las dos. Do → Do♯ no la necesita (el ♯ es solo de la segunda). El teclado nombra la tecla igual que la casilla (Re♭, no Do♯).
 - Cada vez que se nombra un intervalo o una nota, se ve en el pentagrama y en el teclado y suena suave.
 - Las alteraciones van a la altura exacta de su nota (misma línea o espacio) y, en acordes, en columnas que no se pisan.
 - El gancho presenta todos los acordes del vídeo (de a dos por línea si son muchos: "C6 · C6/9").
@@ -67,3 +67,7 @@ un vídeo se anota aquí, para que no se repita.
 - El resumen recorre cada fila con su propia frase (o "rows" en orden); nunca una sola frase con una fila iluminada.
 - Trabajamos por series (armonía, ritmo): cada vídeo anuncia el próximo de su serie, no el próximo que se publica.
 - En la serie de ritmo, siempre se escucha el ritmo con metrónomo («tocar») después de explicarlo, y se cuenta en voz alta en la pizarra.
+- Las alteraciones (♭, ♯, ♮) van en la misma línea o espacio que la nota que alteran: la panza del ♭ sobre la línea de su nota.
+- Comas para separar «en cambio»: «En cambio, Do novena, lleva…».
+- Lo que suena tiene que coincidir con lo que se dice: si se habla de guitarra con distorsión, suena guitarra con distorsión ("timbre": "guitarra_distorsion").
+- En las inversiones: la nota que pasa al bajo no hace falta repetirla arriba (es común no volver a tocarla).

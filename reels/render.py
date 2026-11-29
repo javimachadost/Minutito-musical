@@ -107,6 +107,7 @@ def compile_spec(spec):
                     if g.get("play"):
                         p = Chord(g["play"]) if isinstance(g["play"], str) else ch
                         r.update(sound=p.midi)
+                        if sc.get("timbre"): r["timbre"] = sc["timbre"]  # p. ej. "guitarra_distorsion"
                         if "keys" not in r: r.update(keys=p.midi, diff=diff_notes(p, cmp_) if cmp_ and p is ch else [])
                     if "say" in g: r.update(say=g["say"], cap=g.get("cap", ""))
                 segs.append(r)
@@ -385,7 +386,12 @@ def build(spec, out_path, workdir, preview_times=None):
             if (si, gi) in clips:
                 c = clips[(si, gi)]; o = int((st + 0.08) * SR); aud[o:o + len(c)] += c
             if g.get("sound"):
-                c = chord_audio(g["sound"], max(1.0, du + 0.3)); o = int(st * SR); aud[o:o + len(c)] += c
+                if g.get("timbre") == "guitarra_distorsion":  # power chords: guitarra eléctrica con distorsión
+                    from . import sonido
+                    c = sonido.guitarra_distorsion([m - 12 for m in g["sound"]], max(1.2, du + 0.3))
+                else:
+                    c = chord_audio(g["sound"], max(1.0, du + 0.3))
+                o = int(st * SR); n = min(len(c), len(aud) - o); aud[o:o + n] += c[:n]
             if g.get("under"):
                 c = chord_audio(g["under"], du + 0.4, vel=0.14); o = int(st * SR); aud[o:o + len(c)] += c
             if g.get("ritmo"):

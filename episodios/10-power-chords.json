@@ -75,7 +75,8 @@
       "forma": {
         "cuerda": 5,
         "traste": 3
-      }
+      },
+      "timbre": "guitarra_distorsion"
     },
     {
       "type": "chord",
@@ -100,7 +101,8 @@
       "forma": {
         "cuerda": 6,
         "traste": 3
-      }
+      },
+      "timbre": "guitarra_distorsion"
     },
     {
       "type": "summary",

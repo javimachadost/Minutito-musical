@@ -176,3 +176,27 @@ def ducking(total, voice_spans, chord_spans, soft_spans):
     setv(voice_spans, VOZ_FONDO); setv(soft_spans, 0.25); setv(chord_spans, 0.0, 0.2)
     k = int(0.08 * SR); env = np.convolve(env, np.ones(k) / k, mode="same").astype(np.float32)
     return env
+
+
+def _pluck(m, d, seed=0):
+    """Cuerda pulsada (Karplus-Strong)."""
+    n = int(d * SR); f = _hz(m); per = max(2, int(SR / f))
+    rng = np.random.default_rng(int(m) + seed)
+    buf = rng.uniform(-1, 1, per).astype(np.float32); out = np.empty(n, np.float32)
+    for i in range(n):
+        out[i] = buf[i % per]
+        buf[i % per] = 0.5 * (buf[i % per] + buf[(i + 1) % per]) * 0.996
+    return out
+
+def guitarra_distorsion(ms, d=1.8, vel=0.5):
+    """Power chord en guitarra eléctrica con distorsión: cuerdas pulsadas, saturación y caja de amplificador."""
+    from scipy.signal import butter, sosfilt
+    y = np.zeros(int(d * SR), np.float32)
+    for i, m in enumerate(ms):  # rasgueo hacia abajo: la nota grave primero
+        s = _pluck(m, d - i * 0.012, i); o = int(i * 0.012 * SR); y[o:o + len(s)] += s
+    y = np.tanh(y * 9.0)                                    # distorsión
+    y = sosfilt(butter(2, [90, 4200], "bandpass", fs=SR, output="sos"), y)  # parlante de guitarra
+    y = sosfilt(butter(2, 2600, "lowpass", fs=SR, output="sos"), y)
+    env = np.ones_like(y); r = int(0.15 * SR); env[-r:] = np.linspace(1, 0, r)
+    y = y * env; y = y / (np.max(np.abs(y)) + 1e-9) * vel
+    return y.astype(np.float32)

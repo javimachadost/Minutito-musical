@@ -2,7 +2,7 @@
   "id": "inversiones-la-barra",
   "topic": "Acordes con barra e inversiones: C, C/E y C/G",
   "label": "Cifrado de acordes",
-  "ig_caption": "La barra en el cifrado y las inversiones 🎹\n\n• Lo que va después de la barra es el bajo: la nota más grave\n• C: posición fundamental (Do en el bajo)\n• C/E: primera inversión (la 3ª, Mi, en el bajo)\n• C/G: segunda inversión (la 5ª, Sol, en el bajo)\n\nMismo acorde, distinto color. Guardalo para tu próximo cifrado.",
+  "ig_caption": "La barra en el cifrado y las inversiones 🎹\n\n• Lo que va después de la barra es el bajo: la nota más grave\n• C: posición fundamental (Do en el bajo)\n• C/E: primera inversión (la 3ª, Mi, en el bajo)\n• C/G: segunda inversión (la 5ª, Sol, en el bajo)\n• La nota del bajo no hace falta repetirla arriba\n\nMismo acorde, distinto color. Guardalo para tu próximo cifrado.",
   "hashtags": [
     "teoriamusical",
     "armonia",
@@ -69,6 +69,11 @@
         },
         {
           "play": true
+        },
+        {
+          "say": "Y la nota que pasa al bajo no hace falta repetirla arriba: muchas veces se toca una sola vez.",
+          "cap": "El bajo no hace falta repetirlo arriba",
+          "show": "chord"
         }
       ]
     },

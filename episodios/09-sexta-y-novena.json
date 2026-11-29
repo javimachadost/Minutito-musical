@@ -95,7 +95,7 @@
       "name": "Do novena",
       "segs": [
         {
-          "say": "En cambio {C9} lleva la séptima menor y además la novena.",
+          "say": "En cambio, {C9}, lleva la séptima menor y además la novena.",
           "cap": "9 = séptima menor + novena",
           "show": "chord"
         },

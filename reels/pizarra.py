@@ -189,7 +189,14 @@ def write_acc(layer, sym, size, col, x, y, alpha=255):
     bb = im.getchannel("A").getbbox()
     if not bb: return
     l, tp, r, bt = bb; ink_h = bt - tp
-    ancla_y = bt - 0.27 * ink_h if sym in ("♭", "𝄫") else (tp + bt) / 2
+    if sym in ("♭", "𝄫"):  # la panza: centro de la tinta del 40 % de abajo del glifo
+        a = np.asarray(im.getchannel("A"), dtype=np.float32)[int(bt - 0.4 * ink_h):bt, l:r]
+        filas = a.sum(axis=1)
+        ancla_y = (bt - 0.4 * ink_h) + (np.arange(len(filas)) * filas).sum() / max(1.0, filas.sum())
+    else:  # ♯ y ♮: el centro de la tinta
+        a = np.asarray(im.getchannel("A"), dtype=np.float32)[tp:bt, l:r]
+        filas = a.sum(axis=1)
+        ancla_y = tp + (np.arange(len(filas)) * filas).sum() / max(1.0, filas.sum())
     if alpha < 255:
         im = im.copy(); im.putalpha(im.getchannel("A").point(lambda p: int(p * alpha / 255)))
     layer.alpha_composite(im, (int(x - (l + r) / 2), int(y - ancla_y)))
@@ -286,10 +293,10 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False)
             esp = g * 4.6; pos = visibles.index(n)
             x = cx - esp * (len(visibles) - 1) / 2 + esp * pos
             ant = visibles[pos - 1] if pos > 0 else None
-            if ant is not None and ant.letter == n.letter and ant.acc != n.acc:
-                # barra de compás solo si hace falta: misma nota con otra alteración (Re♭ → Re);
-                # sin la barra, el ♭ valdría también para la segunda
-                bx = x - esp * 0.42
+            if ant is not None and ant.letter == n.letter and ant.acc != 0 and n.acc == 0:
+                # barra de compás solo si hace falta: una nota alterada seguida de la misma nota natural (Re♭ → Re);
+                # sin la barra, el ♭ valdría también para la segunda. (Do → Do♯ no la necesita: el ♯ es solo de la segunda)
+                bx = x - esp * 0.5
                 line(d, (bx, bottom), (bx, bottom - 4 * g), TIZA, 5, seed + 90 + pos, al)
         else:
             shift = (prev_step is not None and step - prev_step == 1 and not shift)
