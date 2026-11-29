@@ -103,4 +103,5 @@ termina siempre con «¡Seguí a Minutito Musical para no perdértelo!» y su `c
 - Los guiones de ritmo llevan `"serie": "ritmo"` y `"label": "Ritmo"`; el cierre anuncia el próximo de la serie.
 
 - `"melodico": true` en un grid o resumen: las notas de cada casilla suenan una después de la otra (para mostrar
-  distancias: tonos, semitonos, intervalos). Sin él suenan juntas, como acorde.
+  distancias: tonos, semitonos, intervalos). `"melodico": "ambos"`: primero juntas y después una tras otra.
+  Sin él suenan juntas, como acorde.

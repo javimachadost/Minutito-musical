@@ -124,7 +124,8 @@
           "cap": "Do → Do: 8ª (6 tonos)",
           "item": 6
         }
-      ]
+      ],
+      "melodico": "ambos"
     },
     {
       "type": "grid",
@@ -178,7 +179,8 @@
           "dur": 1.4,
           "cap": "Escuchá: mayor y menor"
         }
-      ]
+      ],
+      "melodico": "ambos"
     },
     {
       "type": "summary",
@@ -211,7 +213,8 @@
           "cap": "Mayores o menores: 2ª, 3ª, 6ª, 7ª",
           "row": 1
         }
-      ]
+      ],
+      "melodico": "ambos"
     },
     {
       "type": "cta",

@@ -89,10 +89,16 @@ def chord_audio(ms, dur, vel=0.32, strum=0.018):
 def sonar(ms, dur, melodico=False, vel=0.32):
     """Acorde (notas juntas) o, en escenas de distancias ("melodico": true), una nota y después la otra."""
     if not melodico or len(ms) < 2: return chord_audio(ms, dur, vel=vel)
-    paso = min(0.55, dur / (len(ms) + 0.6))
     out = np.zeros(int((dur + 0.6) * SR), np.float32)
+    t0 = 0.0
+    if melodico == "ambos":  # primero juntas y después una tras otra
+        junta = min(1.1, dur * 0.45)
+        c = chord_audio(ms, junta, vel=vel); n = min(len(c), len(out)); out[:n] += c[:n]
+        t0 = junta + 0.15; dur = max(0.6, dur - t0)
+    paso = min(0.55, dur / (len(ms) + 0.6))
     for i, m in enumerate(sorted(ms)):
-        c = chord_audio([m], paso * 1.8, vel=vel * 1.6); o = int(i * paso * SR)
+        c = chord_audio([m], paso * 1.8, vel=vel * 1.6); o = int((t0 + i * paso) * SR)
+        if o >= len(out): break
         n = min(len(c), len(out) - o); out[o:o + n] += c[:n]
     return out
 
