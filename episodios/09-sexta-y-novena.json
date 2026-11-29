@@ -55,7 +55,7 @@
       "type": "chord",
       "symbol": "C6/9",
       "name": "Do seis nueve",
-      "compare_to": "C6",
+      "compare_to": "C",
       "segs": [
         {
           "say": "Y {C6/9} suma la sexta y también la novena, sin séptima.",

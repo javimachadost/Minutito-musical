@@ -61,7 +61,7 @@
       ],
       "segs": [
         {
-          "say": "En el teclado, de una tecla a la que sigue hay un semitono, o medio tono.",
+          "say": "En el teclado, entre una tecla y la siguiente hay un semitono, o medio tono.",
           "cap": "Semitono: Do → Do♯",
           "item": 1
         },

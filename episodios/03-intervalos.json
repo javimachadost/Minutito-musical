@@ -90,7 +90,12 @@
       ],
       "segs": [
         {
-          "say": "Un intervalo es la distancia entre dos notas, y se cuenta por notas: de [Do] a [Re], una segunda: un tono.",
+          "say": "Un intervalo es la distancia entre dos notas, y se cuenta por notas.",
+          "cap": "Intervalo = distancia entre dos notas",
+          "item": -1
+        },
+        {
+          "say": "De [Do] a [Re], una segunda: un tono.",
           "cap": "Do → Re: 2ª (1 tono)",
           "item": 0
         },
