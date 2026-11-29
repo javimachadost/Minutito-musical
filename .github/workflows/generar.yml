@@ -37,8 +37,8 @@ jobs:
       VOICE_ENGINE: ${{ vars.VOICE_ENGINE || 'chatterbox' }}
       DIALECTO: ${{ vars.DIALECTO || 'rioplatense' }}
       ACENTO: ${{ vars.ACENTO || 'rioplatense' }}
-      VOICE_EXAGGERATION: ${{ vars.VOICE_EXAGGERATION || '0.5' }}
-      VOICE_CFG: ${{ vars.VOICE_CFG || '0.5' }}
+      VOICE_EXAGGERATION: ${{ vars.VOICE_EXAGGERATION || '0.9' }}
+      VOICE_CFG: ${{ vars.VOICE_CFG || '0.4' }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -154,7 +154,9 @@ jobs:
             echo "### Guion"
             python - "$ID" <<'PY'
           import json, sys
-          s = json.load(open(f"episodios/{sys.argv[1]}.json", encoding="utf-8"))
+          import glob
+          f = next(g for g in glob.glob("episodios/*.json") if json.load(open(g, encoding="utf-8")).get("id") == sys.argv[1])
+          s = json.load(open(f, encoding="utf-8"))
           for sc in s["scenes"]:
               print(f"**{sc['type']}** {sc.get('symbol', '')}")
               for g in sc["segs"]:

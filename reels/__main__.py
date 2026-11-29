@@ -69,7 +69,22 @@ def cmd_generar(a):
     if not a.guion:
         n = len(glob.glob(os.path.join(ROOT, "episodios", "*.json"))) + 1
         json.dump(spec, open(os.path.join(ROOT, "episodios", f"{n:02d}-{spec['id']}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    r = build(spec, os.path.join(out, "reel.mp4"), os.path.join(out, "work"))
+    # si ya hay un vídeo revisado y aprobado para este guion (aprobados/NN-tema.mp4), se publica ese tal cual:
+    # volver a generarlo daría otra toma de voz, distinta de la que se revisó
+    aprobado = os.path.join(ROOT, "aprobados", os.path.basename(a.guion or "")[:-5] + ".mp4") if a.guion else ""
+    if aprobado and os.path.exists(aprobado):
+        import shutil, subprocess
+        dst = os.path.join(out, "reel.mp4"); shutil.copy(aprobado, dst)
+        try:
+            from imageio_ffmpeg import get_ffmpeg_exe
+            info = subprocess.run([get_ffmpeg_exe(), "-i", dst], capture_output=True, text=True).stderr
+            hh, mm, ss = re.search(r"Duration: (\d+):(\d+):([\d.]+)", info).groups(); total = int(hh) * 3600 + int(mm) * 60 + float(ss)
+        except Exception:
+            total = 0.0
+        r = {"path": dst, "total": total}
+        print(f"Uso el vídeo aprobado: {os.path.relpath(aprobado, ROOT)}")
+    else:
+        r = build(spec, os.path.join(out, "reel.mp4"), os.path.join(out, "work"))
     open(os.path.join(out, "caption.txt"), "w", encoding="utf-8").write(caption_of(spec))
     st["episodios"] = [e for e in st["episodios"] if e["id"] != spec["id"]]
     st["episodios"].append({"id": spec["id"], "tema": spec["topic"], "fecha": fecha, "estado": "pendiente",
