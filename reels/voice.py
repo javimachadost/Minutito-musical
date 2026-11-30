@@ -68,7 +68,7 @@ def _chatterbox():
 LETRAS_FIX = []  # "la letra ge" se lee bien en contexto; "Je" sonaba a "ye"
 
 # palabras que la voz pronuncia mal tal como se escriben: se le pasan escritas de otra forma
-VOZ_REEMPLAZOS = [(r"\bbarra\b", "barrra"), (r"\bBarra\b", "Barrra"),
+VOZ_REEMPLAZOS = [(r"\bbarra\b", "barrrra"), (r"\bBarra\b", "Barrrra"),
                   (r"\bbaja\b", "bája"), (r"\bBaja\b", "Bája")]  # «bája», no «bajá»
 
 def to_text(text):
