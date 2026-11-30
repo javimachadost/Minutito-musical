@@ -1,1 +1,12 @@
-{"siguiente_tema": 0, "episodios": []}
+{
+  "siguiente_tema": 0,
+  "episodios": [
+    {
+      "id": "tonos-y-semitonos",
+      "tema": "Tonos y semitonos en el piano y la guitarra",
+      "fecha": "2026-11-30",
+      "estado": "pendiente",
+      "duracion_s": 52.3
+    }
+  ]
+}
