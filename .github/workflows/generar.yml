@@ -6,8 +6,12 @@ name: Preparar siguiente Reel
 on:
   # Publicación automática en Instagram: todos los días a las 18:17 de Madrid (17:17 UTC en invierno).
   # Solo publica si el próximo vídeo de la lista ya está aprobado (aprobados/NN-tema.mp4); si no, no hace nada.
+  # Si GitHub saltea una ejecución programada (pasa cuando sus servidores están cargados), la de 30 o 60 minutos
+  # después la cubre. Cada intento publica solo si hoy todavía no se preparó ni publicó ningún Reel.
   schedule:
     - cron: "17 17 * * *"
+    - cron: "47 17 * * *"
+    - cron: "17 18 * * *"
   workflow_dispatch:
     inputs:
       guion:
@@ -64,6 +68,10 @@ jobs:
           aprobado = bool(sig) and os.path.exists("aprobados/" + os.path.basename(sig)[:-5] + ".mp4")
           programado = os.environ["EVENTO"] == "schedule"
           listo = aprobado or (not programado)  # lo programado solo publica vídeos aprobados
+          import datetime
+          hoy = datetime.date.today().isoformat()
+          if programado and any(e.get("fecha") == hoy for e in st["episodios"]):
+              listo = False; print(f"Hoy ({hoy}) ya se preparó o publicó un Reel: este intento no hace nada")
           print(f"Siguiente: {sig or '(nada en la cola)'} · aprobado: {aprobado} · {'sigo' if listo else 'no hay vídeo aprobado: no publico nada hoy'}")
           listos = [os.path.basename(g)[:-5] for g in cola if os.path.exists("aprobados/" + os.path.basename(g)[:-5] + ".mp4")]
           print(f"Vídeos aprobados esperando en la cola: {len(listos)} → {', '.join(listos) or 'ninguno'}")
