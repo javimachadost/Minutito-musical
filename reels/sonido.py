@@ -223,7 +223,7 @@ def _amp_marshall(y):
     """Amplificador valvular de alta ganancia estilo Marshall: pedal de medios, dos etapas de válvulas y caja 4x12."""
     from scipy.signal import butter, sosfilt
     y = y / (np.max(np.abs(y)) + 1e-9)
-    y = sosfilt(butter(2, 120, "highpass", fs=SR, output="sos"), y)
+    y = sosfilt(butter(2, 80, "highpass", fs=SR, output="sos"), y)
     y = _peq(y, 800, 6, 0.7)
     for gan, bias in [(8, 0.2), (6, 0.1)]:
         y = np.tanh(gan * y + bias) - np.tanh(bias)
@@ -242,8 +242,9 @@ def guitarra_distorsion(ms, d=1.8, vel=0.5):
         out = y.copy()
         for dl, gn in [(0.029, 0.08), (0.043, 0.06), (0.071, 0.05)]:
             k = int(dl * SR); out[k:] += y[:-k] * gn
+        out = _peq(_peq(out, 110, 5, 0.7), 3000, -3, 1.0)  # más grave y menos chillón
         out = out[:int((d + 0.4) * SR)]
-        env = np.ones_like(out); r = int(0.25 * SR); env[-r:] = np.linspace(1, 0, r)
+        env = np.ones_like(out); r = int(min(0.8, 0.3 * d) * SR); env[-r:] = np.linspace(1, 0, r) ** 1.5  # se apaga despacio
         return (out * env / (np.max(np.abs(out)) + 1e-9) * vel).astype(np.float32)
     from scipy.signal import butter, sosfilt
     y = np.zeros(int(d * SR), np.float32)

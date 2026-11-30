@@ -100,6 +100,17 @@ class Chord:
             pc = (NATURAL[bass_l] + ba) % 12
             bm = root_midi - 12 + ((pc - root_midi) % 12)  # bajo por debajo de la raíz
             self.bass = Note(bass_l, ba, bm)
+            # inversión (el bajo es una nota del acorde): voicing básico desde el bajo hacia arriba, sin repetirlo
+            # (C/E = Mi Sol Do, C/G = Sol Do Mi). Repetir el bajo arriba es opcional («repetir_bajo» en la escena).
+            if any(n.midi % 12 == pc for n in self.notes):
+                arriba = []
+                for n in self.notes:
+                    if n.midi % 12 == pc: continue
+                    m_ = n.midi
+                    while m_ > bm + 12: m_ -= 12
+                    while m_ <= bm: m_ += 12
+                    arriba.append(Note(n.letter, n.acc, m_))
+                self.notes = sorted(arriba, key=lambda n: n.midi)
 
     @property
     def all_notes(self):

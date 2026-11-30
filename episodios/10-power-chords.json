@@ -65,7 +65,8 @@
           "notes": true
         },
         {
-          "play": true
+          "play": true,
+          "dur": 3.0
         },
         {
           "say": "No tiene tercera, así que no es ni mayor ni menor.",
@@ -97,7 +98,8 @@
           "notes": true
         },
         {
-          "play": true
+          "play": true,
+          "dur": 3.0
         }
       ],
       "visual": [

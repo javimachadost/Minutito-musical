@@ -291,6 +291,17 @@ def puntuar(audio, sr, texto):
     pal = [w for x in segs for w in (getattr(x, "words", None) or [])]
     ULTIMOS_LIMITES = (pal[0].start, pal[-1].end) if pal else None
     oido = _norm(" ".join(x.text for x in segs)); esperado = _norm(texto)
+    # cola basura después de la última palabra («disminuida aia», «novena y nove»): si la última palabra del
+    # texto aparece entre las 3 últimas oídas, se corta ahí (el recorte usa ese final) y la cola no cuenta
+    if pal and esperado:
+        pn = [(_norm(w.word) or [""])[-1] for w in pal]
+        fin = [i for i in range(max(0, len(pn) - 3), len(pn)) if pn[i] == esperado[-1]]
+        if fin and fin[-1] < len(pn) - 1:
+            sobra = len(pn) - 1 - fin[-1]
+            ULTIMOS_LIMITES = (pal[0].start, pal[fin[-1]].end)
+            oido = oido[:len(oido) - sobra] if sobra < len(oido) else oido
+        elif pn[-1] != esperado[-1] and esperado[-1] in oido:
+            oido = oido + ["<cola>"]  # termina en algo que no es la última palabra: penaliza vía ratio
     import difflib
     ratio = difflib.SequenceMatcher(None, esperado, oido).ratio()
     # palabra repetida seguida («abierto abierto») que no está así en el texto

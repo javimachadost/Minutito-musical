@@ -22,7 +22,7 @@
       "headline": "¿Sus?",
       "segs": [
         {
-          "say": "¿Viste {Csus4} o {Csus2} en un cifrado y no sabés qué tocar?",
+          "say": "¿Viste {Csus4} o {Csus2} en un cifrado? ¿Y no sabés qué tocar?",
           "cap": "¿Csus4? ¿Csus2?"
         },
         {
@@ -62,7 +62,7 @@
       "compare_to": "C",
       "segs": [
         {
-          "say": "En {Csus2}, la tercera se cambia por la segunda: el [Mi] baja a [Re].",
+          "say": "En {Csus2}, la tercera se cambia por la segunda: el [Mi] baja hasta el [Re].",
           "cap": "sus2: Mi → Re",
           "show": "chord"
         },

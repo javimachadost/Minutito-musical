@@ -71,14 +71,14 @@
           "play": true
         },
         {
-          "say": "Y la nota que pasa al bajo no hace falta repetirla arriba: muchas veces se toca una sola vez.",
-          "cap": "Sin repetir el Mi: Mi · Do · Sol",
-          "sin_repetir": true
+          "say": "Arriba se puede volver a tocar el [Mi], pero es opcional.",
+          "cap": "Opcional: el Mi repetido arriba",
+          "repetir_bajo": true
         },
         {
-          "sin_repetir": true,
+          "repetir_bajo": true,
           "play": true,
-          "cap": "Así suena sin repetirla"
+          "cap": "Así suena con el Mi repetido"
         }
       ]
     },

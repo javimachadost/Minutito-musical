@@ -129,8 +129,15 @@ def compile_spec(spec):
                     if g.get("play"):
                         p = Chord(g["play"]) if isinstance(g["play"], str) else ch
                         r.update(sound=p.midi)
+                        if g.get("dur"): r["dur"] = g["dur"]  # cuánto suena (p. ej. el power chord más largo)
                         if sc.get("timbre"): r["timbre"] = sc["timbre"]  # p. ej. "guitarra_distorsion"
                         if "keys" not in r: r.update(keys=p.midi, diff=diff_notes(p, cmp_) if cmp_ and p is ch else [])
+                    if g.get("repetir_bajo") and ch.bass:  # inversión con el bajo repetido arriba (opcional): Mi Sol Do Mi
+                        b = ch.bass.midi
+                        while b <= max(ch.midi): b += 12
+                        ms = ch.midi + [b]
+                        r.update(keys=ms, diff=[])
+                        if g.get("play") or g.get("tocar"): r["sound"] = ms
                     if g.get("sin_repetir") and ch.bass:  # la nota del bajo no se repite arriba (C/E sin el Mi de arriba)
                         ms = [ch.bass.midi] + [n.midi for n in ch.notes if n.midi % 12 != ch.bass.midi % 12]
                         r.update(keys=ms, diff=[])
