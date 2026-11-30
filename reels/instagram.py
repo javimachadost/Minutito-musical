@@ -53,6 +53,8 @@ def publish_reel(video_url, caption, ig_user_id=None, ai_label=True, wait_max=90
     data = {"media_type": "REELS", "video_url": video_url, "caption": caption[:2200], "share_to_feed": "true",
             "access_token": _token()}
     if ai_label: data["is_ai_generated"] = "true"
+    # Portada: el primer frame es negro (fundido de entrada); a los 3,5 s ya se ve el título completo.
+    data["thumb_offset"] = os.environ.get("IG_THUMB_OFFSET_MS", "3500")
     c = _check(requests.post(f"{HOST}/{ig}/media", data=data, timeout=60))["id"]
     log(f"Contenedor creado: {c}")
     t0 = time.time(); status = None
