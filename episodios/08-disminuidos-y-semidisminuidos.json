@@ -56,7 +56,7 @@
           "play": true
         },
         {
-          "say": "Se escribe dim o con un circulito al lado de la letra.",
+          "say": "Se escribe dim, o con un circulito junto a la letra.",
           "cap": "Cdim = C°",
           "show": "chord"
         }
@@ -69,7 +69,7 @@
       "compare_to": "Cdim",
       "segs": [
         {
-          "say": "Si a la tríada disminuida le sumás una séptima menor, tenés el semidisminuido.",
+          "say": "Sumale una séptima menor a la tríada disminuida y tenés el semidisminuido.",
           "cap": "Cdim + 7ª menor",
           "show": "chord"
         },

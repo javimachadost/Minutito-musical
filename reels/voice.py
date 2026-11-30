@@ -301,6 +301,7 @@ def puntuar(audio, sr, texto):
         return {tuple(ws[i:i + n]) for n in (2, 3) for i in range(len(ws) - 2 * n + 1) if ws[i:i + n] == ws[i + n:i + 2 * n]}
     if repetidos(oido) - repetidos(esperado): ratio *= 0.6
     if len(oido) > len(esperado) * 1.35 + 1: ratio *= 0.6  # sobran palabras: repitió algo
+    if len(esperado) <= 7 and len(oido) > len(esperado): ratio *= 0.6  # frase corta (eslogan): ni una palabra de más
     # palabras clave de música que tienen que oírse completas («meno», «bemo», «tiada» no valen)
     faltan = [w for w in esperado if w in CLAVE and w not in oido]
     if faltan: ratio *= 0.6
@@ -311,8 +312,35 @@ def puntuar(audio, sr, texto):
     return ratio
 
 
+# Frases que se repiten en todos los vídeos: se graban una vez, se elige la mejor toma y se usa siempre esa
+# (assets/voz/fijas/). Si el archivo no está, se generan como cualquier otra frase.
+FIJAS_DIR = os.path.join(os.path.dirname(__file__), "..", "assets", "voz", "fijas")
+FIJAS = {"eslogan.wav": "¡Te lo explico en un minutito!", "cierre.wav": "¡Seguí a Minutito Musical para no perdértelo!"}
+
+def _fija(nombre):
+    fn = os.path.join(FIJAS_DIR, nombre)
+    if not os.path.exists(fn): return None
+    import soundfile as sf
+    y, sr = sf.read(fn, dtype="float32")
+    if y.ndim > 1: y = y.mean(axis=1)
+    if sr != SR_OUT:
+        import librosa
+        y = librosa.resample(y, orig_sr=sr, target_sr=SR_OUT)
+    return (y / (np.max(np.abs(y)) + 1e-9) * 0.8).astype(np.float32)
+
 def speak(text, cache_dir=None):
-    """Devuelve audio float32 mono a 44.1 kHz, recortado y normalizado."""
+    """Devuelve audio float32 mono a 44.1 kHz, recortado y normalizado. Las frases fijas (eslogan, cierre)
+    salen de su grabación elegida; si la frase tiene más texto, ese resto se genera y se pega delante."""
+    for nombre, frase in FIJAS.items():
+        if frase in text:
+            fija = _fija(nombre)
+            if fija is None: break
+            antes = text.split(frase)[0].strip()
+            if not antes: return fija
+            return np.concatenate([_speak(antes, cache_dir), np.zeros(int(0.18 * SR_OUT), np.float32), fija])
+    return _speak(text, cache_dir)
+
+def _speak(text, cache_dir=None):
     tag = (f"cb|{os.path.basename(VOICE_REF)}|{os.environ.get('VOICE_EXAGGERATION', '0.9')}|{os.environ.get('VOICE_CFG', '0.4')}|{PULIR}"
            if ENGINE == "chatterbox" else f"{VOICE}|{SPEED}|{SESEO}")
     key = hashlib.sha1(f"v11|{tag}|{text}".encode()).hexdigest()[:16]

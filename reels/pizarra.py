@@ -194,10 +194,14 @@ def acc_extent(sym, size):
 
 def _ancla_acc(im, sym, bb):
     l, tp, r, bt = bb; ink_h = bt - tp
-    if sym in ("♭", "𝄫"):  # la panza: centro de la tinta del 40 % de abajo del glifo
-        a = np.asarray(im.getchannel("A"), dtype=np.float32)[int(bt - 0.4 * ink_h):bt, l:r]
-        filas = a.sum(axis=1)
-        return (bt - 0.4 * ink_h) + (np.arange(len(filas)) * filas).sum() / max(1.0, filas.sum())
+    if sym in ("♭", "𝄫"):
+        # la panza: las filas donde la tinta es más ancha que el palito (el doble o más); su centro es la línea
+        a = np.asarray(im.getchannel("A"))[tp:bt, l:r] > 128
+        ancho = a.sum(axis=1)
+        palito = np.median(ancho[ancho > 0][: max(1, int(len(ancho) * 0.3))])
+        filas = np.where(ancho >= 2 * palito)[0]
+        if len(filas): return tp + (filas[0] + filas[-1]) / 2
+        return bt - 0.25 * ink_h
     a = np.asarray(im.getchannel("A"), dtype=np.float32)[tp:bt, l:r]  # ♯ y ♮: el centro de la tinta
     filas = a.sum(axis=1)
     return tp + (np.arange(len(filas)) * filas).sum() / max(1.0, filas.sum())

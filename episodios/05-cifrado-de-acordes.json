@@ -123,7 +123,7 @@
       "compare_to": "C",
       "segs": [
         {
-          "say": "Con una eme minúscula es menor, porque el [Mi] baja medio tono: {Cm}.",
+          "say": "Con la letra eme minúscula, es menor, porque el [Mi] baja medio tono: {Cm}.",
           "cap": "m = menor: el Mi baja ½ tono",
           "show": "chord"
         },
@@ -226,7 +226,7 @@
           ]
         },
         {
-          "say": "El siete suma la séptima menor, máj siete la mayor, y con eme minúscula y siete, las dos.",
+          "say": "El siete suma la séptima menor, máj siete la mayor, y con eme minúscula y siete, la tercera y la séptima menores.",
           "cap": "7 · maj7 · m7",
           "rows": [
             2,

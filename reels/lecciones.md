@@ -78,3 +78,6 @@ un vídeo se anota aquí, para que no se repita.
 - En el pentagrama, notas que suenan juntas (acorde) van apiladas en la misma vertical; notas que suenan una tras otra ("melodico") van una al lado de la otra.
 - Cierre: «Mañana: …» cuando el siguiente ya está en la cola (se publica uno por día); «Próximamente: …» si todavía es borrador. Lo pone herramientas/encadenar.py.
 - Si se dice que una nota se puede omitir, mostrar y tocar el acorde sin esa nota ("sin_repetir": true).
+- Bemoles: la línea de su nota cruza justo por el centro de la panza de la «b».
+- Evitá vocales que se juntan entre palabras («con una eme» → «con la letra eme»; «Si a la tríada» → «Sumale…»).
+- El eslogan y el cierre son grabaciones fijas elegidas (assets/voz/fijas/): suenan igual en todos los vídeos.

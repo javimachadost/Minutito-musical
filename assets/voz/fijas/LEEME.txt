@@ -1,0 +1,2 @@
+Grabaciones elegidas del eslogan (eslogan.wav) y del cierre (cierre.wav).
+Se generan con la acción «Grabar eslogan y cierre».
