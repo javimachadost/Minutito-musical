@@ -18,8 +18,8 @@ un vídeo se anota aquí, para que no se repita.
 ## Contenido y marca
 - El eslogan es siempre exactamente «¡Te lo explico en un minutito!» (sin «los» ni «la»), como frase sola en el gancho.
 - No uses la palabra «Teoría» como sección; elegí algo concreto (Acordes, Armonía, Cifrado…).
-- No prometas fechas ni frecuencia («mañana», «un Reel por día»): usá «Próximamente».
-- Cierre siempre con «¡Seguí a Minutito Musical para no perdértelo!».
+- No prometas fechas ni frecuencia («mañana», «próximamente», «un Reel por día»). El cierre es enfático: «En otro minutito: <tema>. ¡Seguí a Minutito Musical para no perdértelo!» (sub: «¡En otro minutito!»).
+- Cierre siempre con «¡Seguí a Minutito Musical para no perdértelo!» (tiene toma grabada fija).
 
 ## Revisión de los vídeos 01–09
 - Al construir un acorde, explicá las distancias entre sus notas en tonos y semitonos
@@ -76,7 +76,7 @@ un vídeo se anota aquí, para que no se repita.
 - Lo que se ve en un instrumento tiene que coincidir con el pentagrama y el teclado (power chord con octava: "octava": true en los tres).
 - Cuando la escena muestra distancias (tonos, semitonos, intervalos), las notas suenan una después de la otra ("melodico": true); los acordes suenan juntos.
 - En el pentagrama, notas que suenan juntas (acorde) van apiladas en la misma vertical; notas que suenan una tras otra ("melodico") van una al lado de la otra.
-- Cierre: «Mañana: …» cuando el siguiente ya está en la cola (se publica uno por día); «Próximamente: …» si todavía es borrador. Lo pone herramientas/encadenar.py.
+- Cierre: anuncia el próximo de la misma serie con «En otro minutito: …» (desde el 12 las series se alternan, así que nunca «mañana»). Lo pone herramientas/encadenar.py.
 - Si se dice que una nota se puede omitir, mostrar y tocar el acorde sin esa nota ("sin_repetir": true).
 - Bemoles: la línea de su nota cruza justo por el centro de la panza de la «b».
 - Evitá vocales que se juntan entre palabras («con una eme» → «con la letra eme»; «Si a la tríada» → «Sumale…»).

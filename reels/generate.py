@@ -43,7 +43,7 @@ def build_prompt(topic, next_topic, ep_id, label):
 
 Tema: {topic['title']}
 Indicaciones: {topic['notes'] or '(ninguna)'}
-Próximo tema (para la escena cta, anúncialo con «Próximamente», sin fechas): {next_topic['title'] if next_topic else 'otro concepto de armonía'}
+Próximo tema (para la escena cta: «En otro minutito: <tema>. ¡Seguí a Minutito Musical para no perdértelo!», sin fechas): {next_topic['title'] if next_topic else 'otro concepto de armonía'}
 id: {ep_id}
 label: {label}
 
@@ -81,8 +81,9 @@ def validate(spec):
             if not any(g.get("tocar") for g in s["segs"]): errs.append(f"{w}: falta un seg con \"tocar\": true (que se escuche el ritmo).")
         if not s.get("segs"): errs.append(f"{w}: no tiene segs."); continue
         if t == "hook":
-            for x in s.get("symbols", []):
-                for parte in x.split(" · "): chk_sym(parte.strip(), w)  # se permite "Cdim · C°"
+            if not s.get("simbolos_texto"):  # "simbolos_texto": true → texto libre en el gancho (claves, ♯ ♭, 4/4…)
+                for x in s.get("symbols", []):
+                    for parte in x.split(" · "): chk_sym(parte.strip(), w)  # se permite "Cdim · C°"
         if t == "chord":
             chk_sym(s.get("symbol", ""), w)
             if s.get("compare_to"): chk_sym(s["compare_to"], w)
@@ -96,12 +97,12 @@ def validate(spec):
                     errs.append(f"{w}: '{v}' solo se usa en temas de {v}; usa pentagrama y teclado.")
         if t == "grid":
             n = len(s.get("items", []))
-            if not 2 <= n <= 8: errs.append(f"{w}: grid necesita 2–8 items.")
+            if not 1 <= n <= 9: errs.append(f"{w}: grid necesita 1–9 items.")
             for it in s.get("items", []):
                 if it.get("chord"): chk_sym(it["chord"], w)
-                if it.get("note") and not re.fullmatch(r"[A-G][#b]?", it["note"]): errs.append(f"{w}: nota inválida {it['note']}.")
+                if it.get("note") and not re.fullmatch(r"[A-G][#b]?[0-8]?", it["note"]): errs.append(f"{w}: nota inválida {it['note']}.")
                 for nn in it.get("notes", []):
-                    if not re.fullmatch(r"[A-G][#b]?", nn): errs.append(f"{w}: nota inválida {nn}.")
+                    if not re.fullmatch(r"[A-G][#b]?[0-8]?", nn): errs.append(f"{w}: nota inválida {nn}.")
             for g in s["segs"]:
                 if not -1 <= g.get("item", -1) < n: errs.append(f"{w}: item fuera de rango.")
                 if any(not 0 <= i < n for i in g.get("items", [])): errs.append(f"{w}: items fuera de rango.")

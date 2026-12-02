@@ -64,10 +64,9 @@ cada acorde suena en orden mientras se ilumina (opcional `"dur"`, segundos por a
 // Mencioná los acordes en la frase en el mismo orden que las filas. Resumen en 2 frases como máximo.
 ```
 
-**cta**: cierre anunciando un próximo tema con «Próximamente», sin fecha. Nunca prometas frecuencia ni fechas («mañana», «un Reel por día», «todos los días»…). El canal se llama **Minutito Musical** (@minutitomusical): el último `say`
-termina siempre con «¡Seguí a Minutito Musical para no perdértelo!» y su `cap` con «Seguí a @minutitomusical».
+**cta**: cierre anunciando el próximo tema de la misma serie, enfático y sin fecha: `sub` es «¡En otro minutito!». Nunca prometas frecuencia ni fechas («mañana», «próximamente», «un Reel por día», «todos los días»…). El canal se llama **Minutito Musical** (@minutitomusical): el último `say` es «En otro minutito: <tema>. ¡Seguí a Minutito Musical para no perdértelo!» y su `cap` «En otro minutito: <tema corto>\nSeguí a @minutitomusical».
 ```json
-{"type": "cta", "sub": "Próximamente", "headline": "Inversiones: C/E",
+{"type": "cta", "sub": "¡En otro minutito!", "headline": "Inversiones: C/E",
  "segs": [{"say": "...", "cap": "..."}]}
 ```
 

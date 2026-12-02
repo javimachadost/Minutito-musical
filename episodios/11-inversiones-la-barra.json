@@ -69,16 +69,6 @@
         },
         {
           "play": true
-        },
-        {
-          "say": "Arriba se puede volver a tocar el [Mi], pero es opcional.",
-          "cap": "Opcional: el Mi repetido arriba",
-          "repetir_bajo": true
-        },
-        {
-          "repetir_bajo": true,
-          "play": true,
-          "cap": "Así suena con el Mi repetido"
         }
       ]
     },
@@ -142,12 +132,12 @@
     },
     {
       "type": "cta",
-      "sub": "Próximamente",
+      "sub": "¡En otro minutito!",
       "headline": "La escala mayor",
       "segs": [
         {
-          "say": "Próximamente: la escala mayor. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "Próximamente: la escala mayor\nSeguí a @minutitomusical"
+          "say": "En otro minutito: la escala mayor. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "En otro minutito: la escala mayor\nSeguí a @minutitomusical"
         }
       ]
     }

@@ -10,7 +10,7 @@ from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
-from .theory import Chord, LETTERS, NATURAL, ES, ACC_SYM
+from .theory import Chord, LETTERS, NATURAL, ES, ACC_SYM, parse_note, has_octave
 
 W, H = 1080, 1920
 FD = os.path.join(os.path.dirname(__file__), "..", "assets", "fonts")
@@ -21,6 +21,8 @@ CELESTE = (132, 196, 245); GRIS = (170, 182, 176)
 DIFF_COLORS = {"rojo": ROJA, "verde": VERDE, None: CELESTE}
 
 MARCA = os.environ.get("REEL_MARCA", "Minutito Musical")
+HOOK_Y0 = 360      # marca del gancho: debajo de la cabecera de Instagram y dentro del recorte 3:4
+HOOK_CAP_Y = 1360  # subtítulo del gancho: por encima del contador de vistas de la grilla
 USUARIO = os.environ.get("REEL_USUARIO", "@minutitomusical")
 TITLE, HAND, HANDR, SYMF, MUS = "CabinSketch-Bold.ttf", "Kalam-Bold.ttf", "Kalam-Regular.ttf", "DejaVuSans.ttf", "NotoMusic-Regular.ttf"
 
@@ -268,7 +270,14 @@ def keyboard(layer, d, rng, box, a, diff, dcol, names, t_scene, seed=11):
         if m in diff:
             circle(d, cx, yy + 4, 50, 34, dcol, 6, m, ease(al * 1.2 - 0.2))
 
-def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False):
+# claves: nota de la 1ª línea (la de abajo), en pasos diatónicos (letra + 7 × octava)
+BASE_CLAVE = {"sol": 2 + 7 * 4, "fa": 4 + 7 * 2, "do": 3 + 7 * 3}  # Mi4 · Sol2 · Fa3 (clave de do en 3ª línea)
+
+# armadura en clave de sol: dónde va cada ♯ y cada ♭, en orden (Fa♯ Do♯ Sol♯… / Si♭ Mi♭ La♭…)
+ARM_SOST = [("F", 5), ("C", 5), ("G", 5), ("D", 5), ("A", 4), ("E", 5), ("B", 4)]
+ARM_BEM = [("B", 4), ("E", 5), ("A", 4), ("D", 5), ("G", 4), ("C", 5), ("F", 4)]
+
+def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False, clave="sol", fija=False, armadura=0):
     """Pentagrama en clave de sol con el acorde en redondas. notes: lista de Note (letra, alteración, midi).
     melodico=True: las notas van una al lado de la otra (intervalos), no apiladas, para que no se tapen."""
     x0, y0, x1, y1 = box; g = min(42, (y1 - y0) / 8.2)
@@ -278,14 +287,27 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False)
         y = bottom - i * g
         line(d, (x0, y), (x1, y), TIZA, 5, seed + i, ease((t_scene - 0.05 * i) / 0.5))
     if draw_p > 0.4:
-        clef = _clef(int(g * 7.4))
-        c2 = clef.copy(); c2.putalpha(clef.getchannel("A").point(lambda p: int(p * ease((draw_p - 0.4) / 0.4))))
-        layer.alpha_composite(c2, (int(x0 + 10), int(bottom + 1.7 * g - clef.height)))
-    cx = (x0 + x1) / 2 + 40; prev_step = None; shift = False
+        alfa = lambda im: (lambda c: (c.putalpha(im.getchannel("A").point(lambda p: int(p * ease((draw_p - 0.4) / 0.4)))), c)[1])(im.copy())
+        if clave == "fa":    # los dos puntos rodean la 4ª línea (Fa3)
+            clef = _clef(int(g * 3.3), "𝄢"); layer.alpha_composite(alfa(clef), (int(x0 + 18), int(bottom - 4 * g - g * 0.1)))
+        elif clave == "do":  # el centro de la clave sobre la 3ª línea (Do4)
+            clef = _clef(int(g * 4.0), "𝄡"); layer.alpha_composite(alfa(clef), (int(x0 + 18), int(bottom - 4 * g)))
+        else:
+            clef = _clef(int(g * 7.4)); layer.alpha_composite(alfa(clef), (int(x0 + 10), int(bottom + 1.7 * g - clef.height)))
+    ref = BASE_CLAVE.get(clave, BASE_CLAVE["sol"])
+    # armadura: las alteraciones fijas después de la clave (valen para toda la canción)
+    sig = (ARM_SOST if armadura > 0 else ARM_BEM)[:abs(armadura)]
+    sig_acc = {L: (1 if armadura > 0 else -1) for L, _ in sig}
+    izq = x0 + g * 3.6  # donde empieza el lugar para las notas (después de la clave)
+    for i, (L, o) in enumerate(sig):
+        ys = bottom - (LETTERS.index(L) + 7 * o - ref) * g / 2
+        write_acc(layer, ACC_SYM[sig_acc[L]], g * 2.0, TIZA, izq + i * g * 1.25, ys, alpha=int(255 * ease((draw_p - 0.5) / 0.4)))
+    if sig: izq += len(sig) * g * 1.25 + g * 0.6
+    cx = ((x0 + x1) / 2 + 40) if not sig else (izq + x1) / 2; prev_step = None; shift = False  # sin armadura: igual que siempre
     # elegir la octava de escritura con menos líneas adicionales (el sonido no cambia, solo cómo se escribe)
-    def rel_of(n, k): return LETTERS.index(n.letter) + 7 * ((n.midi - n.acc) // 12 - 1 + k) - 30
+    def rel_of(n, k): return LETTERS.index(n.letter) + 7 * ((n.midi - n.acc) // 12 - 1 + k) - ref
     def cost(k): return sum(max(0, -2 - rel_of(n, k)) + max(0, rel_of(n, k) - 10) for n in notes) + (0 if k == 0 else 0.5)
-    oct_shift = min((0, -1, 1, -2), key=cost) if notes else 0
+    oct_shift = 0 if fija else (min((0, -1, 1, -2), key=cost) if notes else 0)
     visibles = [n for n in sorted(notes, key=lambda n: n.midi) if a.get(n.midi, 0) >= 0.02]
     # alteraciones en un acorde: todas en la misma columna vertical mientras haya lugar; solo se corre a la
     # izquierda la que chocaría de verdad con otra (se mide la tinta real de cada símbolo)
@@ -293,8 +315,8 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False)
     col_acc = {}
     if not melodico:
         columnas = []
-        for n in sorted([n for n in visibles if n.acc], key=_step, reverse=True):
-            yn = bottom - (_step(n) - (2 + 7 * 4)) * g / 2
+        for n in sorted([n for n in visibles if n.acc and sig_acc.get(n.letter) != n.acc], key=_step, reverse=True):
+            yn = bottom - (_step(n) - ref) * g / 2
             arriba, abajo = acc_extent(ACC_SYM[n.acc], g * 2.0)
             rango = (yn - arriba, yn + abajo)
             c = 0
@@ -306,10 +328,10 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False)
         if al < 0.02: continue
         octave = (n.midi - n.acc) // 12 - 1 + oct_shift
         step = LETTERS.index(n.letter) + 7 * octave
-        rel = step - (2 + 7 * 4)  # 0 = Mi4 (primera línea)
+        rel = step - ref  # 0 = la primera línea (Mi4 en clave de sol)
         y = bottom - rel * g / 2
         if melodico and len(visibles) > 1:  # una al lado de la otra, con lugar para la alteración
-            esp = g * 4.6; pos = visibles.index(n)
+            esp = min(g * 4.6, (x1 - izq - g * 2.0) / (len(visibles) - 1)); pos = visibles.index(n)
             x = cx - esp * (len(visibles) - 1) / 2 + esp * pos
             ant = visibles[pos - 1] if pos > 0 else None
             if ant is not None and ant.letter == n.letter and ant.acc != 0 and n.acc == 0:
@@ -327,7 +349,7 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False)
         for ls in range(10, rel + 1, 2) if rel >= 10 else []:  # arriba
             yy = bottom - ls * g / 2; line(d, (x - g * 1.1, yy), (x + g * 1.1, yy), TIZA, 5, seed + 60 + ls, al)
         circle(d, x, y, g * 0.72, g * 0.5, col, 8, n.midi, ease(al))
-        if n.acc:
+        if n.acc and sig_acc.get(n.letter) != n.acc:  # lo que ya dice la armadura no se repite
             ax = x - g * 1.9 - col_acc.get(n.midi, 0) * g * 1.5
             write_acc(layer, ACC_SYM[n.acc], g * 2.0, col, ax, y, alpha=int(255 * al))
         if n.midi in diff:
@@ -383,8 +405,14 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
 
     # cabecera: etiqueta + barra de progreso en tiza
     # cabecera: marca del canal + sección
-    write(layer, MARCA, TITLE, 46, AMARILLA, W / 2, 78)
-    write(layer, spec.get("label", "Música").upper(), HAND, 32, GRIS, W / 2, 128)
+    # En el gancho (que también es la portada) la marca baja: arriba la tapa la cabecera de Instagram
+    # (cuenta + "AI content") y la grilla del perfil recorta el vídeo a 3:4 (se pierden ~244 px arriba y abajo).
+    if sc["type"] == "hook":
+        write(layer, MARCA, TITLE, 46, AMARILLA, W / 2, HOOK_Y0)
+        write(layer, spec.get("label", "Música").upper(), HAND, 32, GRIS, W / 2, HOOK_Y0 + 50)
+    else:
+        write(layer, MARCA, TITLE, 46, AMARILLA, W / 2, 78)
+        write(layer, spec.get("label", "Música").upper(), HAND, 32, GRIS, W / 2, 128)
     underline(d, 70, 70 + (W - 140) * T / total, 160, AMARILLA, 5, 1)
 
     keys, pkeys, diff = g.get("keys", []), pg.get("keys", []), g.get("diff", [])
@@ -406,12 +434,12 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
         size = fit(longest, TITLE, 150 if stacked else (130 if n > 1 else 220), 900 if stacked else (W - 120) / max(1, n) - 40)
         pos = []
         for i, s in enumerate(syms):
-            x, y = (W / 2 + (i - (n - 1) / 2) * 60, 260 + i * (size * 1.05)) if stacked else (60 + (W - 120) * (i + 0.5) / n, 400)
+            x, y = (W / 2 + (i - (n - 1) / 2) * 60, HOOK_Y0 + 260 + i * (size * 1.05)) if stacked else (60 + (W - 120) * (i + 0.5) / n, HOOK_Y0 + 300)
             pos.append((x, y, tlen(s, F(TITLE, size))))
             write(layer, s, TITLE, size, TIZA, x, y, ease((scene_t - 0.3 * i) / 0.5))
         if sc.get("headline"):
             hs = fit(sc["headline"], TITLE, 120, 960); hp = ease((scene_t - 0.9) / 0.6)
-            hy = max(690, (pos[-1][1] + size * 0.9) if pos else 690)
+            hy = max(HOOK_Y0 + 640, (pos[-1][1] + size * 1.2) if pos else HOOK_Y0 + 640)
             write(layer, sc["headline"], TITLE, hs, AMARILLA, W / 2, hy, hp)
             hw = tlen(sc["headline"], F(TITLE, hs))
             underline(d, W / 2 - hw / 2, W / 2 + hw / 2, hy + 80, AMARILLA, 7, 3, ease((scene_t - 1.4) / 0.5))
@@ -458,12 +486,12 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
         for it in orden:
             prev = None
             for nn in it.get("notes", []):  # cada nota de la casilla sube por encima de la anterior (la 8ª queda arriba)
-                L = nn[0]; acc = {"#": 1, "b": -1}.get(nn[1:], 0); base = 60 + NATURAL[L] + acc
-                while prev is not None and base <= prev: base += 12
+                L, acc, base = parse_note(nn)
+                if not has_octave(nn):
+                    while prev is not None and base <= prev: base += 12
                 notes.append(Note(L, acc, base)); prev = base
             if it.get("note"):
-                L = it["note"][0]; acc = {"#": 1, "b": -1}.get(it["note"][1:], 0)
-                notes.append(Note(L, acc, 60 + NATURAL[L] + acc))
+                notes.append(Note(*parse_note(it["note"])))
             elif it.get("chord"):
                 notes += Chord(it["chord"]).all_notes
         visual = sc.get("visual") or ["pentagrama", "teclado"]
@@ -474,7 +502,10 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
                 for n in notes:  # una sola vez cada nota
                     if n.midi in a: vistas.setdefault(n.midi, n)
                 # notas que suenan una tras otra ("melodico"): una al lado de la otra. Notas que suenan juntas (acorde): apiladas
-                staff(layer, d, box, list(vistas.values()), a, [], CELESTE, scene_t, melodico=bool(sc.get("melodico")))
+                staff(layer, d, box, list(vistas.values()), a, [], CELESTE, scene_t, melodico=bool(sc.get("melodico")),
+                      clave=sc.get("clave", "sol"), fija=bool(sc.get("octava_fija")) or sc.get("clave", "sol") != "sol"
+                           or any(has_octave(it.get("note", "")) for it in sc.get("items", [])),
+                      armadura=sc.get("armadura", 0))
             elif v == "teclado":
                 nombres = {}
                 for n in notes: nombres.setdefault(n.midi, n.es)  # la tecla se llama como en la casilla (Re♭, no Do♯)
@@ -528,7 +559,7 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
     # subtítulo manuscrito
     if cap:
         f = F(HAND, 60); lines_ = wrap(cap, f, 920); lh = 78
-        y = 1490 - (len(lines_) - 1) * lh / 2; cp = ease(cap_t / 0.35) if ci == gi else 1
+        y = (HOOK_CAP_Y if sc["type"] == "hook" else 1490) - (len(lines_) - 1) * lh / 2; cp = ease(cap_t / 0.35) if ci == gi else 1
         for ln in lines_:
             write(layer, ln, HAND, 60, TIZA, W / 2, y, cp); y += lh
 
@@ -551,10 +582,10 @@ def _regions(n):
     return [(110, 640, 970, 980), (70, 1010, 1010, 1250)][:n]
 
 @lru_cache(maxsize=8)
-def _clef(h):
-    f = F(MUS, 200); bb = f.getbbox("𝄞")
+def _clef(h, glifo="𝄞"):
+    f = F(MUS, 200); bb = f.getbbox(glifo)
     im = Image.new("RGBA", (bb[2] + 10, bb[3] + 10), (0, 0, 0, 0))
-    ImageDraw.Draw(im).text((0, 0), "𝄞", font=f, fill=TIZA + (255,))
+    ImageDraw.Draw(im).text((0, 0), glifo, font=f, fill=TIZA + (255,))
     im = im.crop(im.getbbox())
     return im.resize((max(1, int(im.width * h / im.height)), h), Image.LANCZOS)
 

@@ -146,12 +146,12 @@
     },
     {
       "type": "cta",
-      "sub": "Próximamente",
+      "sub": "¡En otro minutito!",
       "headline": "C6 · Cadd9",
       "segs": [
         {
-          "say": "Próximamente: los acordes de sexta y novena. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "Próximamente: sexta y novena\nSeguí a @minutitomusical"
+          "say": "En otro minutito: los acordes de sexta y novena. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "En otro minutito: sexta y novena\nSeguí a @minutitomusical"
         }
       ]
     }

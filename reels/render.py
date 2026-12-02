@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import soundfile as sf
 
-from .theory import Chord, diff_notes, NATURAL, ES, expand_say
+from .theory import Chord, diff_notes, NATURAL, ES, expand_say, parse_note, has_octave
 from . import voice
 
 W, H, FPS, SR = 1080, 1920, 30, 44100
@@ -159,11 +159,15 @@ def compile_spec(spec):
                 if g.get("items"):  # una frase que recorre varias casillas: se iluminan una tras otra
                     r = dict(say=g.get("say"), cap=g.get("cap", ""), item=g["items"][0], items=list(g["items"]))
                     r["keys_seq"] = [notes_midi(sc["items"][i]["notes"]) if sc["items"][i].get("notes")
-                                     else ([60 + NATURAL[sc["items"][i]["note"][0]] + {"#": 1, "b": -1}.get(sc["items"][i]["note"][1:], 0)]
+                                     else ([parse_note(sc["items"][i]["note"])[2]]
                                            if sc["items"][i].get("note") else Chord(sc["items"][i]["chord"]).midi if sc["items"][i].get("chord") else [])
                                      for i in g["items"]]
                     r["keys"] = sorted({m for ks in r["keys_seq"] for m in ks})
                     if r.get("say"): r["unders"] = [ks or None for ks in r["keys_seq"]]  # cada casilla suena al nombrarla
+                    if sc.get("acumular"):  # en la pizarra las notas se van sumando; suena solo la nueva
+                        acc_ = []
+                        for j, ks in enumerate(r["keys_seq"]):
+                            acc_ = acc_ + [m for m in ks if m not in acc_]; r["keys_seq"][j] = list(acc_)
                     segs.append(r); continue
                 r = dict(say=g.get("say"), cap=g.get("cap", ""), item=g.get("item", -1))
                 if g.get("play"): r["dur"] = g.get("dur", 1.5)
@@ -174,7 +178,7 @@ def compile_spec(spec):
                 elif r["item"] >= 0 and sc.get("acumular"):  # las notas se van sumando (1, 1+3, 1+3+5)
                     ks = []
                     for it in sc["items"][:r["item"] + 1]:
-                        if it.get("note"): ks.append(60 + NATURAL[it["note"][0]] + {"#": 1, "b": -1}.get(it["note"][1:], 0))
+                        if it.get("note"): ks.append(parse_note(it["note"])[2])
                     r["keys"] = ks
                 elif r["item"] >= 0 and sc["items"][r["item"]].get("notes"):
                     r["keys"] = notes_midi(sc["items"][r["item"]]["notes"])
@@ -184,7 +188,7 @@ def compile_spec(spec):
                     if it.get("chord"):
                         r["keys"] = Chord(it["chord"]).midi
                         if g.get("play"): r["sound"] = Chord(it["chord"]).midi
-                    elif it.get("note"): r["keys"] = [60 + NATURAL[it["note"][0]] + {"#": 1, "b": -1}.get(it["note"][1:], 0)]
+                    elif it.get("note"): r["keys"] = [parse_note(it["note"])[2]]
                 if r["say"] is None: del r["say"]
                 segs.append(r)
             ks = [k for g in segs for k in g.get("keys", [])]
@@ -227,8 +231,9 @@ def notes_midi(names):
     """["C", "E"] -> [60, 64]; cada nota sube por encima de la anterior (intervalos ascendentes)."""
     out = []
     for nn in names:
-        m = 60 + NATURAL[nn[0]] + {"#": 1, "b": -1}.get(nn[1:], 0)
-        while out and m <= out[-1]: m += 12  # (["C", "C"] = octava: 60, 72)
+        m = parse_note(nn)[2]
+        if not has_octave(nn):  # sin octava: cada nota sube por encima de la anterior
+            while out and m <= out[-1]: m += 12  # (["C", "C"] = octava: 60, 72)
         out.append(m)
     return out
 

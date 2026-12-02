@@ -1,4 +1,4 @@
-"""Renumera los guiones según el orden de lanzamiento y rehace el cierre «Próximamente: …» de cada uno.
+"""Renumera los guiones según el orden de lanzamiento y rehace el cierre «En otro minutito: …» de cada uno.
 Uso: python -m herramientas.encadenar slug1 slug2 ...   (los slugs del lanzamiento, en orden; el resto de
 episodios/ y los borradores siguen después, en su orden actual)."""
 import json, os, glob, sys
@@ -40,14 +40,13 @@ def main(orden):
     specs = [(os.path.dirname(f), slug(os.path.basename(f)[:-5]), json.load(open(f, encoding="utf-8"))) for f in seq]
     salida = []
     for i, (d, sl, s) in enumerate(specs):
-        # «Mañana» cuando el siguiente ya está en la cola de publicación (se publica uno por día);
-        # «Próximamente» cuando el siguiente todavía es un borrador
-        palabra = "Mañana" if i + 1 < len(specs) and os.path.dirname(seq[i + 1]) == "episodios" else "Próximamente"
+        # Cierre enfático y sin fecha: las series se alternan, así que el próximo de la serie no es el de mañana
+        palabra = "¡En otro minutito!"
         if i + 1 < len(specs):
             h, st, ct = ANUNCIO[specs[i + 1][1]]
-            say, cap = f"{palabra}: {st}. {B}", f"{palabra}: {ct}\nSeguí a @minutitomusical"
+            say, cap = f"En otro minutito: {st}. {B}", f"En otro minutito: {ct}\nSeguí a @minutitomusical"
         else:
-            h, say, cap = "Más armonía", f"{palabra}: más secretos de la armonía. {B}", f"{palabra}: más armonía\nSeguí a @minutitomusical"
+            h, say, cap = "Más armonía", f"En otro minutito: más secretos de la armonía. {B}", "En otro minutito: más armonía\nSeguí a @minutitomusical"
         s["scenes"][-1] = {"type": "cta", "sub": palabra, "headline": h, "segs": [{"say": say, "cap": cap}]}
         salida.append((os.path.join(d, f"{i + 1:02d}-{sl}.json"), s))
     for f in seq: os.remove(f)  # se borra recién cuando todo está listo en memoria

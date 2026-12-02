@@ -68,7 +68,8 @@ def _chatterbox():
 LETRAS_FIX = []  # "la letra ge" se lee bien en contexto; "Je" sonaba a "ye"
 
 # palabras que la voz pronuncia mal tal como se escriben: se le pasan escritas de otra forma
-VOZ_REEMPLAZOS = [(r"\bbarra\b", "barrrra"), (r"\bBarra\b", "Barrrra"),
+# Regla general: toda «rr» se escribe con tres para que la voz la marque bien (barra → barrra, no «barba»)
+VOZ_REEMPLAZOS = [(r"(?<![rR])([rR])r(?!r)", r"\1rr"),
                   (r"\bbaja\b", "bája"), (r"\bBaja\b", "Bája")]  # «bája», no «bajá»
 
 def to_text(text):
@@ -78,7 +79,8 @@ def to_text(text):
     return t
 
 # El eslogan se repite en todos los vídeos: va con más energía y se elige la toma más expresiva
-SLOGAN_RE = re.compile(r"te lo explico en un minutito", re.I)
+# Frases que van con más energía: el eslogan del arranque y el «¡en otro minutito!» del cierre
+SLOGAN_RE = re.compile(r"te lo explico en un minutito|en otro minutito", re.I)
 SLOGAN_EXAG = float(os.environ.get("VOICE_SLOGAN_EXAG", "1.4"))
 
 def expresividad(y, sr):

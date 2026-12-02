@@ -6,6 +6,17 @@ import re
 
 LETTERS = "CDEFGAB"
 NATURAL = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
+
+
+def parse_note(s):
+    """"E" -> ("E", 0, 64); "Bb3" -> ("B", -1, 58); "C#5" -> ("C", 1, 73). Sin número de octava = octava 4."""
+    m = re.match(r"^([A-G])([#b]?)(-?\d)?$", s.strip())
+    if not m: raise ValueError(f"Nota no reconocida: {s}")
+    acc = {"#": 1, "b": -1}.get(m.group(2), 0); octv = int(m.group(3)) if m.group(3) else 4
+    return m.group(1), acc, 12 * (octv + 1) + NATURAL[m.group(1)] + acc
+
+
+def has_octave(s): return bool(re.search(r"\d$", s.strip()))
 ES = {"C": "Do", "D": "Re", "E": "Mi", "F": "Fa", "G": "Sol", "A": "La", "B": "Si"}
 ACC_SYM = {-2: "𝄫", -1: "♭", 0: "", 1: "♯", 2: "𝄪"}
 ACC_WORD = {-2: " doble bemol", -1: " bemol", 0: "", 1: " sostenido", 2: " doble sostenido"}
