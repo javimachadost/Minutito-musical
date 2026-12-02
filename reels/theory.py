@@ -127,6 +127,14 @@ class Chord:
     def all_notes(self):
         return ([self.bass] if self.bass else []) + self.notes
 
+    def octavas(self, k):
+        """Mueve todo el acorde k octavas (para que suene donde se toca de verdad)."""
+        if not k: return self
+        self.notes = [Note(n.letter, n.acc, n.midi + 12 * k) for n in self.notes]
+        if self.bass: self.bass = Note(self.bass.letter, self.bass.acc, self.bass.midi + 12 * k)
+        self.root = self.notes[0]
+        return self
+
     def con_octava(self):
         """Suma la fundamental una octava arriba (power chords en la guitarra: Do, Sol y Do)."""
         r = self.root; self.notes = self.notes + [Note(r.letter, r.acc, r.midi + 12)]
@@ -191,3 +199,49 @@ BRACE_RE = re.compile(r"\{([^{}]+)\}")
 def expand_say(text):
     """Sustituye cada {cifrado} del texto hablado por su nombre en español."""
     return BRACE_RE.sub(lambda m: spoken_name(m.group(1).strip()), text)
+
+
+# ---------------- congruencia piano / guitarra / pentagrama ----------------
+# Toda nota es una altura real (MIDI, con octava: C4 = Do central = 60). El piano la muestra tal cual suena.
+# La guitarra y el bajo se ESCRIBEN una octava más arriba de lo que suenan (clave de sol / de fa «octavada»):
+# el Do de la 5ª cuerda, traste 3, suena C3 y se escribe en el Do central (C4, línea adicional abajo).
+# Cuerdas numeradas como se dice en castellano: 1 = la más aguda.
+AFINACIONES = {"guitarra": [64, 59, 55, 50, 45, 40], "bajo": [43, 38, 33, 28]}
+ESCRITURA = {"guitarra": 12, "bajo": 12}
+
+def instrumento_de(sc):
+    """'guitarra' o 'bajo' si la escena los muestra; None si no."""
+    vis = sc.get("visual") or []
+    if isinstance(vis, str): vis = [vis]
+    return next((v for v in vis if v in AFINACIONES), None)
+
+def escrito(n, instrumento):
+    """La nota como se escribe en el pentagrama para ese instrumento (guitarra/bajo: una octava arriba)."""
+    k = ESCRITURA.get(instrumento or "", 0)
+    return n if not k else Note(n.letter, n.acc, n.midi + k)
+
+def posiciones(midi, instrumento, trastes=15, cuerda=None, forma=None):
+    """Dónde se toca esa altura exacta: lista de (cuerda, traste), cuerda 1 = la más aguda."""
+    out = []
+    for i, al_aire in enumerate(AFINACIONES[instrumento]):
+        c = i + 1; f = midi - al_aire
+        if not 0 <= f <= trastes: continue
+        if cuerda is not None and c != cuerda: continue
+        if forma and not (forma["cuerda"] - 2 <= c <= forma["cuerda"] and forma["traste"] <= f <= forma["traste"] + 2): continue
+        out.append((c, f))
+    return out
+
+def nombre_midi(m):
+    return ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"][m % 12] + str(m // 12 - 1)
+
+def verificar_congruencia(midis, instrumento, trastes=15, cuerda=None, forma=None, donde=""):
+    """Cada altura que suena tiene que poder tocarse donde se la dibuja; si no, error (nada de «la misma nota en
+    otra octava»). Devuelve la lista de errores."""
+    errs = []
+    if not instrumento: return errs
+    for m in sorted(set(midis)):
+        if not posiciones(m, instrumento, trastes, cuerda, forma):
+            lugar = (f"en la forma de la cuerda {forma['cuerda']}, traste {forma['traste']}" if forma else
+                     f"en la cuerda {cuerda}" if cuerda else f"en los primeros {trastes} trastes")
+            errs.append(f"{donde}: {nombre_midi(m)} no se puede tocar en la {instrumento} {lugar}.")
+    return errs

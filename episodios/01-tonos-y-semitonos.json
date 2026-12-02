@@ -126,30 +126,30 @@
         "pentagrama",
         "guitarra"
       ],
-      "cuerda": 4,
+      "cuerda": 5,
       "items": [
         {
           "top": "Do→Do♯",
           "bottom": "1 traste",
           "notes": [
-            "C",
-            "C#"
+            "C3",
+            "C#3"
           ]
         },
         {
           "top": "Do→Re",
           "bottom": "2 trastes",
           "notes": [
-            "C",
-            "D"
+            "C3",
+            "D3"
           ]
         },
         {
           "top": "Mi→Fa",
           "bottom": "1 traste",
           "notes": [
-            "E",
-            "F"
+            "E3",
+            "F3"
           ]
         }
       ],

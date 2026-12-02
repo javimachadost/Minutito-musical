@@ -92,36 +92,36 @@
         "pentagrama",
         "guitarra"
       ],
-      "cuerda": 4,
+      "cuerda": 5,
       "items": [
         {
           "top": "Do",
           "bottom": "traste 3",
           "notes": [
-            "C"
+            "C3"
           ]
         },
         {
           "top": "Do♯",
           "bottom": "traste 4",
           "notes": [
-            "C",
-            "C#"
+            "C3",
+            "C#3"
           ]
         },
         {
           "top": "Re",
           "bottom": "traste 5",
           "notes": [
-            "D"
+            "D3"
           ]
         },
         {
           "top": "Re♭",
           "bottom": "traste 4",
           "notes": [
-            "Db",
-            "D"
+            "Db3",
+            "D3"
           ]
         }
       ],

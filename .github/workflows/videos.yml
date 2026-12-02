@@ -62,6 +62,9 @@ jobs:
           path: ~/.cache/huggingface
           key: voz-b-y-whisper-v2
 
+      - name: Verificar notas (piano, guitarra y pentagrama coinciden)
+        run: python herramientas/verificar_notas.py
+
       - name: Generar vídeo
         id: g
         run: |

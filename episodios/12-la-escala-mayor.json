@@ -107,7 +107,8 @@
           "dur": 0.5,
           "cap": "Así suena"
         }
-      ]
+      ],
+      "teclado_completo": true
     },
     {
       "type": "grid",
@@ -249,14 +250,15 @@
           "play": true,
           "dur": 1.0
         }
-      ]
+      ],
+      "teclado_completo": true
     },
     {
       "type": "grid",
       "visual": [
         "guitarra"
       ],
-      "cuerda": 1,
+      "cuerda": 2,
       "trastes": 14,
       "trastes_exactos": true,
       "timbre": "guitarra_clasica",

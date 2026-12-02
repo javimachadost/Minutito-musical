@@ -7,7 +7,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import soundfile as sf
 
-from .theory import Chord, diff_notes, NATURAL, ES, expand_say, parse_note, has_octave
+from .theory import Chord, diff_notes, NATURAL, ES, expand_say, parse_note, has_octave, \
+    AFINACIONES, instrumento_de, verificar_congruencia, nombre_midi
 from . import voice
 
 W, H, FPS, SR = 1080, 1920, 30, 44100
@@ -116,6 +117,13 @@ def compile_spec(spec):
         if t == "chord":
             ch = Chord(sc["symbol"]); cmp_ = Chord(sc["compare_to"]) if sc.get("compare_to") else None
             if sc.get("octava"): ch.con_octava()  # la fundamental repetida arriba, como se toca en la guitarra
+            inst = instrumento_de(sc)
+            if inst and sc.get("forma"):  # el acorde suena a la altura de la forma: la raíz en esa cuerda y traste
+                raiz = AFINACIONES[inst][sc["forma"]["cuerda"] - 1] + sc["forma"]["traste"]
+                if (raiz - ch.root.midi) % 12:
+                    raise ValueError(f"{sc['symbol']}: en la cuerda {sc['forma']['cuerda']}, traste {sc['forma']['traste']} "
+                                     f"está {nombre_midi(raiz)}, no la raíz del acorde.")
+                ch.octavas((raiz - ch.root.midi) // 12)
             out["chord"] = ch
             for g in sc["segs"]:
                 r = {}
@@ -234,6 +242,18 @@ def compile_spec(spec):
             r.setdefault("keys", []); r.setdefault("diff", [])
         out["segs"] = segs
         scenes.append(out)
+    errs = []
+    for k, out in enumerate(scenes):
+        inst = instrumento_de(out)
+        if not inst: continue
+        midis = set()
+        for g in out["segs"]:
+            for key in ("keys", "sound"): midis |= set(g.get(key) or [])
+            for ks in g.get("keys_seq") or []: midis |= set(ks)
+            midis -= set(g.get("diff") or []) if out["type"] == "grid" else set()
+        errs += verificar_congruencia(midis, inst, out.get("trastes", 15), out.get("cuerda") if out["type"] == "grid" else None,
+                                      out.get("forma"), donde=f"escena {k + 1}")
+    if errs: raise ValueError("Notas que no coinciden entre guitarra y pentagrama/piano:\n" + "\n".join(errs))
     return scenes
 
 def sonido_fila(row):
@@ -442,8 +462,8 @@ def build(spec, out_path, workdir, preview_times=None):
                 c = clips[(si, gi)]; o = int((st + 0.08) * SR); aud[o:o + len(c)] += c
             if g.get("sound"):
                 if g.get("timbre") == "guitarra_distorsion":  # power chords: guitarra eléctrica con distorsión
-                    from . import sonido
-                    c = sonido.guitarra_distorsion([m - 12 for m in g["sound"]], max(1.2, du + 0.3))
+                    from . import sonido  # suena la altura real de la forma (ya no se baja una octava a mano)
+                    c = sonido.guitarra_distorsion(list(g["sound"]), max(1.2, du + 0.3))
                 elif g.get("timbre") == "guitarra_clasica":  # guitarra criolla, nota por nota
                     from . import sonido
                     c = sonido.guitarra_clasica(list(g["sound"]), paso=0.42)

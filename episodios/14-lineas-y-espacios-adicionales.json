@@ -72,7 +72,8 @@
             2
           ]
         }
-      ]
+      ],
+      "teclado_completo": true
     },
     {
       "type": "grid",
@@ -90,7 +91,8 @@
           "cap": "El Do central",
           "item": 0
         }
-      ]
+      ],
+      "teclado_completo": true
     },
     {
       "type": "grid",
@@ -172,7 +174,8 @@
             4
           ]
         }
-      ]
+      ],
+      "teclado_completo": true
     },
     {
       "type": "summary",

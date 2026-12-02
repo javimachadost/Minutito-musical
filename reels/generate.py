@@ -148,6 +148,11 @@ def validate(spec):
     last = sc[-1]["segs"][-1] if sc and sc[-1].get("segs") else {}
     if "Minutito Musical" not in last.get("say", ""): errs.append("El cierre (cta) debe terminar con «¡Seguí a Minutito Musical para no perdértelo!».")
     if not 85 <= words <= 185: errs.append(f"El texto hablado tiene {words} palabras (contando acordes y notas); debe tener 90–180 para no pasarse del minuto.")
+    try:  # la misma nota tiene que estar en el mismo lugar en piano, guitarra y pentagrama
+        from .render import compile_spec
+        compile_spec(spec)
+    except ValueError as e:
+        errs.append(str(e))
     return errs
 
 def generate(topic, next_topic, ep_id, label="Música", max_tries=3):
