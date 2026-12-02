@@ -277,7 +277,7 @@ BASE_CLAVE = {"sol": 2 + 7 * 4, "fa": 4 + 7 * 2, "do": 3 + 7 * 3}  # Mi4 · Sol2
 ARM_SOST = [("F", 5), ("C", 5), ("G", 5), ("D", 5), ("A", 4), ("E", 5), ("B", 4)]
 ARM_BEM = [("B", 4), ("E", 5), ("A", 4), ("D", 5), ("G", 4), ("C", 5), ("F", 4)]
 
-def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False, clave="sol", fija=False, armadura=0):
+def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False, clave="sol", fija=False, armadura=0, sonando=None):
     """Pentagrama en clave de sol con el acorde en redondas. notes: lista de Note (letra, alteración, midi).
     melodico=True: las notas van una al lado de la otra (intervalos), no apiladas, para que no se tapen."""
     x0, y0, x1, y1 = box; g = min(42, (y1 - y0) / 8.2)
@@ -343,7 +343,8 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False,
             shift = (prev_step is not None and step - prev_step == 1 and not shift)
             x = cx + (g * 1.5 if shift else 0)
         prev_step = step
-        col = dcol if n.midi in diff else AMARILLA
+        # sonando: todas las notas quedan escritas en tiza y la que suena se pinta de color
+        col = (dcol if n.midi in sonando else TIZA) if sonando is not None else (dcol if n.midi in diff else AMARILLA)
         for ls in range(-2, rel - 1, -2) if rel <= -2 else []:  # líneas adicionales abajo
             yy = bottom - ls * g / 2; line(d, (x - g * 1.1, yy), (x + g * 1.1, yy), TIZA, 5, seed + 50 + ls, al)
         for ls in range(10, rel + 1, 2) if rel >= 10 else []:  # arriba
@@ -359,7 +360,7 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False,
 AFINACIONES = {"guitarra": [64, 59, 55, 50, 45, 40], "bajo": [43, 38, 33, 28]}
 
 def fretboard(layer, d, box, chord_midis, root_pc, a, diff, dcol, t_scene, seed=31, frets=12, instrumento="guitarra",
-              cuerda=None, leyenda=True, forma=None):
+              cuerda=None, leyenda=True, forma=None, exacto=False, sonando=None):
     STRINGS = AFINACIONES[instrumento]; ns = len(STRINGS) - 1
     x0, y0, x1, y1 = box; fw = (x1 - x0) / (frets + 0.6); sg = (y1 - y0 - 40) / 5 * (1.25 if ns < 5 else 1)
     nut = x0 + fw * 0.6; draw_p = ease(t_scene / 0.6)
@@ -368,7 +369,7 @@ def fretboard(layer, d, box, chord_midis, root_pc, a, diff, dcol, t_scene, seed=
     line(d, (nut, y0 - 6), (nut, y0 + ns * sg + 6), TIZA, 8, seed + 20, draw_p)
     for f in range(1, frets + 1):
         x = nut + f * fw; line(d, (x, y0), (x, y0 + ns * sg), GRIS, 4, seed + 30 + f, ease((t_scene - 0.02 * f) / 0.5))
-    for f in (3, 5, 7, 9, 12):
+    for f in [f_ for f_ in (3, 5, 7, 9, 12, 15) if f_ <= frets]:
         write(layer, str(f), HAND, 30, GRIS, nut + (f - 0.5) * fw, y0 + ns * sg + 40, alpha=int(255 * draw_p))
     pcs = {m % 12: m for m in chord_midis}
     for si, open_ in enumerate(STRINGS):
@@ -378,10 +379,14 @@ def fretboard(layer, d, box, chord_midis, root_pc, a, diff, dcol, t_scene, seed=
             if forma and not (forma["traste"] <= f <= forma["traste"] + 2): continue
             pc = (open_ + f) % 12
             if pc not in pcs: continue
-            al = a.get(pcs[pc], 0)
+            if exacto and open_ + f not in chord_midis: continue  # cada nota en su traste real (no todas las octavas)
+            al = a.get(pcs[pc], 0) if not exacto else a.get(open_ + f, 0)
             if al < 0.02: continue
             x = nut - fw * 0.3 if f == 0 else nut + (f - 0.5) * fw; y = y0 + si * sg
-            col = dcol if pcs[pc] in diff else (AMARILLA if pc == root_pc else TIZA)
+            if sonando is not None:  # en tiza mientras se explica; en amarillo cuando suena
+                col = dcol if pcs[pc] in diff else (AMARILLA if (open_ + f if exacto else pcs[pc]) in sonando else TIZA)
+            else:
+                col = dcol if pcs[pc] in diff else (AMARILLA if pc == root_pc else TIZA)
             r = min(22, sg * 0.46)
             d.ellipse((x - r, y - r, x + r, y + r), fill=col + (int(235 * al),))
     leg_y = y0 + ns * sg + 88
@@ -499,20 +504,25 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
         for v, box in zip(visual, _regions(len(visual))):
             if v == "pentagrama":
                 vistas = {}
+                completo = bool(sc.get("pentagrama_completo"))  # todas las notas escritas desde el principio
                 for n in notes:  # una sola vez cada nota
-                    if n.midi in a: vistas.setdefault(n.midi, n)
+                    if n.midi in a or completo: vistas.setdefault(n.midi, n)
+                if completo: vistas = dict(sorted(vistas.items()))
                 # notas que suenan una tras otra ("melodico"): una al lado de la otra. Notas que suenan juntas (acorde): apiladas
-                staff(layer, d, box, list(vistas.values()), a, [], CELESTE, scene_t, melodico=bool(sc.get("melodico")),
+                staff(layer, d, box, list(vistas.values()),
+                      {m: ease((scene_t - 0.6) / 0.5) for m in vistas} if completo else a, [], AMARILLA if completo else CELESTE, scene_t, melodico=bool(sc.get("melodico")),
                       clave=sc.get("clave", "sol"), fija=bool(sc.get("octava_fija")) or sc.get("clave", "sol") != "sol"
                            or any(has_octave(it.get("note", "")) for it in sc.get("items", [])),
-                      armadura=sc.get("armadura", 0))
+                      armadura=sc.get("armadura", 0), sonando=[m for m, v_ in a.items() if v_ > 0.5] if completo else None)
             elif v == "teclado":
                 nombres = {}
                 for n in notes: nombres.setdefault(n.midi, n.es)  # la tecla se llama como en la casilla (Re♭, no Do♯)
-                keyboard(layer, d, sc["range"], box, a, [], CELESTE, nombres, scene_t)
+                keyboard(layer, d, sc["range"], box, a, g.get("diff", []), CELESTE, nombres, scene_t)
             elif v in AFINACIONES:
-                fretboard(layer, d, box, list(a), (min(a) % 12) if a else 0, a, [], CELESTE, scene_t,
-                          instrumento=v, cuerda=sc.get("cuerda"), leyenda=False)
+                fretboard(layer, d, box, list(a), (min(a) % 12) if a else 0, a, g.get("diff", []), CELESTE, scene_t,
+                          instrumento=v, cuerda=sc.get("cuerda"), leyenda=False, frets=sc.get("trastes", 12),
+                          exacto=bool(sc.get("trastes_exactos")),
+                          sonando=g.get("sonando", []) if sc.get("amarillo_al_sonar") else None)
     elif t == "ritmo":
         from . import ritmo
         comp = sc.get("compas", "4/4"); tempo = sc.get("tempo", 80)

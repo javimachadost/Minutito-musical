@@ -1,0 +1,511 @@
+{
+  "id": "la-escala-mayor",
+  "topic": "La escala mayor",
+  "label": "Escalas",
+  "ig_caption": "La escala mayor y su receta 🎹\n\n• Siete notas: en Do mayor, Do Re Mi Fa Sol La Si (y vuelve el Do)\n• Do–Re tono · Re–Mi tono · Mi–Fa semitono\n• Fa–Sol tono · Sol–La tono · La–Si tono · Si–Do semitono\n• Receta: T T St T T T St\n\nGuardalo: con esta receta armás cualquier escala mayor.",
+  "hashtags": [
+    "teoriamusical",
+    "escalas",
+    "escalamayor",
+    "piano",
+    "guitarra",
+    "aprendemusica",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "T T St T T T St"
+      ],
+      "headline": "La escala mayor",
+      "simbolos_texto": true,
+      "segs": [
+        {
+          "say": "¿Sabés cómo se arma la escala mayor?",
+          "cap": "¿Cómo se arma?"
+        },
+        {
+          "say": "¡Te lo explico en un minutito!",
+          "cap": "¡Te lo explico en un minutito!"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "melodico": true,
+      "pentagrama_completo": true,
+      "items": [
+        {
+          "top": "Do",
+          "bottom": "",
+          "note": "C4"
+        },
+        {
+          "top": "Re",
+          "bottom": "",
+          "note": "D4"
+        },
+        {
+          "top": "Mi",
+          "bottom": "",
+          "note": "E4"
+        },
+        {
+          "top": "Fa",
+          "bottom": "",
+          "note": "F4"
+        },
+        {
+          "top": "Sol",
+          "bottom": "",
+          "note": "G4"
+        },
+        {
+          "top": "La",
+          "bottom": "",
+          "note": "A4"
+        },
+        {
+          "top": "Si",
+          "bottom": "",
+          "note": "B4"
+        },
+        {
+          "top": "Do",
+          "bottom": "",
+          "note": "C5"
+        }
+      ],
+      "segs": [
+        {
+          "say": "La escala mayor tiene siete notas.",
+          "cap": "7 notas",
+          "item": -1
+        },
+        {
+          "say": "En [Do] mayor son: [Do], [Re], [Mi], [Fa], [Sol], [La] y [Si].",
+          "cap": "Do Re Mi Fa Sol La Si",
+          "item": -1
+        },
+        {
+          "say": "Y después vuelve a empezar en [Do].",
+          "cap": "Y vuelve el Do",
+          "item": -1
+        },
+        {
+          "play_items": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "dur": 0.5,
+          "cap": "Así suena"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "melodico": true,
+      "items": [
+        {
+          "top": "T",
+          "bottom": "Do–Re",
+          "notes": [
+            "C",
+            "D"
+          ],
+          "medio": "C#"
+        },
+        {
+          "top": "T",
+          "bottom": "Re–Mi",
+          "notes": [
+            "D",
+            "E"
+          ]
+        },
+        {
+          "top": "St",
+          "bottom": "Mi–Fa",
+          "notes": [
+            "E",
+            "F"
+          ]
+        },
+        {
+          "top": "T",
+          "bottom": "Fa–Sol",
+          "notes": [
+            "F",
+            "G"
+          ]
+        },
+        {
+          "top": "T",
+          "bottom": "Sol–La",
+          "notes": [
+            "G",
+            "A"
+          ]
+        },
+        {
+          "top": "T",
+          "bottom": "La–Si",
+          "notes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "top": "St",
+          "bottom": "Si–Do",
+          "notes": [
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "segs": [
+        {
+          "say": "Las distancias son: entre [Do] y [Re], un tono. En el piano, en el medio hay una tecla negra.",
+          "cap": "Do → Re: 1 tono (tecla negra en el medio)",
+          "item": 0,
+          "mudo": true
+        },
+        {
+          "item": 0,
+          "play": true,
+          "dur": 1.0
+        },
+        {
+          "say": "Entre [Re] y [Mi], un tono.",
+          "cap": "Re → Mi: 1 tono",
+          "item": 1,
+          "mudo": true
+        },
+        {
+          "item": 1,
+          "play": true,
+          "dur": 1.0
+        },
+        {
+          "say": "Entre [Mi] y [Fa], medio tono. Fijate: en el medio no hay ninguna tecla.",
+          "cap": "Mi → Fa: ½ tono (sin tecla en el medio)",
+          "item": 2,
+          "mudo": true
+        },
+        {
+          "item": 2,
+          "play": true,
+          "dur": 1.0
+        },
+        {
+          "say": "Entre [Fa] y [Sol], un tono.",
+          "cap": "Fa → Sol: 1 tono",
+          "item": 3,
+          "mudo": true
+        },
+        {
+          "item": 3,
+          "play": true,
+          "dur": 1.0
+        },
+        {
+          "say": "Entre [Sol] y [La], un tono.",
+          "cap": "Sol → La: 1 tono",
+          "item": 4,
+          "mudo": true
+        },
+        {
+          "item": 4,
+          "play": true,
+          "dur": 1.0
+        },
+        {
+          "say": "Entre [La] y [Si], un tono.",
+          "cap": "La → Si: 1 tono",
+          "item": 5,
+          "mudo": true
+        },
+        {
+          "item": 5,
+          "play": true,
+          "dur": 1.0
+        },
+        {
+          "say": "Entre [Si] y [Do], medio tono. Tampoco hay tecla en el medio.",
+          "cap": "Si → Do: ½ tono (sin tecla en el medio)",
+          "item": 6,
+          "mudo": true
+        },
+        {
+          "item": 6,
+          "play": true,
+          "dur": 1.0
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "visual": [
+        "guitarra"
+      ],
+      "cuerda": 1,
+      "trastes": 14,
+      "trastes_exactos": true,
+      "timbre": "guitarra_clasica",
+      "melodico": true,
+      "items": [
+        {
+          "top": "T",
+          "bottom": "2 trastes",
+          "notes": [
+            "C4",
+            "D4"
+          ],
+          "medio": "C#"
+        },
+        {
+          "top": "T",
+          "bottom": "2 trastes",
+          "notes": [
+            "D4",
+            "E4"
+          ]
+        },
+        {
+          "top": "St",
+          "bottom": "1 traste",
+          "notes": [
+            "E4",
+            "F4"
+          ]
+        },
+        {
+          "top": "T",
+          "bottom": "2 trastes",
+          "notes": [
+            "F4",
+            "G4"
+          ]
+        },
+        {
+          "top": "T",
+          "bottom": "2 trastes",
+          "notes": [
+            "G4",
+            "A4"
+          ]
+        },
+        {
+          "top": "T",
+          "bottom": "2 trastes",
+          "notes": [
+            "A4",
+            "B4"
+          ]
+        },
+        {
+          "top": "St",
+          "bottom": "1 traste",
+          "notes": [
+            "B4",
+            "C5"
+          ]
+        }
+      ],
+      "segs": [
+        {
+          "say": "En la guitarra es igual. Lo vemos en la segunda cuerda.",
+          "cap": "Guitarra: segunda cuerda",
+          "item": -1
+        },
+        {
+          "say": "Entre [Do] y [Re], un tono: dos trastes. En el medio queda un traste.",
+          "cap": "Do → Re: 2 trastes (uno en el medio)",
+          "item": 0,
+          "mudo": true
+        },
+        {
+          "item": 0,
+          "play": true,
+          "dur": 1.0
+        },
+        {
+          "say": "Entre [Re] y [Mi], un tono: dos trastes.",
+          "cap": "Re → Mi: 2 trastes",
+          "item": 1,
+          "mudo": true
+        },
+        {
+          "item": 1,
+          "play": true,
+          "dur": 1.0
+        },
+        {
+          "say": "Entre [Mi] y [Fa], medio tono: un traste. No hay ningún traste en el medio.",
+          "cap": "Mi → Fa: 1 traste (nada en el medio)",
+          "item": 2,
+          "mudo": true
+        },
+        {
+          "item": 2,
+          "play": true,
+          "dur": 1.0
+        },
+        {
+          "say": "Entre [Fa] y [Sol], un tono: dos trastes.",
+          "cap": "Fa → Sol: 2 trastes",
+          "item": 3,
+          "mudo": true
+        },
+        {
+          "item": 3,
+          "play": true,
+          "dur": 1.0
+        },
+        {
+          "say": "Entre [Sol] y [La], un tono: dos trastes.",
+          "cap": "Sol → La: 2 trastes",
+          "item": 4,
+          "mudo": true
+        },
+        {
+          "item": 4,
+          "play": true,
+          "dur": 1.0
+        },
+        {
+          "say": "Entre [La] y [Si], un tono: dos trastes.",
+          "cap": "La → Si: 2 trastes",
+          "item": 5,
+          "mudo": true
+        },
+        {
+          "item": 5,
+          "play": true,
+          "dur": 1.0
+        },
+        {
+          "say": "Entre [Si] y [Do], medio tono: un traste. Tampoco hay traste en el medio.",
+          "cap": "Si → Do: 1 traste (nada en el medio)",
+          "item": 6,
+          "mudo": true
+        },
+        {
+          "item": 6,
+          "play": true,
+          "dur": 1.0
+        }
+      ],
+      "amarillo_al_sonar": true
+    },
+    {
+      "type": "summary",
+      "melodico": true,
+      "rows": [
+        {
+          "symbol": "T",
+          "text": "Do → Re",
+          "notes": [
+            "C"
+          ],
+          "texto": true
+        },
+        {
+          "symbol": "T",
+          "text": "Re → Mi",
+          "notes": [
+            "D"
+          ],
+          "texto": true
+        },
+        {
+          "symbol": "St",
+          "text": "Mi → Fa",
+          "notes": [
+            "E"
+          ],
+          "texto": true
+        },
+        {
+          "symbol": "T",
+          "text": "Fa → Sol",
+          "notes": [
+            "F"
+          ],
+          "texto": true
+        },
+        {
+          "symbol": "T",
+          "text": "Sol → La",
+          "notes": [
+            "G"
+          ],
+          "texto": true
+        },
+        {
+          "symbol": "T",
+          "text": "La → Si",
+          "notes": [
+            "A"
+          ],
+          "texto": true
+        },
+        {
+          "symbol": "St",
+          "text": "Si → Do",
+          "notes": [
+            "B"
+          ],
+          "texto": true
+        }
+      ],
+      "segs": [
+        {
+          "say": "En resumen, la receta es:",
+          "cap": "Resumen",
+          "row": -1
+        },
+        {
+          "say": "tono, tono, semitono, tono, tono, tono, semitono.",
+          "cap": "T · T · St · T · T · T · St",
+          "rows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "say": "Y vuelve el [Do]: esa es la receta de la escala mayor.",
+          "cap": "La receta de la escala mayor",
+          "row": -1,
+          "notes": [
+            "C5"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "¡En otro minutito!",
+      "headline": "Desde cualquier nota",
+      "segs": [
+        {
+          "say": "En otro minutito: cómo armar la escala mayor desde cualquier nota. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "En otro minutito: desde cualquier nota\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

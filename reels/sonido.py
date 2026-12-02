@@ -190,11 +190,11 @@ def _pluck(m, d, seed=0):
 
 SF2 = [__import__("os").environ.get("GUITARRA_SF2", ""), "/usr/share/sounds/sf2/FluidR3_GM.sf2"]
 
-def _fluid(prog, notas, d, det=0, retraso=0.0):
+def _fluid(prog, notas, d, det=0, retraso=0.0, banco=None):
     """Toca notas con un banco de sonidos grabados (FluidR3, licencia MIT) usando fluidsynth."""
     import os, shutil, subprocess, tempfile, soundfile as sf
     import mido
-    sf2 = next((s for s in SF2 if s and os.path.exists(s)), None)
+    sf2 = banco if banco and os.path.exists(banco) else next((s for s in SF2 if s and os.path.exists(s)), None)
     if not sf2 or not shutil.which("fluidsynth"): return None
     with tempfile.TemporaryDirectory() as tmp:
         mid = mido.MidiFile(ticks_per_beat=480); tr = mido.MidiTrack(); mid.tracks.append(tr)
@@ -232,6 +232,16 @@ def _amp_marshall(y):
     y = sosfilt(butter(4, 5200, "lowpass", fs=SR, output="sos"), y)
     y = _peq(_peq(y, 2400, 3, 1.5), 120, 2, 0.8)
     return y
+
+def guitarra_clasica(ms, paso=0.45, vel=0.5):
+    """Guitarra criolla (nylon) grabada, nota por nota (banco TimGM6mb, elegido por Javi). Respaldo: cuerda sintetizada."""
+    y = _fluid(24, [ms[0]], 1.6, banco="/usr/share/sounds/sf2/TimGM6mb.sf2")
+    out = np.zeros(int((paso * len(ms) + 1.8) * SR), np.float32)
+    for i, m in enumerate(ms):
+        s = _fluid(24, [m], 1.4, banco="/usr/share/sounds/sf2/TimGM6mb.sf2")
+        if s is None: s = _pluck(m, 1.4, i)
+        o = int(i * paso * SR); n = min(len(s), len(out) - o); out[o:o + n] += s[:n]
+    return (out / (np.max(np.abs(out)) + 1e-9) * vel).astype(np.float32)
 
 def guitarra_distorsion(ms, d=1.8, vel=0.5):
     """Power chord en guitarra eléctrica: guitarra limpia grabada (dos tomas) por un amplificador valvular estilo

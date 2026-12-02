@@ -152,7 +152,8 @@ def compile_spec(spec):
             for g in sc["segs"]:
                 if g.get("play_items") is not None:
                     for k, it in enumerate(g["play_items"]):
-                        expanded.append(dict(item=it, play=True, dur=g.get("dur", 1.1), cap=g.get("cap", "") if k == 0 else ""))
+                        cap_ = g["caps"][k] if g.get("caps") else (g.get("cap", "") if k == 0 else "")
+                        expanded.append(dict(item=it, play=True, dur=g.get("dur", 1.1), cap=cap_))
                 else:
                     expanded.append(g)
             for g in expanded:
@@ -173,8 +174,16 @@ def compile_spec(spec):
                 if g.get("play"): r["dur"] = g.get("dur", 1.5)
                 if r["item"] >= 0 and sc["items"][r["item"]].get("notes"):  # casilla con sus notas (intervalos)
                     r["keys"] = notes_midi(sc["items"][r["item"]]["notes"])
-                    if g.get("play"): r["sound"] = r["keys"]
-                    elif r.get("say"): r["under"] = r["keys"]  # suena suave mientras se nombra
+                    if g.get("play"):
+                        r["sound"] = list(r["keys"])
+                        if sc.get("timbre"): r["timbre"] = sc["timbre"]
+                    elif r.get("say") and not g.get("mudo"): r["under"] = r["keys"]  # suena suave mientras se nombra
+                    medio = sc["items"][r["item"]].get("medio")  # tecla negra entre las dos notas: se marca de otro color
+                    if g.get("play"): r["sonando"] = list(r["keys"])  # las notas que suenan se pintan de amarillo
+                    if medio and not g.get("play"):  # solo mientras se la menciona
+                        mm = parse_note(medio)[2]
+                        while mm < min(r["keys"]): mm += 12
+                        r["keys"] = sorted(r["keys"] + [mm]); r["diff"] = [mm]
                 elif r["item"] >= 0 and sc.get("acumular"):  # las notas se van sumando (1, 1+3, 1+3+5)
                     ks = []
                     for it in sc["items"][:r["item"] + 1]:
@@ -188,7 +197,11 @@ def compile_spec(spec):
                     if it.get("chord"):
                         r["keys"] = Chord(it["chord"]).midi
                         if g.get("play"): r["sound"] = Chord(it["chord"]).midi
-                    elif it.get("note"): r["keys"] = [parse_note(it["note"])[2]]
+                    elif it.get("note"):
+                        r["keys"] = [parse_note(it["note"])[2]]
+                        if g.get("play"):
+                            r["sound"] = r["keys"]
+                            if sc.get("timbre"): r["timbre"] = sc["timbre"]
                 if r["say"] is None: del r["say"]
                 segs.append(r)
             ks = [k for g in segs for k in g.get("keys", [])]
@@ -209,6 +222,7 @@ def compile_spec(spec):
                     r["rows"] = list(g["rows"]); r["row"] = r["rows"][0]
                     r["unders"] = [sonido_fila(sc["rows"][i]) for i in r["rows"]]
                 elif r["row"] >= 0: r["under"] = sonido_fila(sc["rows"][r["row"]])
+                if g.get("notes"): r["under"] = notes_midi(g["notes"])  # p. ej. el Do que cierra la escala
                 segs.append(r)
         else:  # hook, cta
             for g in sc["segs"]:
@@ -427,6 +441,14 @@ def build(spec, out_path, workdir, preview_times=None):
                 if g.get("timbre") == "guitarra_distorsion":  # power chords: guitarra eléctrica con distorsión
                     from . import sonido
                     c = sonido.guitarra_distorsion([m - 12 for m in g["sound"]], max(1.2, du + 0.3))
+                elif g.get("timbre") == "guitarra_clasica":  # guitarra criolla, nota por nota
+                    from . import sonido
+                    c = sonido.guitarra_clasica(list(g["sound"]), paso=0.42)
+                elif g.get("timbre") == "guitarra_notas":  # la misma guitarra, nota por nota (escalas en una cuerda)
+                    from . import sonido
+                    paso = 0.55; c = np.zeros(int((paso * len(g["sound"]) + 1.2) * SR), np.float32)
+                    for i, m in enumerate(g["sound"]):
+                        s_ = sonido.guitarra_distorsion([m], 1.0, vel=0.45); o_ = int(i * paso * SR); c[o_:o_ + len(s_)] += s_[:len(c) - o_]
                 else:
                     c = sonar(g["sound"], max(1.0, du + 0.3), sc.get("melodico"))
                 o = int(st * SR); n = min(len(c), len(aud) - o); aud[o:o + n] += c[:n]

@@ -107,10 +107,10 @@ def validate(spec):
                 if not -1 <= g.get("item", -1) < n: errs.append(f"{w}: item fuera de rango.")
                 if any(not 0 <= i < n for i in g.get("items", [])): errs.append(f"{w}: items fuera de rango.")
                 for it in g.get("play_items") or []:
-                    if not 0 <= it < n or not (s["items"][it].get("chord") or s["items"][it].get("notes")): errs.append(f"{w}: play_items debe apuntar a items con 'chord' o 'notes'.")
+                    if not 0 <= it < n or not (s["items"][it].get("chord") or s["items"][it].get("notes") or s["items"][it].get("note")): errs.append(f"{w}: play_items debe apuntar a items con 'chord', 'notes' o 'note'.")
         if t == "summary":
             rows = s.get("rows", [])
-            if not 2 <= len(rows) <= 6: errs.append(f"{w}: summary necesita 2–6 filas.")
+            if not 2 <= len(rows) <= 8: errs.append(f"{w}: summary necesita 2–8 filas.")
             for r in rows:
                 if not (r.get("notes") or r.get("texto")): chk_sym(r.get("symbol", ""), w)
             for g in s["segs"]:
