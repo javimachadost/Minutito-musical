@@ -76,9 +76,10 @@
             3,
             4
           ],
-          "pausa": 2.0
+          "pausa": 1.5
         }
-      ]
+      ],
+      "pentagrama_completo": true
     },
     {
       "type": "grid",
@@ -116,9 +117,10 @@
             2,
             3
           ],
-          "pausa": 2.0
+          "pausa": 1.5
         }
-      ]
+      ],
+      "pentagrama_completo": true
     },
     {
       "type": "grid",
@@ -186,9 +188,10 @@
             7,
             8
           ],
-          "pausa": 2.0
+          "pausa": 1.5
         }
-      ]
+      ],
+      "pentagrama_completo": true
     },
     {
       "type": "summary",
