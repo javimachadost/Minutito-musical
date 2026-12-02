@@ -422,7 +422,7 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
 
     keys, pkeys, diff = g.get("keys", []), pg.get("keys", []), g.get("diff", [])
     if g.get("items"):  # casillas que se iluminan una tras otra durante la frase
-        paso_i = segs_t[gi][1] / len(g["items"]); j_i = min(len(g["items"]) - 1, int(seg_t / paso_i))
+        paso_i = (segs_t[gi][1] - g.get("pausa", 0)) / len(g["items"]); j_i = min(len(g["items"]) - 1, int(seg_t / paso_i))
         g = dict(g, item=g["items"][j_i]); keys = g["keys_seq"][j_i]
         if j_i > 0: pkeys = g["keys_seq"][j_i - 1]; pg = dict(pg, item=g["items"][j_i - 1])
         k = ease((seg_t - j_i * paso_i) / 0.3)

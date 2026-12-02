@@ -1,0 +1,250 @@
+{
+  "id": "el-pentagrama",
+  "serie": "lectura",
+  "topic": "El pentagrama: líneas, espacios y notas",
+  "label": "Lectura",
+  "ig_caption": "Cómo leer el pentagrama 🎼\n\n• 5 líneas y 4 espacios, se cuentan de abajo hacia arriba\n• Con clave de sol, en las líneas: Mi Sol Si Re Fa\n• En los espacios: Fa La Do Mi\n• Más arriba = más agudo\n\nGuardalo y practicá leyendo de a una nota.",
+  "hashtags": [
+    "teoriamusical",
+    "pentagrama",
+    "lecturamusical",
+    "leermusica",
+    "aprendemusica",
+    "solfeo",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [],
+      "headline": "El pentagrama",
+      "segs": [
+        {
+          "say": "¿Cinco líneas y un montón de puntos? Así se escribe la música.",
+          "cap": "¿Cinco líneas y puntos?"
+        },
+        {
+          "say": "¡Te lo explico en un minutito!",
+          "cap": "¡Te lo explico en un minutito!"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "melodico": true,
+      "acumular": true,
+      "items": [
+        {
+          "top": "Mi",
+          "bottom": "1ª línea",
+          "note": "E4"
+        },
+        {
+          "top": "Sol",
+          "bottom": "2ª",
+          "note": "G4"
+        },
+        {
+          "top": "Si",
+          "bottom": "3ª",
+          "note": "B4"
+        },
+        {
+          "top": "Re",
+          "bottom": "4ª",
+          "note": "D5"
+        },
+        {
+          "top": "Fa",
+          "bottom": "5ª",
+          "note": "F5"
+        }
+      ],
+      "segs": [
+        {
+          "say": "El pentagrama tiene cinco líneas, y se cuentan de abajo hacia arriba.",
+          "cap": "5 líneas, de abajo hacia arriba",
+          "item": -1
+        },
+        {
+          "say": "Con la clave de [Sol], en las líneas van [Mi], [Sol], [Si], [Re] y [Fa].",
+          "cap": "Líneas: Mi · Sol · Si · Re · Fa",
+          "items": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pausa": 2.0
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "melodico": true,
+      "acumular": true,
+      "items": [
+        {
+          "top": "Fa",
+          "bottom": "1er espacio",
+          "note": "F4"
+        },
+        {
+          "top": "La",
+          "bottom": "2º",
+          "note": "A4"
+        },
+        {
+          "top": "Do",
+          "bottom": "3º",
+          "note": "C5"
+        },
+        {
+          "top": "Mi",
+          "bottom": "4º",
+          "note": "E5"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Y entre las líneas quedan cuatro espacios: [Fa], [La], [Do] y [Mi].",
+          "cap": "Espacios: Fa · La · Do · Mi",
+          "items": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "pausa": 2.0
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "melodico": true,
+      "acumular": true,
+      "items": [
+        {
+          "top": "Mi",
+          "bottom": "",
+          "note": "E4"
+        },
+        {
+          "top": "Fa",
+          "bottom": "",
+          "note": "F4"
+        },
+        {
+          "top": "Sol",
+          "bottom": "",
+          "note": "G4"
+        },
+        {
+          "top": "La",
+          "bottom": "",
+          "note": "A4"
+        },
+        {
+          "top": "Si",
+          "bottom": "",
+          "note": "B4"
+        },
+        {
+          "top": "Do",
+          "bottom": "",
+          "note": "C5"
+        },
+        {
+          "top": "Re",
+          "bottom": "",
+          "note": "D5"
+        },
+        {
+          "top": "Mi",
+          "bottom": "",
+          "note": "E5"
+        },
+        {
+          "top": "Fa",
+          "bottom": "",
+          "note": "F5"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Línea, espacio, línea: cada paso sube una nota, y suena más agudo.",
+          "cap": "Más arriba = más agudo",
+          "items": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "pausa": 2.0
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "melodico": true,
+      "rows": [
+        {
+          "symbol": "Líneas",
+          "text": "Mi Sol Si Re Fa",
+          "notes": [
+            "E",
+            "G",
+            "B",
+            "D",
+            "F"
+          ],
+          "texto": true
+        },
+        {
+          "symbol": "Espacios",
+          "text": "Fa La Do Mi",
+          "notes": [
+            "F",
+            "A",
+            "C",
+            "E"
+          ],
+          "texto": true
+        }
+      ],
+      "segs": [
+        {
+          "say": "En resumen, en las líneas, [Mi], [Sol], [Si], [Re] y [Fa].",
+          "cap": "Líneas: Mi Sol Si Re Fa",
+          "rows": [
+            0
+          ]
+        },
+        {
+          "say": "Y en los espacios, [Fa], [La], [Do] y [Mi].",
+          "cap": "Espacios: Fa La Do Mi",
+          "rows": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "¡En otro minutito!",
+      "headline": "Líneas y espacios adicionales",
+      "segs": [
+        {
+          "say": "En otro minutito: las líneas y los espacios adicionales. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "En otro minutito: líneas y espacios extra\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

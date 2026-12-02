@@ -156,9 +156,10 @@ def compile_spec(spec):
                         expanded.append(dict(item=it, play=True, dur=g.get("dur", 1.1), cap=cap_))
                 else:
                     expanded.append(g)
+            acc_escena = []  # con «acumular», lo escrito en frases anteriores de la misma escena queda en la pizarra
             for g in expanded:
                 if g.get("items"):  # una frase que recorre varias casillas: se iluminan una tras otra
-                    r = dict(say=g.get("say"), cap=g.get("cap", ""), item=g["items"][0], items=list(g["items"]))
+                    r = dict(say=g.get("say"), cap=g.get("cap", ""), item=g["items"][0], items=list(g["items"]), pausa=g.get("pausa", 0))
                     r["keys_seq"] = [notes_midi(sc["items"][i]["notes"]) if sc["items"][i].get("notes")
                                      else ([parse_note(sc["items"][i]["note"])[2]]
                                            if sc["items"][i].get("note") else Chord(sc["items"][i]["chord"]).midi if sc["items"][i].get("chord") else [])
@@ -166,9 +167,10 @@ def compile_spec(spec):
                     r["keys"] = sorted({m for ks in r["keys_seq"] for m in ks})
                     if r.get("say"): r["unders"] = [ks or None for ks in r["keys_seq"]]  # cada casilla suena al nombrarla
                     if sc.get("acumular"):  # en la pizarra las notas se van sumando; suena solo la nueva
-                        acc_ = []
+                        acc_ = list(acc_escena)
                         for j, ks in enumerate(r["keys_seq"]):
                             acc_ = acc_ + [m for m in ks if m not in acc_]; r["keys_seq"][j] = list(acc_)
+                        acc_escena = acc_
                     segs.append(r); continue
                 r = dict(say=g.get("say"), cap=g.get("cap", ""), item=g.get("item", -1))
                 if g.get("play"): r["dur"] = g.get("dur", 1.5)
@@ -418,6 +420,7 @@ def build(spec, out_path, workdir, preview_times=None):
                 clips[(si, gi)] = voice.speak(g["say"], cache); dur = len(clips[(si, gi)]) / SR + 0.28
             elif g.get("sound") or g.get("ritmo"): dur = g.get("dur", 1.5)
             else: dur = 1.2
+            dur += g.get("pausa", 0)  # «pausa»: segundos extra con la pizarra quieta al terminar la frase
             segs_t.append((t, dur)); t += dur
         t += 0.25; tl.append(dict(start=st, end=t, segs=segs_t))
     total = t + (sonido.OUTRO if jazz else 0.6); tl[-1]["end"] = total
@@ -460,7 +463,7 @@ def build(spec, out_path, workdir, preview_times=None):
                 c = ritmo.audio(sc["figuras"], sc.get("compas", "4/4"), sc.get("tempo", 80), SR)
                 o = int((st + 0.1) * SR); n = min(len(c), len(aud) - o); aud[o:o + n] += c[:n]
             for i, m in enumerate(g.get("unders", [])):  # acordes de las filas, uno tras otro durante la frase
-                paso = du / len(g["unders"])
+                paso = (du - g.get("pausa", 0)) / len(g["unders"])
                 if not m: continue
                 c = sonar(m, paso + 0.3, sc.get("melodico"), vel=0.14); o = int((st + i * paso) * SR)
                 n = min(len(c), len(aud) - o); aud[o:o + n] += c[:n]
