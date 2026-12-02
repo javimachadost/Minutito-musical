@@ -1,0 +1,320 @@
+{
+  "id": "la-escala-mayor-desde-cualquier-nota",
+  "topic": "La escala mayor desde cualquier nota",
+  "label": "Escalas",
+  "ig_caption": "La escala mayor desde cualquier nota 🎹\n\n• La receta es siempre la misma: T T St T T T St\n• Elegís la nota de partida y vas sumando pasos\n• Si una nota no cae justo: ♯ para subir, ♭ para bajar\n• Ejemplos: Sol mayor (Fa♯) y Fa mayor (Si♭)\n\nGuardalo y probá desde otra nota.",
+  "hashtags": [
+    "teoriamusical",
+    "escalas",
+    "escalamayor",
+    "piano",
+    "guitarra",
+    "aprendemusica",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [
+        "T T St T T T St"
+      ],
+      "headline": "Desde cualquier nota",
+      "simbolos_texto": true,
+      "segs": [
+        {
+          "say": "¿Se puede armar la escala mayor desde cualquier nota?",
+          "cap": "¿Desde cualquier nota?"
+        },
+        {
+          "say": "¡Te lo explico en un minutito!",
+          "cap": "¡Te lo explico en un minutito!"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "top": "T",
+          "bottom": ""
+        },
+        {
+          "top": "T",
+          "bottom": ""
+        },
+        {
+          "top": "St",
+          "bottom": ""
+        },
+        {
+          "top": "T",
+          "bottom": ""
+        },
+        {
+          "top": "T",
+          "bottom": ""
+        },
+        {
+          "top": "T",
+          "bottom": ""
+        },
+        {
+          "top": "St",
+          "bottom": ""
+        }
+      ],
+      "segs": [
+        {
+          "say": "La receta es siempre la misma, empieces donde empieces:",
+          "cap": "Siempre la misma receta",
+          "item": -1
+        },
+        {
+          "say": "tono, tono, semitono, tono, tono, tono, semitono.",
+          "cap": "T · T · St · T · T · T · St",
+          "items": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "pausa": 1.0
+        },
+        {
+          "say": "Elegís la nota de partida y vas sumando pasos.",
+          "cap": "Elegís la nota y sumás pasos",
+          "item": -1
+        },
+        {
+          "say": "Si una nota no cae justo, la subís con un sostenido o la bajás con un bemol.",
+          "cap": "♯ sube · ♭ baja",
+          "item": -1,
+          "pausa": 0.5
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "melodico": true,
+      "acumular": true,
+      "items": [
+        {
+          "top": "Sol",
+          "bottom": "",
+          "note": "G4"
+        },
+        {
+          "top": "La",
+          "bottom": "T",
+          "note": "A4"
+        },
+        {
+          "top": "Si",
+          "bottom": "T",
+          "note": "B4"
+        },
+        {
+          "top": "Do",
+          "bottom": "St",
+          "note": "C5"
+        },
+        {
+          "top": "Re",
+          "bottom": "T",
+          "note": "D5"
+        },
+        {
+          "top": "Mi",
+          "bottom": "T",
+          "note": "E5"
+        },
+        {
+          "top": "Fa♯",
+          "bottom": "T",
+          "note": "F#5"
+        },
+        {
+          "top": "Sol",
+          "bottom": "St",
+          "note": "G5"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Veamos un ejemplo, empezando desde [Sol].",
+          "cap": "Ejemplo: desde Sol",
+          "items": [
+            0
+          ]
+        },
+        {
+          "say": "De [Sol] a [La], tono; de [La] a [Si], tono; de [Si] a [Do], semitono.",
+          "cap": "T · T · St",
+          "items": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "say": "De [Do] a [Re], tono; y de [Re] a [Mi], tono.",
+          "cap": "T · T",
+          "items": [
+            4,
+            5
+          ]
+        },
+        {
+          "say": "Ahora la receta pide un tono, pero de [Mi] a [Fa] hay medio. Entonces subimos el [Fa] a [Fa] sostenido.",
+          "cap": "Mi → Fa♯: un tono",
+          "items": [
+            6
+          ],
+          "pausa": 1.0
+        },
+        {
+          "say": "Y de [Fa] sostenido a [Sol], semitono, como pide la receta.",
+          "cap": "Fa♯ → Sol: semitono",
+          "items": [
+            7
+          ],
+          "pausa": 1.5
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "melodico": true,
+      "acumular": true,
+      "items": [
+        {
+          "top": "Fa",
+          "bottom": "",
+          "note": "F4"
+        },
+        {
+          "top": "Sol",
+          "bottom": "T",
+          "note": "G4"
+        },
+        {
+          "top": "La",
+          "bottom": "T",
+          "note": "A4"
+        },
+        {
+          "top": "Si♭",
+          "bottom": "St",
+          "note": "Bb4"
+        },
+        {
+          "top": "Do",
+          "bottom": "T",
+          "note": "C5"
+        },
+        {
+          "top": "Re",
+          "bottom": "T",
+          "note": "D5"
+        },
+        {
+          "top": "Mi",
+          "bottom": "T",
+          "note": "E5"
+        },
+        {
+          "top": "Fa",
+          "bottom": "St",
+          "note": "F5"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Otro ejemplo, desde [Fa]: de [Fa] a [Sol], tono; de [Sol] a [La], tono.",
+          "cap": "Ejemplo: desde Fa · T · T",
+          "items": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Ahora la receta pide un semitono, pero de [La] a [Si] hay un tono. Entonces bajamos el [Si] a [Si] bemol.",
+          "cap": "La → Si♭: semitono",
+          "items": [
+            3
+          ],
+          "pausa": 1.0
+        },
+        {
+          "say": "De [Si] bemol a [Do], tono; de [Do] a [Re], tono; de [Re] a [Mi], tono.",
+          "cap": "T · T · T",
+          "items": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "say": "Y de [Mi] a [Fa], semitono. ¡Y listo!",
+          "cap": "Mi → Fa: semitono",
+          "items": [
+            7
+          ],
+          "pausa": 1.5
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "1",
+          "text": "elegí la nota",
+          "texto": true
+        },
+        {
+          "symbol": "2",
+          "text": "T T St T T T St",
+          "texto": true
+        },
+        {
+          "symbol": "3",
+          "text": "♯ para subir · ♭ para bajar",
+          "texto": true
+        }
+      ],
+      "segs": [
+        {
+          "say": "En resumen: elegís la nota y seguís la receta, tono, tono, semitono, tono, tono, tono, semitono.",
+          "cap": "La nota + la receta",
+          "rows": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Y si una nota no cae justo, la subís con sostenido o la bajás con bemol.",
+          "cap": "♯ sube · ♭ baja",
+          "rows": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "¡En otro minutito!",
+      "headline": "Las claves",
+      "segs": [
+        {
+          "say": "En otro minutito: las claves de [Sol], [Fa] y [Do]. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "En otro minutito: las claves de sol, fa y do\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

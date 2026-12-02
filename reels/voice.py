@@ -70,7 +70,9 @@ LETRAS_FIX = []  # "la letra ge" se lee bien en contexto; "Je" sonaba a "ye"
 # palabras que la voz pronuncia mal tal como se escriben: se le pasan escritas de otra forma
 # Regla general: toda «rr» se escribe con tres para que la voz la marque bien (barra → barrra, no «barba»)
 VOZ_REEMPLAZOS = [(r"(?<![rR])([rR])r(?!r)", r"\1rr"),
-                  (r"\bbaja\b", "bája"), (r"\bBaja\b", "Bája")]  # «bája», no «bajá»
+                  (r"\bbaja\b", "bája"), (r"\bBaja\b", "Bája"),  # «bája», no «bajá»
+                  (r"\bcellos?\b", lambda m: "chelo" + ("s" if m.group(0).endswith("s") else "")),  # se dice «chelo»
+                  (r"\bCellos?\b", lambda m: "Chelo" + ("s" if m.group(0).endswith("s") else ""))]
 
 def to_text(text):
     t = re.sub(r"\[(\w+)\]", lambda m: NOTE_TXT[m.group(1)], text)

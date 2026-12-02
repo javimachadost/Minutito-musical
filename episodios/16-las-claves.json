@@ -1,0 +1,169 @@
+{
+  "id": "las-claves",
+  "serie": "lectura",
+  "topic": "Las claves: sol, fa y do",
+  "label": "Lectura",
+  "ig_caption": "Clave de sol, de fa y de do 🎼\n\n• La clave fija una nota en una línea\n• Clave de sol: Sol en la 2ª línea\n• Clave de fa: Fa en la 4ª línea (bajo, cello, mano izquierda del piano)\n• Clave de do: Do en la 3ª línea (viola)\n\nGuardalo para cuando leas una partitura nueva.",
+  "hashtags": [
+    "teoriamusical",
+    "claves",
+    "clavedesol",
+    "clavedefa",
+    "lecturamusical",
+    "pentagrama",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [],
+      "claves": [
+        "sol",
+        "fa",
+        "do"
+      ],
+      "headline": "Las claves",
+      "simbolos_texto": true,
+      "segs": [
+        {
+          "say": "¿Para qué sirve el dibujo del principio del pentagrama?",
+          "cap": "¿Y ese dibujo?"
+        },
+        {
+          "say": "¡Te lo explico en un minutito!",
+          "cap": "¡Te lo explico en un minutito!"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "clave": "sol",
+      "items": [
+        {
+          "top": "Sol",
+          "bottom": "2ª línea",
+          "note": "G4"
+        }
+      ],
+      "segs": [
+        {
+          "say": "La clave le dice al pentagrama qué nota va en cada línea.",
+          "cap": "La clave fija una nota",
+          "item": -1
+        },
+        {
+          "say": "La clave de [Sol] se enrosca en la segunda línea: ahí va [Sol].",
+          "cap": "Clave de sol: Sol en la 2ª",
+          "item": 0
+        }
+      ],
+      "teclado_completo": true
+    },
+    {
+      "type": "grid",
+      "clave": "fa",
+      "items": [
+        {
+          "top": "Fa",
+          "bottom": "4ª línea",
+          "note": "F3"
+        }
+      ],
+      "segs": [
+        {
+          "say": "La clave de [Fa] tiene dos puntos alrededor de la cuarta línea: ahí va [Fa].",
+          "cap": "Clave de fa: Fa en la 4ª",
+          "item": 0
+        },
+        {
+          "say": "Se usa para lo grave: el bajo, el cello y la mano izquierda del piano.",
+          "cap": "Bajo, cello, mano izquierda",
+          "item": 0
+        }
+      ],
+      "teclado_completo": true
+    },
+    {
+      "type": "grid",
+      "clave": "do",
+      "items": [
+        {
+          "top": "Do",
+          "bottom": "3ª línea",
+          "note": "C4"
+        }
+      ],
+      "segs": [
+        {
+          "say": "La clave de [Do] marca dónde va el [Do]: acá, en la tercera línea.",
+          "cap": "Clave de do: Do en la 3ª",
+          "item": 0
+        },
+        {
+          "say": "Es la clave de la viola, y es la que menos vas a ver.",
+          "cap": "La usa la viola",
+          "item": 0
+        }
+      ],
+      "teclado_completo": true
+    },
+    {
+      "type": "summary",
+      "melodico": true,
+      "rows": [
+        {
+          "symbol": "Clave de sol",
+          "text": "Sol en la 2ª",
+          "notes": [
+            "G4"
+          ],
+          "texto": true
+        },
+        {
+          "symbol": "Clave de fa",
+          "text": "Fa en la 4ª",
+          "notes": [
+            "F3"
+          ],
+          "texto": true
+        },
+        {
+          "symbol": "Clave de do",
+          "text": "Do en la 3ª",
+          "notes": [
+            "C4"
+          ],
+          "texto": true
+        }
+      ],
+      "segs": [
+        {
+          "say": "En resumen, la de [Sol] marca la segunda línea, y la de [Fa], la cuarta.",
+          "cap": "Sol: 2ª · Fa: 4ª",
+          "rows": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Y la de [Do] marca la tercera línea, donde va el [Do].",
+          "cap": "Do: 3ª",
+          "rows": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "¡En otro minutito!",
+      "headline": "La armadura",
+      "segs": [
+        {
+          "say": "En otro minutito: la armadura de clave. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "En otro minutito: la armadura de clave\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}
