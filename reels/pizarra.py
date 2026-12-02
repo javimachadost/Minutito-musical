@@ -301,7 +301,8 @@ BASE_CLAVE = {"sol": 2 + 7 * 4, "fa": 4 + 7 * 2, "do": 3 + 7 * 3}  # Mi4 · Sol2
 ARM_SOST = [("F", 5), ("C", 5), ("G", 5), ("D", 5), ("A", 4), ("E", 5), ("B", 4)]
 ARM_BEM = [("B", 4), ("E", 5), ("A", 4), ("D", 5), ("G", 4), ("C", 5), ("F", 4)]
 
-def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False, clave="sol", fija=False, armadura=0, sonando=None):
+def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False, clave="sol", fija=False, armadura=0, sonando=None,
+          lugares_fijos=False):
     """Pentagrama en clave de sol con el acorde en redondas. notes: lista de Note (letra, alteración, midi).
     melodico=True: las notas van una al lado de la otra (intervalos), no apiladas, para que no se tapen."""
     x0, y0, x1, y1 = box; g = min(42, (y1 - y0) / 8.2)
@@ -333,7 +334,8 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False,
     def cost(k): return sum(max(0, -2 - rel_of(n, k)) + max(0, rel_of(n, k) - 10) for n in notes) + (0 if k == 0 else 0.5)
     # cada nota va en su lugar real: nunca se corre de octava para que entre mejor (congruencia con piano y guitarra)
     oct_shift = 0
-    visibles = [n for n in sorted(notes, key=lambda n: n.midi) if a.get(n.midi, 0) >= 0.02]
+    # melodía: en el orden en que se nombran (los ♯ de la armadura: Fa Do Sol…); acorde: de grave a agudo
+    visibles = [n for n in (notes if melodico else sorted(notes, key=lambda n: n.midi)) if a.get(n.midi, 0) >= 0.02]
     # alteraciones en un acorde: todas en la misma columna vertical mientras haya lugar; solo se corre a la
     # izquierda la que chocaría de verdad con otra (se mide la tinta real de cada símbolo)
     def _step(n): return LETTERS.index(n.letter) + 7 * ((n.midi - n.acc) // 12 - 1 + oct_shift)
@@ -355,10 +357,15 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False,
         step = LETTERS.index(n.letter) + 7 * octave
         rel = step - ref  # 0 = la primera línea (Mi4 en clave de sol)
         y = bottom - rel * g / 2
-        if melodico and len(visibles) > 1:  # una al lado de la otra, con lugar para la alteración
-            esp = min(g * 4.6, (x1 - izq - g * 2.0) / (len(visibles) - 1)); pos = visibles.index(n)
-            x = cx - esp * (len(visibles) - 1) / 2 + esp * pos
-            ant = visibles[pos - 1] if pos > 0 else None
+        if melodico and len(notes if lugares_fijos else visibles) > 1:  # una al lado de la otra; la que lleva alteración tiene lugar extra delante
+            # lugares_fijos: cada nota ya tiene su lugar desde el principio (las que se van sumando no corren a las otras)
+            fila = notes if lugares_fijos else visibles
+            extra = [g * 1.0 if (v.acc and sig_acc.get(v.letter) != v.acc) else 0 for v in fila]
+            esp = min(g * 4.6, (x1 - izq - g * 2.0 - sum(extra)) / (len(fila) - 1)); pos = fila.index(n)
+            ancho = esp * (len(fila) - 1) + sum(extra[1:])
+            centro = max(cx, izq + g * 1.0 + ancho / 2) if not sig else cx  # nunca encima de la clave
+            x = centro - ancho / 2 + esp * pos + sum(extra[1:pos + 1])
+            ant = fila[pos - 1] if pos > 0 else None
             if ant is not None and ant.letter == n.letter and ant.acc != 0 and n.acc == 0:
                 # barra de compás solo si hace falta: una nota alterada seguida de la misma nota natural (Re♭ → Re);
                 # sin la barra, el ♭ valdría también para la segunda. (Do → Do♯ no la necesita: el ♯ es solo de la segunda)
@@ -376,7 +383,7 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False,
             yy = bottom - ls * g / 2; line(d, (x - g * 1.1, yy), (x + g * 1.1, yy), TIZA, 5, seed + 60 + ls, al)
         circle(d, x, y, g * 0.72, g * 0.5, col, 8, n.midi, ease(al))
         if n.acc and sig_acc.get(n.letter) != n.acc:  # lo que ya dice la armadura no se repite
-            ax = x - g * 1.9 - col_acc.get(n.midi, 0) * g * 1.5
+            ax = x - (g * 1.35 if melodico else g * 1.9) - col_acc.get(n.midi, 0) * g * 1.5  # pegado a su nota
             write_acc(layer, ACC_SYM[n.acc], g * 2.0, col, ax, y, alpha=int(255 * al))
         if n.midi in diff:
             write(layer, "←", SYMF, g * 1.3, col, x + g * 2.8, y, alpha=int(255 * al))
@@ -459,7 +466,24 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
     dcol = DIFF_COLORS.get(sc.get("diff_color"), CELESTE)
     t = sc["type"]
 
-    if t == "hook":
+    if t == "hook" and sc.get("claves"):  # las claves dibujadas (la fuente de los títulos no tiene esos símbolos)
+        GL = {"sol": ("𝄞", 1.0), "fa": ("𝄢", 0.5), "do": ("𝄡", 0.56)}
+        cl = sc["claves"]; n = len(cl); pos = []
+        for i, c in enumerate(cl):
+            glifo, esc = GL[c]; im = _clef(int(300 * esc), glifo)
+            x = W / 2 + (i - (n - 1) / 2) * 300; y = HOOK_Y0 + 330
+            al_ = ease((scene_t - 0.3 * i) / 0.5)
+            if al_ > 0:
+                im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v, a_=al_: int(v * a_)))
+                layer.alpha_composite(im, (int(x - im.width / 2), int(y - im.height / 2)))
+            pos.append((x, y, im.width))
+        hs = fit(sc["headline"], TITLE, 120, 960); hy = HOOK_Y0 + 640
+        write(layer, sc["headline"], TITLE, hs, AMARILLA, W / 2, hy, ease((scene_t - 0.9) / 0.6))
+        hw = tlen(sc["headline"], F(TITLE, hs))
+        underline(d, W / 2 - hw / 2, W / 2 + hw / 2, hy + 80, AMARILLA, 7, 3, ease((scene_t - 1.4) / 0.5))
+        for i, (x, y, w_) in enumerate(pos):
+            write(layer, "?", HAND, 100, ROJA, min(W - 50, x + w_ / 2 + 30), y - 110, ease((scene_t - 1.6 - 0.2 * i) / 0.3), alpha=220)
+    elif t == "hook":
         syms = sc.get("symbols", [])[:3]; n = len(syms)
         longest = max(syms, key=len) if syms else ""
         stacked = n > 1
@@ -517,7 +541,9 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
         from .theory import Note
         notes = []
         orden = ([items[li]] if 0 <= li < len(items) else []) + items  # la casilla actual decide cómo se escribe (Do♯ o Re♭)
-        for it in orden:
+        k_pref = None
+        for j_, it in enumerate(orden):
+            if j_ == 1 or (j_ == 0 and not (0 <= li < len(items))): k_pref = len(notes) if k_pref is None else k_pref
             prev = None
             for nn in it.get("notes", []):  # cada nota de la casilla sube por encima de la anterior (la 8ª queda arriba)
                 L, acc, base = parse_note(nn)
@@ -534,9 +560,15 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
             if v == "pentagrama":
                 vistas = {}
                 completo = bool(sc.get("pentagrama_completo"))  # todas las notas escritas desde el principio
+                fijos = bool(sc.get("acumular")) and bool(sc.get("melodico"))
                 for n in notes:  # una sola vez cada nota
-                    if n.midi in a or completo: vistas.setdefault(n.midi, n)
+                    if n.midi in a or completo or fijos: vistas.setdefault(n.midi, n)
                 if completo: vistas = dict(sorted(vistas.items()))
+                else:  # en el orden de las casillas (sin la actual adelante)
+                    orden_m = []
+                    for n in notes[k_pref or 0:]:
+                        if n.midi not in orden_m: orden_m.append(n.midi)
+                    vistas = {m: vistas[m] for m in orden_m if m in vistas} | {m: v_ for m, v_ in vistas.items() if m not in orden_m}
                 # guitarra o bajo en la escena: el pentagrama muestra la nota ESCRITA (una octava arriba de lo que suena)
                 inst_ = instrumento_de(sc); k_ = ESCRITURA.get(inst_ or "", 0)
                 a_st = {m + k_: v_ for m, v_ in a.items()}
@@ -546,7 +578,8 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
                       {m: ease((scene_t - 0.6) / 0.5) for m in vistas} if completo else a_st, [], AMARILLA if completo else CELESTE, scene_t, melodico=bool(sc.get("melodico")),
                       clave=sc.get("clave", "sol"), fija=bool(sc.get("octava_fija")) or sc.get("clave", "sol") != "sol"
                            or any(has_octave(it.get("note", "")) for it in sc.get("items", [])),
-                      armadura=sc.get("armadura", 0), sonando=[m for m, v_ in a_st.items() if v_ > 0.5] if completo else None)
+                      armadura=sc.get("armadura", 0), sonando=[m for m, v_ in a_st.items() if v_ > 0.5] if completo else None,
+                      lugares_fijos=fijos or completo)
             elif v == "teclado":
                 nombres = {}
                 for n in notes: nombres.setdefault(n.midi, n.es)  # la tecla se llama como en la casilla (Re♭, no Do♯)

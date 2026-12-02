@@ -110,6 +110,7 @@ class Chord:
             ba = _acc(bass_a)
             pc = (NATURAL[bass_l] + ba) % 12
             bm = root_midi - 12 + ((pc - root_midi) % 12)  # bajo por debajo de la raíz
+            if any(n.midi % 12 == pc for n in self.notes): bm += 12  # inversión: desde el bajo hacia arriba, en la octava del acorde (entra en la clave de sol)
             self.bass = Note(bass_l, ba, bm)
             # inversión (el bajo es una nota del acorde): voicing básico desde el bajo hacia arriba, sin repetirlo
             # (C/E = Mi Sol Do, C/G = Sol Do Mi). Repetir el bajo arriba es opcional («repetir_bajo» en la escena).

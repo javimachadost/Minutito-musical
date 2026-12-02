@@ -253,6 +253,23 @@ def compile_spec(spec):
             midis -= set(g.get("diff") or []) if out["type"] == "grid" else set()
         errs += verificar_congruencia(midis, inst, out.get("trastes", 15), out.get("cuerda") if out["type"] == "grid" else None,
                                       out.get("forma"), donde=f"escena {k + 1}")
+    # el pentagrama no se corre de octava: cada nota escrita tiene que entrar con pocas líneas adicionales
+    RANGO = {"sol": (55, 91), "fa": (36, 71), "do": (45, 81)}  # Sol3–Sol6, Do2–Si4, La2–La5 (hasta ~3 líneas adicionales)
+    for k, out in enumerate(scenes):
+        vis = out.get("visual") or ["pentagrama", "teclado"]
+        if isinstance(vis, str): vis = [vis]
+        if "pentagrama" not in vis or out["type"] not in ("chord", "grid"): continue
+        inst = instrumento_de(out); kk = 12 if inst else 0
+        lo, hi = RANGO.get(out.get("clave", "sol"), RANGO["sol"])
+        ms = set()
+        for g in out["segs"]:
+            ms |= set(g.get("keys") or []) - set(g.get("diff") or [] if out["type"] == "grid" else [])
+            for ks in g.get("keys_seq") or []: ms |= set(ks)
+        if out["type"] == "grid": ms -= {m for g in out["segs"] for m in (g.get("diff") or [])}
+        for m in sorted(ms):
+            if not lo <= m + kk <= hi:
+                errs.append(f"escena {k + 1}: {nombre_midi(m + kk)} queda muy lejos del pentagrama en clave de {out.get('clave', 'sol')} "
+                            f"(se pisaría con el teclado): subí o bajá la octava, o usá otra clave.")
     if errs: raise ValueError("Notas que no coinciden entre guitarra y pentagrama/piano:\n" + "\n".join(errs))
     return scenes
 
@@ -281,6 +298,9 @@ def kb_range(ms):
         while not is_white(lo): lo -= 1
     hi = max(max(ms) + 2, lo + 16)
     while hi % 12 not in (0, 2, 4, 5, 7, 9, 11): hi += 1
+    # que el teclado empiece y termine con grupos de negras completos (Do o Fa al principio, Mi o Si al final)
+    while lo % 12 not in (0, 5): lo -= 1
+    while hi % 12 not in (4, 11): hi += 1
     return lo, hi
 
 # ---------------- dibujo ----------------

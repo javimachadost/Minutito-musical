@@ -235,11 +235,11 @@
     {
       "type": "cta",
       "sub": "¡En otro minutito!",
-      "headline": "Las claves",
+      "headline": "Desde cualquier nota",
       "segs": [
         {
-          "say": "En otro minutito: las claves de [Sol], [Fa] y [Do]. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "En otro minutito: las claves de sol, fa y do\nSeguí a @minutitomusical"
+          "say": "En otro minutito: la escala mayor desde cualquier nota. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "En otro minutito: desde cualquier nota\nSeguí a @minutitomusical"
         }
       ]
     }
