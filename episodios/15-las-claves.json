@@ -157,11 +157,11 @@
     {
       "type": "cta",
       "sub": "¡En otro minutito!",
-      "headline": "La armadura",
+      "headline": "Desde cualquier nota",
       "segs": [
         {
-          "say": "En otro minutito: la armadura de clave. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "En otro minutito: la armadura de clave\nSeguí a @minutitomusical"
+          "say": "En otro minutito: la escala mayor desde cualquier nota. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "En otro minutito: desde cualquier nota\nSeguí a @minutitomusical"
         }
       ]
     }

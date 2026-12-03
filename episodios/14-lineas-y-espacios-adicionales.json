@@ -3,7 +3,7 @@
   "serie": "lectura",
   "topic": "Líneas y espacios adicionales",
   "label": "Lectura",
-  "ig_caption": "Líneas y espacios adicionales 🎼\n\n• Si una nota no entra en el pentagrama, se le agregan líneas cortas: las líneas adicionales\n• Entre ellas quedan los espacios adicionales\n• Afuera se sigue igual que adentro: línea, espacio, línea\n• El Do central va en una línea adicional abajo (en la guitarra: 5ª cuerda traste 3, o 6ª traste 8)\n\nGuardalo y buscá el Do central en tu instrumento.",
+  "ig_caption": "Líneas y espacios adicionales 🎼\n\n• Si una nota no entra en el pentagrama, se le agregan líneas cortas: las líneas adicionales\n• Entre ellas quedan los espacios adicionales\n• Se agregan tantas como hagan falta: una, dos, tres…\n• Afuera se sigue igual que adentro: línea, espacio, línea\n\nGuardalo y buscá el Do central en tu instrumento.",
   "hashtags": [
     "teoriamusical",
     "pentagrama",
@@ -27,7 +27,8 @@
           "say": "¡Te lo explico en un minutito!",
           "cap": "¡Te lo explico en un minutito!"
         }
-      ]
+      ],
+      "dibujo": "lineas_adicionales"
     },
     {
       "type": "grid",
@@ -49,6 +50,16 @@
           "top": "Do",
           "bottom": "línea adicional",
           "note": "C4"
+        },
+        {
+          "top": "Si",
+          "bottom": "espacio",
+          "note": "B3"
+        },
+        {
+          "top": "La",
+          "bottom": "2ª adicional",
+          "note": "A3"
         }
       ],
       "segs": [
@@ -66,11 +77,20 @@
           ]
         },
         {
-          "say": "Y el [Do] lleva su propia línea adicional.",
-          "cap": "Do: línea adicional",
+          "say": "El [Do] lleva su propia línea adicional, y el [Si] va en el espacio de abajo.",
+          "cap": "Do: línea adicional · Si: espacio",
           "items": [
-            2
+            2,
+            3
           ]
+        },
+        {
+          "say": "El [La] ya lleva dos: va en la segunda línea adicional.",
+          "cap": "La: 2ª línea adicional",
+          "items": [
+            4
+          ],
+          "pausa": 1.5
         }
       ],
       "teclado_completo": true
@@ -93,36 +113,6 @@
         }
       ],
       "teclado_completo": true
-    },
-    {
-      "type": "grid",
-      "visual": [
-        "guitarra"
-      ],
-      "trastes": 12,
-      "trastes_exactos": true,
-      "timbre": "guitarra_clasica",
-      "amarillo_al_sonar": true,
-      "items": [
-        {
-          "top": "Do central",
-          "bottom": "5ª cuerda traste 3 · 6ª traste 8",
-          "note": "C3"
-        }
-      ],
-      "segs": [
-        {
-          "say": "En la guitarra, ese [Do] se toca en la quinta cuerda, tercer traste, o en la sexta cuerda, octavo traste.",
-          "cap": "Guitarra: 5ª cuerda traste 3 · 6ª traste 8",
-          "item": 0,
-          "mudo": true
-        },
-        {
-          "item": 0,
-          "play": true,
-          "dur": 1.4
-        }
-      ]
     },
     {
       "type": "grid",
@@ -154,6 +144,16 @@
           "top": "Do",
           "bottom": "2ª adicional",
           "note": "C6"
+        },
+        {
+          "top": "Re",
+          "bottom": "espacio",
+          "note": "D6"
+        },
+        {
+          "top": "Mi",
+          "bottom": "3ª adicional",
+          "note": "E6"
         }
       ],
       "segs": [
@@ -173,6 +173,21 @@
             3,
             4
           ]
+        },
+        {
+          "say": "Y se agregan tantas como hagan falta: el [Re] va en el espacio de arriba.",
+          "cap": "Las que hagan falta · Re: espacio",
+          "items": [
+            5
+          ]
+        },
+        {
+          "say": "Y el [Mi], en la tercera línea adicional.",
+          "cap": "Mi: 3ª línea adicional",
+          "items": [
+            6
+          ],
+          "pausa": 1.5
         }
       ],
       "teclado_completo": true
@@ -210,8 +225,8 @@
       ],
       "segs": [
         {
-          "say": "En resumen: si la nota no entra, se agregan líneas adicionales, cortitas.",
-          "cap": "Líneas adicionales: rayitas cortas",
+          "say": "En resumen: si la nota no entra, se agregan líneas adicionales, tantas como hagan falta.",
+          "cap": "Líneas adicionales: las que hagan falta",
           "rows": [
             0
           ]
@@ -235,11 +250,11 @@
     {
       "type": "cta",
       "sub": "¡En otro minutito!",
-      "headline": "Desde cualquier nota",
+      "headline": "Las claves",
       "segs": [
         {
-          "say": "En otro minutito: la escala mayor desde cualquier nota. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "En otro minutito: desde cualquier nota\nSeguí a @minutitomusical"
+          "say": "En otro minutito: las claves de [Sol], [Fa] y [Do]. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "En otro minutito: las claves de sol, fa y do\nSeguí a @minutitomusical"
         }
       ]
     }

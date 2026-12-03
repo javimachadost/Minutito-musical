@@ -308,11 +308,11 @@
     {
       "type": "cta",
       "sub": "¡En otro minutito!",
-      "headline": "Las claves",
+      "headline": "La armadura",
       "segs": [
         {
-          "say": "En otro minutito: las claves de [Sol], [Fa] y [Do]. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "En otro minutito: las claves de sol, fa y do\nSeguí a @minutitomusical"
+          "say": "En otro minutito: la armadura de clave. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "En otro minutito: la armadura de clave\nSeguí a @minutitomusical"
         }
       ]
     }

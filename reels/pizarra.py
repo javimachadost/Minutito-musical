@@ -484,6 +484,14 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
         for i, (x, y, w_) in enumerate(pos):
             write(layer, "?", HAND, 100, ROJA, min(W - 50, x + w_ / 2 + 30), y - 110, ease((scene_t - 1.6 - 0.2 * i) / 0.3), alpha=220)
     elif t == "hook":
+        if sc.get("dibujo") == "lineas_adicionales":  # portada: un pentagrama vacío con líneas adicionales arriba y abajo
+            gp = 34; yc = HOOK_Y0 + 300
+            for i in range(-2, 3):  # las cinco líneas
+                underline(d, 230, 850, yc + i * gp, TIZA, 4, 3 + i, ease((scene_t - 0.1 * (i + 2)) / 0.5), alpha=230)
+            for j in range(1, 4):  # tres adicionales arriba y tres abajo, cortitas
+                for sg in (-1, 1):
+                    yy = yc + sg * (2 + j) * gp
+                    underline(d, 470, 610, yy, AMARILLA, 4, 11 + j * sg, ease((scene_t - 0.5 - 0.15 * j) / 0.35), alpha=240)
         syms = sc.get("symbols", [])[:3]; n = len(syms)
         longest = max(syms, key=len) if syms else ""
         stacked = n > 1

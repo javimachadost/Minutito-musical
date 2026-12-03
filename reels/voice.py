@@ -72,7 +72,8 @@ LETRAS_FIX = []  # "la letra ge" se lee bien en contexto; "Je" sonaba a "ye"
 VOZ_REEMPLAZOS = [(r"(?<![rR])([rR])r(?!r)", r"\1rr"),
                   (r"\bbaja\b", "bája"), (r"\bBaja\b", "Bája"),  # «bája», no «bajá»
                   (r"\bcellos?\b", lambda m: "chelo" + ("s" if m.group(0).endswith("s") else "")),  # se dice «chelo»
-                  (r"\bCellos?\b", lambda m: "Chelo" + ("s" if m.group(0).endswith("s") else ""))]
+                  (r"\bCellos?\b", lambda m: "Chelo" + ("s" if m.group(0).endswith("s") else "")),
+                  (r"\b([oO])tr([oa]s?)\b", r"\1trr\2")]  # «otro» sonaba «oto»: la erre de «tr» se marca
 
 def to_text(text):
     t = re.sub(r"\[(\w+)\]", lambda m: NOTE_TXT[m.group(1)], text)
