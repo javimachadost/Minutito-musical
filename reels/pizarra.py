@@ -593,7 +593,7 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
                 for n in notes: nombres.setdefault(n.midi, n.es)  # la tecla se llama como en la casilla (Re♭, no Do♯)
                 keyboard(layer, d, sc["range"], box, a, g.get("diff", []), CELESTE, nombres, scene_t)
                 if sc.get("teclado_completo"):
-                    teclado_completo(layer, d, (70, box[3] + 112, 1010, box[3] + 160), a, sc["range"], scene_t)
+                    teclado_completo(layer, d, (70, box[3] + 98, 1010, box[3] + 142), a, sc["range"], scene_t)
             elif v in AFINACIONES:
                 fretboard(layer, d, box, list(a), (min(a) % 12) if a else 0, a, g.get("diff", []), CELESTE, scene_t,
                           instrumento=v, cuerda=sc.get("cuerda"), leyenda=False, frets=sc.get("trastes", 12),

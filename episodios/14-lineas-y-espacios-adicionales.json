@@ -43,12 +43,12 @@
         },
         {
           "top": "Re",
-          "bottom": "espacio de abajo",
+          "bottom": "espacio",
           "note": "D4"
         },
         {
           "top": "Do",
-          "bottom": "línea adicional",
+          "bottom": "1ª adic.",
           "note": "C4"
         },
         {
@@ -58,7 +58,7 @@
         },
         {
           "top": "La",
-          "bottom": "2ª adicional",
+          "bottom": "2ª adic.",
           "note": "A3"
         }
       ],
@@ -132,7 +132,7 @@
         },
         {
           "top": "La",
-          "bottom": "1ª adicional",
+          "bottom": "1ª adic.",
           "note": "A5"
         },
         {
@@ -142,7 +142,7 @@
         },
         {
           "top": "Do",
-          "bottom": "2ª adicional",
+          "bottom": "2ª adic.",
           "note": "C6"
         },
         {
@@ -152,7 +152,7 @@
         },
         {
           "top": "Mi",
-          "bottom": "3ª adicional",
+          "bottom": "3ª adic.",
           "note": "E6"
         }
       ],
