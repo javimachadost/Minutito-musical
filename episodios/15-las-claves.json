@@ -3,7 +3,7 @@
   "serie": "lectura",
   "topic": "Las claves: sol, fa y do",
   "label": "Lectura",
-  "ig_caption": "Clave de sol, de fa y de do 🎼\n\n• La clave fija una nota en una línea\n• Clave de sol: Sol en la 2ª línea\n• Clave de fa: Fa en la 4ª línea (bajo, cello, mano izquierda del piano)\n• Clave de do: Do en la 3ª línea (viola)\n\nGuardalo para cuando leas una partitura nueva.",
+  "ig_caption": "Clave de sol, de fa y de do 🎼\n\n• La clave fija una nota en una línea\n• Clave de sol: Sol en la 2ª línea (guitarra, saxo alto, mano derecha del piano)\n• Clave de fa: Fa en la 4ª línea (bajo, mano izquierda del piano)\n• Clave de do: Do en la 3ª línea (viola)\n\nGuardalo para cuando leas una partitura nueva.",
   "hashtags": [
     "teoriamusical",
     "claves",
@@ -47,13 +47,18 @@
       ],
       "segs": [
         {
-          "say": "La clave le dice al pentagrama qué nota va en cada línea.",
+          "say": "La clave dice qué nota va en cada línea.",
           "cap": "La clave fija una nota",
           "item": -1
         },
         {
           "say": "La clave de [Sol] se enrosca en la segunda línea: ahí va [Sol].",
           "cap": "Clave de sol: Sol en la 2ª",
+          "item": 0
+        },
+        {
+          "say": "Se usa para la guitarra, el saxo alto y la mano derecha del piano.",
+          "cap": "Guitarra, saxo alto, mano derecha",
           "item": 0
         }
       ],
@@ -76,8 +81,8 @@
           "item": 0
         },
         {
-          "say": "Se usa para lo grave: el bajo, el cello y la mano izquierda del piano.",
-          "cap": "Bajo, cello, mano izquierda",
+          "say": "Se usa para lo grave: el bajo y la mano izquierda del piano.",
+          "cap": "Bajo, mano izquierda",
           "item": 0
         }
       ],
@@ -138,7 +143,7 @@
       ],
       "segs": [
         {
-          "say": "En resumen, la de [Sol] marca la segunda línea, y la de [Fa], la cuarta.",
+          "say": "En resumen, la de [Sol] marca la segunda línea y la de [Fa] la cuarta.",
           "cap": "Sol: 2ª · Fa: 4ª",
           "rows": [
             0,
@@ -146,7 +151,7 @@
           ]
         },
         {
-          "say": "Y la de [Do] marca la tercera línea, donde va el [Do].",
+          "say": "Y la de [Do] marca la tercera línea, donde va el Dó.",
           "cap": "Do: 3ª",
           "rows": [
             2
