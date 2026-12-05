@@ -38,7 +38,7 @@ Si algún día quieres que publique sin pedir permiso, activa la variable `AUTO_
 1. Crea un repositorio vacío en https://github.com/new llamado `minutito-musical`. Sin README ni nada.
 2. En la terminal, dentro de la carpeta descomprimida del proyecto:
    ```bash
-   cd ~/Desktop/"Canal Musica"/minutito-musical
+   cd ~/Claude/"Minutito Musical"/minutito-musical
    ```
    Comprueba que estás dentro: `ls` debe mostrar `README.md`, `reels`, `temas.txt`…
    ```bash
