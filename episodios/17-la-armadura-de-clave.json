@@ -1,0 +1,257 @@
+{
+  "id": "la-armadura-de-clave",
+  "topic": "La armadura de clave",
+  "label": "Escalas",
+  "ig_caption": "La armadura de clave 🎼\n\n• Los ♯ o ♭ que van después de la clave son la armadura: determinan la tonalidad de la pieza\n• Cada alteración va en la línea o el espacio de la nota que altera\n• Valen para toda la canción y en cualquier octava\n• El becuadro ♮ anula la armadura hasta la barra de compás\n\nGuardalo para tu próxima partitura.",
+  "hashtags": [
+    "teoriamusical",
+    "armadura",
+    "lecturamusical",
+    "escalas",
+    "tonalidad",
+    "aprendemusica",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [],
+      "simbolos_texto": true,
+      "headline": "La armadura",
+      "armaduras": [
+        {
+          "clave": "sol",
+          "armadura": 2
+        },
+        {
+          "clave": "fa",
+          "armadura": -3
+        }
+      ],
+      "segs": [
+        {
+          "say": "¿Qué son los sostenidos o bemoles del principio del pentagrama?",
+          "cap": "¿Y estos ♯ y ♭ del principio?"
+        },
+        {
+          "say": "¡Te lo explico en un minutito!",
+          "cap": "¡Te lo explico en un minutito!"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "clave": "sol",
+      "armadura": 2,
+      "melodico": true,
+      "acumular": true,
+      "items": [
+        {
+          "top": "Fa♯",
+          "bottom": "5ª línea",
+          "note": "F#5",
+          "sig": 0
+        },
+        {
+          "top": "Do♯",
+          "bottom": "3er espacio",
+          "note": "C#5",
+          "sig": 1
+        },
+        {
+          "top": "Fa♯",
+          "bottom": "otra octava",
+          "note": "F#4",
+          "sig": 0
+        }
+      ],
+      "segs": [
+        {
+          "say": "Esas alteraciones son la armadura, y determinan la tonalidad de la pieza.",
+          "cap": "La armadura: determina la tonalidad",
+          "item": -1,
+          "pausa": 1.0
+        },
+        {
+          "say": "Este sostenido está en la quinta línea, la del [Fa]: todos los [Fa] son sostenidos.",
+          "cap": "En la línea del Fa: Fa♯",
+          "items": [
+            0
+          ],
+          "pausa": 1.0
+        },
+        {
+          "say": "Y este, en el tercer espacio, el del [Do]: todos los [Do] son sostenidos.",
+          "cap": "En el espacio del Do: Do♯",
+          "items": [
+            1
+          ],
+          "pausa": 1.0
+        },
+        {
+          "say": "Y valen en cualquier octava, como este [Fa] más abajo.",
+          "cap": "En cualquier octava",
+          "items": [
+            2
+          ],
+          "pausa": 1.0
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "clave": "sol",
+      "armadura": -2,
+      "melodico": true,
+      "acumular": true,
+      "items": [
+        {
+          "top": "Si♭",
+          "bottom": "3ª línea",
+          "note": "Bb4",
+          "sig": 0
+        },
+        {
+          "top": "Mi♭",
+          "bottom": "4º espacio",
+          "note": "Eb5",
+          "sig": 1
+        },
+        {
+          "top": "Mi♭",
+          "bottom": "otra octava",
+          "note": "Eb4",
+          "sig": 1
+        }
+      ],
+      "segs": [
+        {
+          "say": "Con bemoles es igual: este va en la tercera línea, la del [Si].",
+          "cap": "En la línea del Si: Si♭",
+          "items": [
+            0
+          ],
+          "pausa": 1.0
+        },
+        {
+          "say": "Y este, en el cuarto espacio, el del [Mi], también en otras octavas.",
+          "cap": "En el espacio del Mi: Mi♭",
+          "items": [
+            1,
+            2
+          ],
+          "pausa": 1.0
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "clave": "sol",
+      "armadura": 1,
+      "compas": "4/4",
+      "melodico": true,
+      "items": [
+        {
+          "top": "Fa♯",
+          "bottom": "armadura",
+          "note": "F#4",
+          "figura": "blanca"
+        },
+        {
+          "top": "Fa",
+          "bottom": "becuadro",
+          "note": "F4",
+          "figura": "blanca",
+          "azul": true
+        },
+        {
+          "top": "Fa♯",
+          "bottom": "otro compás",
+          "note": "F#4",
+          "figura": "redonda",
+          "barra": true
+        }
+      ],
+      "segs": [
+        {
+          "say": "En este compás, el primer [Fa] es sostenido por la armadura.",
+          "cap": "Fa♯ por la armadura",
+          "items": [
+            0
+          ],
+          "pausa": 0.5
+        },
+        {
+          "say": "Para un [Fa] natural se usa el becuadro, que anula la armadura.",
+          "cap": "Becuadro: Fa natural",
+          "items": [
+            1
+          ],
+          "pausa": 1.0
+        },
+        {
+          "say": "Vale hasta la barra: en el compás siguiente, el [Fa] vuelve a ser sostenido.",
+          "cap": "Vale hasta la barra de compás",
+          "items": [
+            2
+          ],
+          "pausa": 1.0
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "Armadura",
+          "text": "da la tonalidad",
+          "texto": true
+        },
+        {
+          "symbol": "♯ ♭",
+          "text": "en su línea o espacio",
+          "texto": true
+        },
+        {
+          "symbol": "Vale",
+          "text": "toda la canción",
+          "texto": true
+        },
+        {
+          "symbol": "Becuadro",
+          "text": "hasta la barra",
+          "texto": true
+        }
+      ],
+      "segs": [
+        {
+          "say": "En resumen, la armadura da la tonalidad, y cada alteración va en su línea o espacio.",
+          "cap": "Da la tonalidad · línea o espacio",
+          "rows": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Vale para toda la canción, y el becuadro la anula hasta la barra de compás.",
+          "cap": "Toda la canción · ♮ hasta la barra",
+          "rows": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "¡En otro minutito!",
+      "headline": "¿En qué tono está?",
+      "segs": [
+        {
+          "say": "En otro minutito: cómo saber la tonalidad mirando la armadura. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "En otro minutito: el tono por la armadura\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

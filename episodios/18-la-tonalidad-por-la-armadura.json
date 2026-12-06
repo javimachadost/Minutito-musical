@@ -1,0 +1,404 @@
+{
+  "id": "la-tonalidad-por-la-armadura",
+  "serie": "escalas",
+  "topic": "¿En qué tono está? La tonalidad por la armadura",
+  "label": "Escalas",
+  "ig_caption": "¿En qué tono está? 🎼\n\n• Los ♯ de la armadura van siempre en orden: Fa Do Sol Re La Mi Si\n• Los ♭, en el orden inverso: Si Mi La Re Sol Do Fa\n• Con sostenidos: el último + medio tono (4♯, el último es Re♯ → Mi mayor)\n• Con bemoles: el anteúltimo (4♭ → La♭ mayor). Es «bemol» porque su fundamental también está alterada\n• Un solo bemol: antes del Si viene el Fa → Fa mayor, la única con bemoles sin la fundamental alterada\n\nGuardalo para tu próxima partitura.",
+  "hashtags": [
+    "teoriamusical",
+    "armadura",
+    "tonalidad",
+    "lecturamusical",
+    "escalas",
+    "aprendemusica",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [],
+      "simbolos_texto": true,
+      "headline": "¿En qué tono está?",
+      "armaduras": [
+        {
+          "clave": "sol",
+          "armadura": 4,
+          "texto": "?"
+        },
+        {
+          "clave": "fa",
+          "armadura": -4,
+          "texto": "?"
+        }
+      ],
+      "segs": [
+        {
+          "say": "¿Sostenidos o bemoles al principio, y no sabés en qué tono está?",
+          "cap": "¿En qué tono está?"
+        },
+        {
+          "say": "¡Te lo explico en un minutito!",
+          "cap": "¡Te lo explico en un minutito!"
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "clave": "sol",
+      "melodico": true,
+      "items": [
+        {
+          "top": "Fa♯",
+          "bottom": "1 ♯",
+          "note": "F#5",
+          "armadura": 1,
+          "azul": true
+        },
+        {
+          "top": "Do♯",
+          "bottom": "2 ♯",
+          "note": "C#5",
+          "armadura": 2,
+          "azul": true
+        },
+        {
+          "top": "Sol♯",
+          "bottom": "3 ♯",
+          "note": "G#5",
+          "armadura": 3,
+          "azul": true
+        },
+        {
+          "top": "Re♯",
+          "bottom": "4 ♯",
+          "note": "D#5",
+          "armadura": 4,
+          "azul": true
+        },
+        {
+          "top": "La♯",
+          "bottom": "5 ♯",
+          "note": "A#4",
+          "armadura": 5,
+          "azul": true
+        },
+        {
+          "top": "Mi♯",
+          "bottom": "6 ♯",
+          "note": "E#5",
+          "armadura": 6,
+          "azul": true
+        },
+        {
+          "top": "Si♯",
+          "bottom": "7 ♯",
+          "note": "B#4",
+          "armadura": 7,
+          "azul": true
+        }
+      ],
+      "segs": [
+        {
+          "say": "Los sostenidos de la armadura van siempre en este orden.",
+          "cap": "Los ♯: siempre en este orden",
+          "item": -1,
+          "pausa": 0.3
+        },
+        {
+          "say": "[Fa]. [Do]. [Sol]. [Re]. [La]. [Mi]. [Si].",
+          "cap": "Fa♯ Do♯ Sol♯ Re♯ La♯ Mi♯ Si♯",
+          "items": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "pausa": 0.6,
+          "espaciar": 0.95
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "clave": "sol",
+      "melodico": true,
+      "items": [
+        {
+          "top": "Si♭",
+          "bottom": "1 ♭",
+          "note": "Bb4",
+          "armadura": -1,
+          "azul": true
+        },
+        {
+          "top": "Mi♭",
+          "bottom": "2 ♭",
+          "note": "Eb5",
+          "armadura": -2,
+          "azul": true
+        },
+        {
+          "top": "La♭",
+          "bottom": "3 ♭",
+          "note": "Ab4",
+          "armadura": -3,
+          "azul": true
+        },
+        {
+          "top": "Re♭",
+          "bottom": "4 ♭",
+          "note": "Db5",
+          "armadura": -4,
+          "azul": true
+        },
+        {
+          "top": "Sol♭",
+          "bottom": "5 ♭",
+          "note": "Gb4",
+          "armadura": -5,
+          "azul": true
+        },
+        {
+          "top": "Do♭",
+          "bottom": "6 ♭",
+          "note": "Cb5",
+          "armadura": -6,
+          "azul": true
+        },
+        {
+          "top": "Fa♭",
+          "bottom": "7 ♭",
+          "note": "Fb4",
+          "armadura": -7,
+          "azul": true
+        }
+      ],
+      "segs": [
+        {
+          "say": "Los bemoles, en el orden inverso.",
+          "cap": "Los ♭: el orden inverso",
+          "item": -1,
+          "pausa": 0.3
+        },
+        {
+          "say": "[Si]. [Mi]. [La]. [Re]. [Sol]. [Do]. [Fa].",
+          "cap": "Si♭ Mi♭ La♭ Re♭ Sol♭ Do♭ Fa♭",
+          "items": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "pausa": 0.6,
+          "espaciar": 0.95
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "clave": "sol",
+      "armadura": 4,
+      "melodico": true,
+      "acumular": true,
+      "teclado_completo": true,
+      "items": [
+        {
+          "top": "Re♯",
+          "bottom": "último ♯",
+          "note": "D#5"
+        },
+        {
+          "top": "Mi",
+          "bottom": "Mi mayor",
+          "note": "E5",
+          "azul": true
+        }
+      ],
+      "segs": [
+        {
+          "say": "Con sostenidos, mirá el último: con cuatro, es [Re] sostenido.",
+          "cap": "4♯: el último es Re♯",
+          "items": [
+            0
+          ],
+          "pausa": 0.5
+        },
+        {
+          "say": "Medio tono arriba está la tonalidad: [Mi] mayor.",
+          "cap": "Re♯ + ½ tono = Mi mayor",
+          "items": [
+            1
+          ],
+          "pausa": 1.0
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "clave": "sol",
+      "armadura": -4,
+      "melodico": true,
+      "acumular": true,
+      "teclado_completo": true,
+      "items": [
+        {
+          "top": "La♭",
+          "bottom": "La♭ mayor",
+          "note": "Ab4",
+          "azul": true,
+          "sig": 2
+        },
+        {
+          "top": "Re♭",
+          "bottom": "último ♭",
+          "note": "Db5"
+        }
+      ],
+      "segs": [
+        {
+          "say": "Con bemoles, mirá el anteúltimo. Con cuatro, el último es [Re] bemol.",
+          "cap": "4♭: el último es Re♭",
+          "items": [
+            1
+          ],
+          "pausa": 0.5
+        },
+        {
+          "say": "El anteúltimo es [La] bemol: la tonalidad es [La] bemol mayor.",
+          "cap": "El anteúltimo: La♭ mayor",
+          "items": [
+            0
+          ],
+          "pausa": 0.5
+        },
+        {
+          "say": "Es bemol porque la armadura también altera su fundamental, el [La].",
+          "cap": "La fundamental también es bemol",
+          "items": [
+            0
+          ],
+          "pausa": 1.0
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "clave": "sol",
+      "armadura": -1,
+      "melodico": true,
+      "acumular": true,
+      "teclado_completo": true,
+      "items": [
+        {
+          "top": "Fa",
+          "bottom": "para recordar",
+          "note": "F4",
+          "azul": true
+        },
+        {
+          "top": "Si♭",
+          "bottom": "único ♭",
+          "note": "Bb4",
+          "sig": 0
+        }
+      ],
+      "segs": [
+        {
+          "say": "Con un solo bemol no hay anteúltimo: ese se recuerda. Es [Fa] mayor.",
+          "cap": "1♭ = Fa mayor",
+          "items": [
+            1,
+            0
+          ],
+          "pausa": 0.5
+        },
+        {
+          "say": "Es la única tonalidad con bemoles cuya fundamental no queda alterada.",
+          "cap": "Fa: la fundamental sin alterar",
+          "items": [
+            0
+          ],
+          "pausa": 1.0
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "♯",
+          "text": "Fa Do Sol Re La Mi Si",
+          "texto": true
+        },
+        {
+          "symbol": "♭",
+          "text": "Si Mi La Re Sol Do Fa",
+          "texto": true
+        },
+        {
+          "symbol": "♯ →",
+          "text": "el último + ½ tono",
+          "texto": true
+        },
+        {
+          "symbol": "♭ →",
+          "text": "el anteúltimo",
+          "texto": true
+        },
+        {
+          "symbol": "1♭",
+          "text": "Fa mayor",
+          "texto": true
+        }
+      ],
+      "segs": [
+        {
+          "say": "En resumen. Sostenidos: [Fa], [Do], [Sol], [Re], [La], [Mi], [Si].",
+          "cap": "♯: Fa Do Sol Re La Mi Si",
+          "rows": [
+            0
+          ]
+        },
+        {
+          "say": "Bemoles: [Si], [Mi], [La], [Re], [Sol], [Do], [Fa].",
+          "cap": "♭: Si Mi La Re Sol Do Fa",
+          "rows": [
+            1
+          ]
+        },
+        {
+          "say": "Sostenidos: el último más medio tono. Bemoles: el anteúltimo.",
+          "cap": "♯: último + ½ · ♭: anteúltimo",
+          "rows": [
+            2,
+            3
+          ]
+        },
+        {
+          "say": "Y con un solo bemol, [Fa] mayor.",
+          "cap": "1♭: Fa mayor",
+          "rows": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "¡En otro minutito!",
+      "headline": "Los acordes de la escala",
+      "segs": [
+        {
+          "say": "En otro minutito: los siete acordes de la escala mayor. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "En otro minutito: los acordes de la escala\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

@@ -168,6 +168,7 @@ def compile_spec(spec):
             for g in expanded:
                 if g.get("items"):  # una frase que recorre varias casillas: se iluminan una tras otra
                     r = dict(say=g.get("say"), cap=g.get("cap", ""), item=g["items"][0], items=list(g["items"]), pausa=g.get("pausa", 0))
+                    if g.get("espaciar"): r["espaciar"] = g["espaciar"]
                     r["keys_seq"] = [notes_midi(sc["items"][i]["notes"]) if sc["items"][i].get("notes")
                                      else ([parse_note(sc["items"][i]["note"])[2]]
                                            if sc["items"][i].get("note") else Chord(sc["items"][i]["chord"]).midi if sc["items"][i].get("chord") else [])
@@ -457,7 +458,19 @@ def build(spec, out_path, workdir, preview_times=None):
         st, segs_t = (0.0 if si == 0 else t), []
         for gi, g in enumerate(sc["segs"]):
             if g.get("say"):
-                clips[(si, gi)] = voice.speak(g["say"], cache); dur = len(clips[(si, gi)]) / SR + 0.28
+                if g.get("espaciar") and g.get("items"):
+                    # una lista de nombres («[Fa]. [Do]. [Sol]…»): cada uno se dice por separado y suena justo cuando
+                    # su casilla se ilumina, uno cada «espaciar» segundos (leída de corrido, la voz los atropella)
+                    import re as _re
+                    nombres = _re.findall(r"\[([^\]]+)\]", g["say"]); paso_ = int(g["espaciar"] * SR)
+                    partes = [voice.speak(f"[{n_}].", cache) for n_ in nombres]
+                    out_ = np.zeros(paso_ * (len(partes) - 1) + len(partes[-1]), np.float32)
+                    for k_, w_ in enumerate(partes):
+                        o_ = k_ * paso_; out_[o_:o_ + len(w_)] += w_[:len(out_) - o_]
+                    clips[(si, gi)] = out_
+                else:
+                    clips[(si, gi)] = voice.speak(g["say"], cache)
+                dur = len(clips[(si, gi)]) / SR + 0.28
             elif g.get("sound") or g.get("ritmo"): dur = g.get("dur", 1.5)
             else: dur = 1.2
             dur += g.get("pausa", 0)  # «pausa»: segundos extra con la pizarra quieta al terminar la frase
@@ -503,7 +516,7 @@ def build(spec, out_path, workdir, preview_times=None):
                 c = ritmo.audio(sc["figuras"], sc.get("compas", "4/4"), sc.get("tempo", 80), SR)
                 o = int((st + 0.1) * SR); n = min(len(c), len(aud) - o); aud[o:o + n] += c[:n]
             for i, m in enumerate(g.get("unders", [])):  # acordes de las filas, uno tras otro durante la frase
-                paso = (du - g.get("pausa", 0)) / len(g["unders"])
+                paso = g.get("espaciar") or (du - (0 if sc.get("repartir") else g.get("pausa", 0))) / len(g["unders"])
                 if not m: continue
                 c = sonar(m, paso + 0.3, sc.get("melodico"), vel=0.14); o = int((st + i * paso) * SR)
                 n = min(len(c), len(aud) - o); aud[o:o + n] += c[:n]

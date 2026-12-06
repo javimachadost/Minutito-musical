@@ -165,6 +165,8 @@ def tlen(s, font): return sum(_meas.textlength(t, font=f) for t, f in _parts(s, 
 @lru_cache(maxsize=512)
 def _text_img(s, fname, size, col):
     font = F(fname, size); w = int(tlen(s, font)) + 20; h = int(size * 1.5)
+    try: h = max(h, int(font.getbbox(s)[3] + size * 0.12) + 10)  # glifos que bajan más (el ♮ de la fuente musical)
+    except Exception: pass
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 10
     sw = max(1, int(size / 40))  # trazo un poco más grueso
     for t, f in _parts(s, font):
@@ -188,6 +190,7 @@ def write(layer, s, fname, size, col, x, y, prog=1.0, anchor="c", alpha=255):
 @lru_cache(maxsize=64)
 def acc_extent(sym, size):
     """Cuánta tinta tiene una alteración por encima y por debajo de su punto de anclaje (en píxeles)."""
+    if sym == "♮": return (size * 0.62 * 0.62, size * 0.62 * 0.62)
     im = _text_img(sym, MUS, int(size), TIZA)
     bb = im.getchannel("A").getbbox()
     if not bb: return (0, 0)
@@ -208,8 +211,17 @@ def _ancla_acc(im, sym, bb):
     filas = a.sum(axis=1)
     return tp + (np.arange(len(filas)) * filas).sum() / max(1.0, filas.sum())
 
+def _becuadro(layer, size, col, x, y, alpha=255):
+    """El ♮ dibujado a mano (en la fuente queda corrido hacia abajo): dos palitos y dos barras inclinadas."""
+    d = ImageDraw.Draw(layer); h = size * 0.62; w = size * 0.2; lw = max(3, int(size / 13)); c = col + (int(alpha),)
+    d.line((x - w / 2, y - h * 0.62, x - w / 2, y + h * 0.28), fill=c, width=lw)   # palito izquierdo (arriba)
+    d.line((x + w / 2, y - h * 0.28, x + w / 2, y + h * 0.62), fill=c, width=lw)   # palito derecho (abajo)
+    for dy in (-0.16, 0.16):                                                       # barras, subiendo a la derecha
+        d.line((x - w / 2, y + h * dy + h * 0.07, x + w / 2, y + h * dy - h * 0.07), fill=c, width=lw + 2)
+
 def write_acc(layer, sym, size, col, x, y, alpha=255):
     """Dibuja una alteración alineada con su nota: el centro del ♯/♮, o la panza del ♭/𝄫, queda a la altura y."""
+    if sym == "♮": return _becuadro(layer, size, col, x, y, alpha)
     im = _text_img(sym, MUS, int(size), col)
     bb = im.getchannel("A").getbbox()
     if not bb: return
@@ -262,7 +274,7 @@ def teclado_completo(layer, d, box, a, zoom, t_scene, seed=91):
         i0 = whites.index(zl if is_white(zl) else zl - 1); i1 = whites.index(zh if is_white(zh) else zh + 1)
         d.rounded_rectangle((x0 + i0 * wk - 3, y0 - 6, x0 + (i1 + 1) * wk + 3, y1 + 6), radius=6, outline=AMARILLA + (al_,), width=3)
 
-def keyboard(layer, d, rng, box, a, diff, dcol, names, t_scene, seed=11):
+def keyboard(layer, d, rng, box, a, diff, dcol, names, t_scene, seed=11, azules=()):
     lo, hi = rng; x0, y0, x1, y1 = box
     whites = [m for m in range(lo, hi + 1) if is_white(m)]; wk = (x1 - x0) / len(whites); kh = y1 - y0
     draw_p = ease(t_scene / 0.6)  # el teclado se dibuja al entrar en la escena
@@ -271,7 +283,7 @@ def keyboard(layer, d, rng, box, a, diff, dcol, names, t_scene, seed=11):
         line(d, (x0 + i * wk, y0), (x0 + i * wk, y1), TIZA, 5, seed + 10 + i, ease((t_scene - 0.02 * i) / 0.4))
     for m in range(lo, hi + 1):  # teclas blancas resaltadas
         if is_white(m) and a.get(m, 0) > 0.02:
-            i = whites.index(m); col = dcol if m in diff else AMARILLA
+            i = whites.index(m); col = dcol if m in diff else (CELESTE if m in azules else AMARILLA)
             hatch(layer, (x0 + i * wk + 7, y0 + kh * 0.64, x0 + (i + 1) * wk - 7, y1 - 7), col, int(255 * a[m]), 8, m, 0.7)
     for m in range(lo, hi + 1):  # teclas negras
         if is_white(m) or m - 1 < lo or m + 1 > hi + 1: continue
@@ -281,7 +293,7 @@ def keyboard(layer, d, rng, box, a, diff, dcol, names, t_scene, seed=11):
         if draw_p > 0.3:
             hatch(layer, box_, TIZA, int(235 * ease((draw_p - 0.3) / 0.5)), 6, m, 0.82)
         if al > 0.02:
-            hatch(layer, box_, dcol if m in diff else AMARILLA, int(255 * al), 5, m + 1, 1.0)
+            hatch(layer, box_, dcol if m in diff else (CELESTE if m in azules else AMARILLA), int(255 * al), 5, m + 1, 1.0)
     # nombres de las notas debajo
     lab = F(HAND, max(32, min(46, wk * 0.56)))
     for m in range(lo, hi + 1):
@@ -289,7 +301,7 @@ def keyboard(layer, d, rng, box, a, diff, dcol, names, t_scene, seed=11):
         if al < 0.02: continue
         if is_white(m): i = whites.index(m); cx = x0 + (i + 0.5) * wk; yy = y1 + 30
         else: i = whites.index(m - 1); cx = x0 + (i + 1) * wk; yy = y1 + 72
-        col = dcol if m in diff else AMARILLA
+        col = dcol if m in diff else (CELESTE if m in azules else AMARILLA)
         write(layer, names.get(m) or PC_NAME[m % 12], HAND, lab.size, col, cx, yy, alpha=int(255 * al))
         if m in diff:
             circle(d, cx, yy + 4, 50, 34, dcol, 6, m, ease(al * 1.2 - 0.2))
@@ -301,8 +313,18 @@ BASE_CLAVE = {"sol": 2 + 7 * 4, "fa": 4 + 7 * 2, "do": 3 + 7 * 3}  # Mi4 · Sol2
 ARM_SOST = [("F", 5), ("C", 5), ("G", 5), ("D", 5), ("A", 4), ("E", 5), ("B", 4)]
 ARM_BEM = [("B", 4), ("E", 5), ("A", 4), ("D", 5), ("G", 4), ("C", 5), ("F", 4)]
 
+def _izq_clave(g, clave):
+    """Cuánto ocupa la clave desde el borde del pentagrama (lo que viene después arranca ahí)."""
+    if clave == "fa": return max(g * 3.6, 18 + _clef(int(g * 3.3), "𝄢").width + g * 0.7)
+    if clave == "do": return max(g * 3.6, 18 + _clef(int(g * 4.0), "𝄡").width + g * 0.5)
+    return g * 3.6
+
+def ancho_armadura(g, clave, n):
+    """Ancho de clave + armadura (para dibujar pentagramas justos, sin líneas largas vacías)."""
+    return _izq_clave(g, clave) + (abs(n) * g * 0.85 + g * 0.8 if n else 0)
+
 def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False, clave="sol", fija=False, armadura=0, sonando=None,
-          lugares_fijos=False):
+          lugares_fijos=False, sig_nuevo=None, azules=(), barras=()):
     """Pentagrama en clave de sol con el acorde en redondas. notes: lista de Note (letra, alteración, midi).
     melodico=True: las notas van una al lado de la otra (intervalos), no apiladas, para que no se tapen."""
     x0, y0, x1, y1 = box; g = min(42, (y1 - y0) / 8.2)
@@ -323,11 +345,17 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False,
     # armadura: las alteraciones fijas después de la clave (valen para toda la canción)
     sig = (ARM_SOST if armadura > 0 else ARM_BEM)[:abs(armadura)]
     sig_acc = {L: (1 if armadura > 0 else -1) for L, _ in sig}
-    izq = x0 + g * 3.6  # donde empieza el lugar para las notas (después de la clave)
+    baja = {"fa": 2, "do": 1}.get(clave, 0)  # en clave de fa la armadura va dos octavas más abajo (mismo dibujo)
+    izq = x0 + _izq_clave(g, clave)  # donde empieza el lugar para las notas (después de la clave)
     for i, (L, o) in enumerate(sig):
-        ys = bottom - (LETTERS.index(L) + 7 * o - ref) * g / 2
-        write_acc(layer, ACC_SYM[sig_acc[L]], g * 2.0, TIZA, izq + i * g * 1.25, ys, alpha=int(255 * ease((draw_p - 0.5) / 0.4)))
-    if sig: izq += len(sig) * g * 1.25 + g * 0.6
+        ys = bottom - (LETTERS.index(L) + 7 * (o - baja) - ref) * g / 2
+        # sig_nuevo = (índice, alfa): la alteración que se acaba de nombrar entra en celeste (acompaña el relato)
+        nuevo = sig_nuevo is not None and i == sig_nuevo[0]
+        al_s = ease((draw_p - 0.5) / 0.4) * (sig_nuevo[1] if nuevo else 1)
+        write_acc(layer, ACC_SYM[sig_acc[L]], g * 2.0, CELESTE if nuevo else TIZA, izq + i * g * 0.85, ys, alpha=int(255 * al_s))
+    if sig: izq += len(sig) * g * 0.85 + g * 0.8
+    def lleva_signo(n): return n.acc != sig_acc.get(n.letter, 0)  # ♯/♭ que la armadura no dice, o ♮ que la anula
+    if notes is None: return izq, bottom, g, sig_acc  # solo pentagrama, clave y armadura (para staff_compas)
     cx = ((x0 + x1) / 2 + 40) if not sig else (izq + x1) / 2; prev_step = None; shift = False  # sin armadura: igual que siempre
     # elegir la octava de escritura con menos líneas adicionales (el sonido no cambia, solo cómo se escribe)
     def rel_of(n, k): return LETTERS.index(n.letter) + 7 * ((n.midi - n.acc) // 12 - 1 + k) - ref
@@ -342,9 +370,9 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False,
     col_acc = {}
     if not melodico:
         columnas = []
-        for n in sorted([n for n in visibles if n.acc and sig_acc.get(n.letter) != n.acc], key=_step, reverse=True):
+        for n in sorted([n for n in visibles if lleva_signo(n)], key=_step, reverse=True):
             yn = bottom - (_step(n) - ref) * g / 2
-            arriba, abajo = acc_extent(ACC_SYM[n.acc], g * 2.0)
+            arriba, abajo = acc_extent(ACC_SYM[n.acc] or "♮", g * 2.0)
             rango = (yn - arriba, yn + abajo)
             c = 0
             while c < len(columnas) and any(not (rango[1] - 2 < r0 or rango[0] + 2 > r1) for r0, r1 in columnas[c]): c += 1
@@ -360,13 +388,14 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False,
         if melodico and len(notes if lugares_fijos else visibles) > 1:  # una al lado de la otra; la que lleva alteración tiene lugar extra delante
             # lugares_fijos: cada nota ya tiene su lugar desde el principio (las que se van sumando no corren a las otras)
             fila = notes if lugares_fijos else visibles
-            extra = [g * 1.0 if (v.acc and sig_acc.get(v.letter) != v.acc) else 0 for v in fila]
+            extra = [g * 1.0 if lleva_signo(v) else 0 for v in fila]
             esp = min(g * 4.6, (x1 - izq - g * 2.0 - sum(extra)) / (len(fila) - 1)); pos = fila.index(n)
             ancho = esp * (len(fila) - 1) + sum(extra[1:])
             centro = max(cx, izq + g * 1.0 + ancho / 2) if not sig else cx  # nunca encima de la clave
             x = centro - ancho / 2 + esp * pos + sum(extra[1:pos + 1])
             ant = fila[pos - 1] if pos > 0 else None
-            if ant is not None and ant.letter == n.letter and ant.acc != 0 and n.acc == 0:
+            if n.midi in barras or (ant is not None and ant.letter == n.letter and ant.acc != 0 and n.acc == 0
+                                    and not sig_acc.get(n.letter)):
                 # barra de compás solo si hace falta: una nota alterada seguida de la misma nota natural (Re♭ → Re);
                 # sin la barra, el ♭ valdría también para la segunda. (Do → Do♯ no la necesita: el ♯ es solo de la segunda)
                 bx = x - esp * 0.5
@@ -377,16 +406,81 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False,
         prev_step = step
         # sonando: todas las notas quedan escritas en tiza y la que suena se pinta de color
         col = (dcol if n.midi in sonando else TIZA) if sonando is not None else (dcol if n.midi in diff else AMARILLA)
+        if n.midi in azules: col = CELESTE
         for ls in range(-2, rel - 1, -2) if rel <= -2 else []:  # líneas adicionales abajo
             yy = bottom - ls * g / 2; line(d, (x - g * 1.1, yy), (x + g * 1.1, yy), TIZA, 5, seed + 50 + ls, al)
         for ls in range(10, rel + 1, 2) if rel >= 10 else []:  # arriba
             yy = bottom - ls * g / 2; line(d, (x - g * 1.1, yy), (x + g * 1.1, yy), TIZA, 5, seed + 60 + ls, al)
         circle(d, x, y, g * 0.72, g * 0.5, col, 8, n.midi, ease(al))
-        if n.acc and sig_acc.get(n.letter) != n.acc:  # lo que ya dice la armadura no se repite
+        if lleva_signo(n):  # lo que ya dice la armadura no se repite; si la nota la contradice, va su signo (♮ incluido)
             ax = x - (g * 1.35 if melodico else g * 1.9) - col_acc.get(n.midi, 0) * g * 1.5  # pegado a su nota
-            write_acc(layer, ACC_SYM[n.acc], g * 2.0, col, ax, y, alpha=int(255 * al))
+            write_acc(layer, ACC_SYM[n.acc] or "♮", g * 2.0, col, ax, y, alpha=int(255 * al))
         if n.midi in diff:
             write(layer, "←", SYMF, g * 1.3, col, x + g * 2.8, y, alpha=int(255 * al))
+
+FIG_ANCHO = {"negra": 3.2, "blanca": 4.0, "redonda": 5.2}  # lugar de cada figura, en espacios del pentagrama
+
+def staff_compas(layer, d, box, items, li, k, t_scene, clave="sol", armadura=0, compas="4/4", seed=121):
+    """Un fragmento escrito como en una partitura: clave, armadura, cifra de compás, figuras con plica, barras de
+    compás y doble barra final. Todos los compases miden lo mismo. Cada alteración vale hasta la barra y solo en su
+    octava; la armadura, siempre. items: casillas con "note", "figura" (negra/blanca/redonda) y "barra" (empieza un
+    compás nuevo). Todas las notas en tiza desde el principio; la que se nombra, en amarillo (o celeste si es "azul").
+    Mientras se nombra la primera nota de un compás nuevo (o las que siguen en él), la barra que lo abre va en celeste."""
+    from .theory import Note
+    x0, y0, x1, y1 = box; g = min(42, (y1 - y0) / 8.2)
+    num, den = compas.split("/")
+    sig_acc = {L: (1 if armadura > 0 else -1) for L, _ in (ARM_SOST if armadura > 0 else ARM_BEM)[:abs(armadura)]}
+    compases = [[]]
+    for i, it in enumerate(items):
+        if it.get("barra") and i > 0: compases.append([])
+        compases[-1].append(i)
+    xc = x0 + ancho_armadura(g, clave, armadura) + g * 0.2   # cifra de compás, pegada a la armadura
+    ini = xc + g * 1.6; fin = x1 - g * 0.2; M = (fin - ini) / len(compases)
+    pos = {}; barras_x = []
+    for c, idxs in enumerate(compases):
+        mx = ini + c * M; estado = {}
+        if c > 0: barras_x.append((mx, idxs))
+        paso = (M - g * 1.2) / len(idxs)
+        for j, i in enumerate(idxs):
+            n = Note(*parse_note(items[i]["note"]))
+            key = (n.letter, (n.midi - n.acc) // 12)
+            signo = n.acc != estado.get(key, sig_acc.get(n.letter, 0)); estado[key] = n.acc
+            pos[i] = (mx + g * ((1.9 if signo else 1.3) + (0.6 if c > 0 else 0)) + j * paso, n, signo)  # aire después de la barra
+    izq, bottom, g, _ = staff(layer, d, (x0, y0, fin, y1), None, {}, [], CELESTE, t_scene, seed=seed, clave=clave, armadura=armadura)
+    al0 = ease((t_scene - 0.5) / 0.4)
+    write(layer, num, TITLE, g * 2.3, TIZA, xc, bottom - 3 * g, alpha=int(255 * al0))
+    write(layer, den, TITLE, g * 2.3, TIZA, xc, bottom - 1 * g, alpha=int(255 * al0))
+    for j, (bx, idxs) in enumerate(barras_x):
+        azul = li in idxs
+        line(d, (bx, bottom), (bx, bottom - 4 * g), CELESTE if azul else TIZA, 8 if azul else 4, seed + 40 + j, al0)
+    line(d, (fin - g * 0.55, bottom), (fin - g * 0.55, bottom - 4 * g), TIZA, 4, seed + 60, al0)   # doble barra final:
+    d.rectangle((fin - g * 0.3, bottom - 4 * g, fin, bottom), fill=TIZA + (int(235 * al0),))       # fina + gruesa
+    ref = BASE_CLAVE.get(clave, BASE_CLAVE["sol"])
+    for i, it in enumerate(items):
+        x, n, signo = pos[i]
+        al = ease((t_scene - 0.6 - 0.08 * i) / 0.4)
+        if al < 0.02: continue
+        rel = LETTERS.index(n.letter) + 7 * ((n.midi - n.acc) // 12 - 1) - ref; y = bottom - rel * g / 2
+        on = i == li
+        col = (CELESTE if it.get("azul") else AMARILLA) if on else TIZA
+        for ls in range(-2, rel - 1, -2) if rel <= -2 else []:
+            yy = bottom - ls * g / 2; line(d, (x - g * 1.1, yy), (x + g * 1.1, yy), TIZA, 5, seed + 70 + ls, al)
+        for ls in range(10, rel + 1, 2) if rel >= 10 else []:
+            yy = bottom - ls * g / 2; line(d, (x - g * 1.1, yy), (x + g * 1.1, yy), TIZA, 5, seed + 80 + ls, al)
+        fig = it.get("figura", "negra"); rx, ry = g * 0.66, g * 0.48
+        if fig == "negra":
+            d.ellipse((x - rx, y - ry, x + rx, y + ry), fill=col + (int(240 * al),))
+        else:
+            circle(d, x, y, rx, ry, col, 8, seed + 90 + i, al)
+        if fig in ("negra", "blanca"):
+            # plica de 3½ espacios; si su punta cae justo sobre una línea del pentagrama, medio espacio menos
+            # (una plica que termina en una línea se confunde con una barra de compás)
+            arriba = rel < 4; fin_rel = rel + 7 if arriba else rel - 7
+            largo = 3.5 * g - (0.5 * g if (fin_rel % 2 == 0 and 0 <= fin_rel <= 8) else 0)
+            if arriba: line(d, (x + rx - 3, y), (x + rx - 3, y - largo), col, 5, seed + 100 + i, al)
+            else: line(d, (x - rx + 3, y), (x - rx + 3, y + largo), col, 5, seed + 100 + i, al)
+        if signo:
+            write_acc(layer, ACC_SYM[n.acc] or "♮", g * 2.0, col, x - g * 1.45, y, alpha=int(255 * al))
 
 # afinaciones: en theory.py (AFINACIONES), junto con la regla de escritura
 
@@ -456,7 +550,7 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
 
     keys, pkeys, diff = g.get("keys", []), pg.get("keys", []), g.get("diff", [])
     if g.get("items"):  # casillas que se iluminan una tras otra durante la frase
-        paso_i = (segs_t[gi][1] - g.get("pausa", 0)) / len(g["items"]); j_i = min(len(g["items"]) - 1, int(seg_t / paso_i))
+        paso_i = g.get("espaciar") or (segs_t[gi][1] - (0 if sc.get("repartir") else g.get("pausa", 0))) / len(g["items"]); j_i = min(len(g["items"]) - 1, int(seg_t / paso_i))
         g = dict(g, item=g["items"][j_i]); keys = g["keys_seq"][j_i]
         if j_i > 0: pkeys = g["keys_seq"][j_i - 1]; pg = dict(pg, item=g["items"][j_i - 1])
         k = ease((seg_t - j_i * paso_i) / 0.3)
@@ -483,6 +577,23 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
         underline(d, W / 2 - hw / 2, W / 2 + hw / 2, hy + 80, AMARILLA, 7, 3, ease((scene_t - 1.4) / 0.5))
         for i, (x, y, w_) in enumerate(pos):
             write(layer, "?", HAND, 100, ROJA, min(W - 50, x + w_ / 2 + 30), y - 110, ease((scene_t - 1.6 - 0.2 * i) / 0.3), alpha=220)
+    elif t == "hook" and sc.get("armaduras"):  # portada: clave + armadura, una al lado de la otra, sin líneas vacías
+        arms = sc["armaduras"][:2]; gh = 40; alto = gh * 8.2; yc = HOOK_Y0 + 290
+        anchos = [ancho_armadura(gh, ar.get("clave", "sol"), ar["armadura"]) + gh * 0.6 for ar in arms]
+        preg = [90 if ar.get("texto") else 0 for ar in arms]; sep = 90
+        total = sum(anchos) + sum(preg) + sep * (len(arms) - 1); x = W / 2 - total / 2
+        for i, ar in enumerate(arms):
+            staff(layer, d, (x, yc - alto / 2, x + anchos[i], yc + alto / 2), [], {}, [], CELESTE, scene_t - 0.3 * i, seed=301 + 9 * i,
+                  clave=ar.get("clave", "sol"), armadura=ar["armadura"])
+            if ar.get("texto"):
+                es_preg = ar["texto"] == "?"
+                write(layer, ar["texto"], HAND, 100 if es_preg else 56, ROJA if es_preg else CELESTE, x + anchos[i] + 50, yc - 20,
+                      ease((scene_t - 1.6 - 0.2 * i) / 0.3), alpha=230)
+            x += anchos[i] + preg[i] + sep
+        hs = fit(sc["headline"], TITLE, 120, 960); hy = HOOK_Y0 + 640
+        write(layer, sc["headline"], TITLE, hs, AMARILLA, W / 2, hy, ease((scene_t - 0.9) / 0.6))
+        hw = tlen(sc["headline"], F(TITLE, hs))
+        underline(d, W / 2 - hw / 2, W / 2 + hw / 2, hy + 80, AMARILLA, 7, 3, ease((scene_t - 1.4) / 0.5))
     elif t == "hook":
         if sc.get("dibujo") in ("pentagrama", "lineas_adicionales"):  # portada: un pentagrama vacío (y sus líneas adicionales)
             gp = 34; yc = HOOK_Y0 + 300
@@ -541,10 +652,11 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
         bs = min(fit(it.get("bottom", "") or "x", HAND, 46 if cw > 120 else 36, cw - 16) for it in items)
         for i, it in enumerate(items):
             cx = x0 + cw * (i + 0.5); vis = ease((scene_t - 0.12 * i) / 0.4); on = i == li
-            write(layer, it["top"], TITLE, ts, AMARILLA if on else TIZA, cx, 330, vis)
+            col_on = CELESTE if it.get("azul") else AMARILLA  # "azul": lo que el relato destaca (la tonalidad, el becuadro…)
+            write(layer, it["top"], TITLE, ts, col_on if on else TIZA, cx, 330, vis)
             arrow(d, (cx, 400), (cx, 470), GRIS, 4, 40 + i, vis)
-            write(layer, it.get("bottom", ""), HAND, bs, AMARILLA if on else TIZA, cx, 520, ease((scene_t - 0.12 * i - 0.3) / 0.4))
-            if on: circle(d, cx, 420, min(cw * 0.48, 150), 150, AMARILLA, 5, 70 + i, k)
+            write(layer, it.get("bottom", ""), HAND, bs, col_on if on else TIZA, cx, 520, ease((scene_t - 0.12 * i - 0.3) / 0.4))
+            if on: circle(d, cx, 420, min(cw * 0.48, 150), 150, col_on, 5, 70 + i, k)
         # base: pentagrama + teclado también aquí
         from .theory import Note
         notes = []
@@ -565,7 +677,10 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
         visual = sc.get("visual") or ["pentagrama", "teclado"]
         if isinstance(visual, str): visual = [visual]
         for v, box in zip(visual, _regions(len(visual), guitarra=any(v in AFINACIONES for v in visual))):
-            if v == "pentagrama":
+            if v == "pentagrama" and sc.get("compas"):  # un fragmento con figuras, cifra de compás y barras
+                staff_compas(layer, d, box, items, li, k, scene_t, clave=sc.get("clave", "sol"),
+                             armadura=sc.get("armadura", 0), compas=sc["compas"])
+            elif v == "pentagrama":
                 vistas = {}
                 completo = bool(sc.get("pentagrama_completo"))  # todas las notas escritas desde el principio
                 fijos = bool(sc.get("acumular")) and bool(sc.get("melodico"))
@@ -582,16 +697,23 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
                 a_st = {m + k_: v_ for m, v_ in a.items()}
                 vistas = {m + k_: escrito(n, inst_) for m, n in vistas.items()}
                 # notas que suenan una tras otra ("melodico"): una al lado de la otra. Notas que suenan juntas (acorde): apiladas
+                # armadura que crece casilla por casilla ("armadura" en la casilla): la última entra en celeste
+                cur = items[li] if 0 <= li < len(items) else {}
+                arm = cur.get("armadura", sc.get("armadura", 0))
+                sig_nuevo = (abs(arm) - 1, k) if "armadura" in cur and arm else ((cur["sig"], 1) if "sig" in cur else None)
+                azules = {Note(*parse_note(it["note"])).midi + k_ for it in items if it.get("azul") and it.get("note")}
+                barras = {Note(*parse_note(it["note"])).midi + k_ for it in items if it.get("barra") and it.get("note")}
                 staff(layer, d, box, list(vistas.values()),
                       {m: ease((scene_t - 0.6) / 0.5) for m in vistas} if completo else a_st, [], AMARILLA if completo else CELESTE, scene_t, melodico=bool(sc.get("melodico")),
                       clave=sc.get("clave", "sol"), fija=bool(sc.get("octava_fija")) or sc.get("clave", "sol") != "sol"
                            or any(has_octave(it.get("note", "")) for it in sc.get("items", [])),
-                      armadura=sc.get("armadura", 0), sonando=[m for m, v_ in a_st.items() if v_ > 0.5] if completo else None,
-                      lugares_fijos=fijos or completo)
+                      armadura=arm, sonando=[m for m, v_ in a_st.items() if v_ > 0.5] if completo else None,
+                      lugares_fijos=fijos or completo, sig_nuevo=sig_nuevo, azules=azules, barras=barras)
             elif v == "teclado":
                 nombres = {}
                 for n in notes: nombres.setdefault(n.midi, n.es)  # la tecla se llama como en la casilla (Re♭, no Do♯)
-                keyboard(layer, d, sc["range"], box, a, g.get("diff", []), CELESTE, nombres, scene_t)
+                keyboard(layer, d, sc["range"], box, a, g.get("diff", []), CELESTE, nombres, scene_t,
+                         azules={Note(*parse_note(it["note"])).midi for it in items if it.get("azul") and it.get("note")})
                 if sc.get("teclado_completo"):
                     teclado_completo(layer, d, (70, box[3] + 98, 1010, box[3] + 142), a, sc["range"], scene_t)
             elif v in AFINACIONES:
