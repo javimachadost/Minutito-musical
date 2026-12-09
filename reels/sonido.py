@@ -168,12 +168,14 @@ def bed_musical(total, seed=0):
 VOZ_FONDO = float(__import__("os").environ.get("FONDO_BAJO_VOZ", "0.45"))  # volumen del fondo mientras habla
 
 def ducking(total, voice_spans, chord_spans, soft_spans):
-    """Envolvente del colchón: 0 con acordes de ejemplo, 0.25 con acordes suaves, 0.55 bajo la voz, 1 en silencio."""
+    """Envolvente del colchón: 0 con acordes de ejemplo, el nivel de la voz con notas suaves debajo, 1 en silencio."""
     n = int(total * SR); env = np.ones(n, np.float32)
     def setv(spans, v, pad=0.12):
         for a, b in spans:
             i, j = max(0, int((a - pad) * SR)), min(n, int((b + pad) * SR)); env[i:j] = np.minimum(env[i:j], v)
-    setv(voice_spans, VOZ_FONDO); setv(soft_spans, 0.25); setv(chord_spans, 0.0, 0.2)
+    # con notas sueltas debajo de la voz, el fondo queda como bajo la voz (antes 0.25: casi no se oía en
+    # los vídeos donde suenan notas en casi todas las frases)
+    setv(voice_spans, VOZ_FONDO); setv(soft_spans, VOZ_FONDO); setv(chord_spans, 0.0, 0.2)
     k = int(0.08 * SR); env = np.convolve(env, np.ones(k) / k, mode="same").astype(np.float32)
     return env
 

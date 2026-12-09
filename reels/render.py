@@ -292,6 +292,22 @@ def notes_midi(names):
     return out
 
 
+def primera_palabra(clip, sr, hueco=0.07, maximo=0.55):
+    """Para un nombre suelto («Re.»): se queda con la primera palabra que suena y corta lo que sigue
+    (la voz B a veces lo repite: «Re… re»). Nunca más de «maximo» segundos, con un final suave."""
+    import numpy as np
+    hop = int(0.01 * sr); m = len(clip) // hop
+    if m < 3: return clip
+    rms = np.sqrt((clip[:m * hop].reshape(m, hop) ** 2).mean(axis=1)); voz = rms > rms.max() * 0.08
+    idx = np.where(voz)[0]
+    if len(idx) == 0: return clip
+    i = idx[0]; j = i; g = int(hueco / 0.01)
+    while j < m and (voz[j] or voz[j:j + g].any()): j += 1
+    a_, b_ = max(0, (i - 2) * hop), min(len(clip), (j + 3) * hop, (i - 2) * hop + int(maximo * sr))
+    out = clip[a_:b_].copy(); f = min(len(out) // 4, int(0.04 * sr))
+    if f > 0: out[-f:] *= np.linspace(1, 0, f)
+    return out
+
 def kb_range(ms):
     lo = min(ms) - (min(ms) % 12)
     if min(ms) % 12 >= 5:  # raíz alta (Fa, Sol, La, Si): empezar un poco antes en vez de en el Do
@@ -463,7 +479,7 @@ def build(spec, out_path, workdir, preview_times=None):
                     # su casilla se ilumina, uno cada «espaciar» segundos (leída de corrido, la voz los atropella)
                     import re as _re
                     nombres = _re.findall(r"\[([^\]]+)\]", g["say"]); paso_ = int(g["espaciar"] * SR)
-                    partes = [voice.speak(f"[{n_}].", cache) for n_ in nombres]
+                    partes = [primera_palabra(voice.speak(f"[{n_}].", cache), SR) for n_ in nombres]
                     out_ = np.zeros(paso_ * (len(partes) - 1) + len(partes[-1]), np.float32)
                     for k_, w_ in enumerate(partes):
                         o_ = k_ * paso_; out_[o_:o_ + len(w_)] += w_[:len(out_) - o_]
