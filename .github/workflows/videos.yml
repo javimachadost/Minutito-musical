@@ -69,7 +69,7 @@ jobs:
         id: g
         run: |
           mkdir -p salida
-          NOMBRE=$(python3 -c "import json,os,sys; g=sys.argv[1]; s=json.load(open(g,encoding='utf-8')); n=os.path.basename(g)[:2]; p=(n+' - ') if n.isdigit() else ''; print((p+s['topic']).replace('/','-').replace(':',' -'))" "${{ matrix.guion }}")
+          NOMBRE=$(python3 -c "import json,os,sys; g=sys.argv[1]; s=json.load(open(g,encoding='utf-8')); n=os.path.basename(g)[:2]; p=(n+' - ') if n.isdigit() else ''; print((p+s['topic']).replace('/','-').replace(':',' -').replace('? ',' - ').replace('¿','').replace('?','').replace('*','').replace('|','-').replace('<','').replace('>',''))" "${{ matrix.guion }}")
           python -m reels video "${{ matrix.guion }}" "salida/$NOMBRE.mp4"
           # copia liviana (< 3,5 MB) para subir a YouTube y TikTok desde el navegador
           SUFIJO=" (liviano)" bash herramientas/para_subir.sh salida "salida/$NOMBRE.mp4"
