@@ -234,7 +234,7 @@
         },
         {
           "say": "Vale para toda la canción, y el becuadro la anula hasta la barra de compás.",
-          "cap": "Toda la canción · ♮ hasta la barra",
+          "cap": "Toda la canción · becuadro: hasta la barra",
           "rows": [
             2,
             3

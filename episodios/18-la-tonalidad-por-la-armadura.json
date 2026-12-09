@@ -33,7 +33,7 @@
       ],
       "segs": [
         {
-          "say": "¿Sostenidos o bemoles al principio, y no sabés en qué tono está?",
+          "say": "Si ves sostenidos o bemoles al principio, ¿cómo sabés en qué tono está?",
           "cap": "¿En qué tono está?"
         },
         {
@@ -102,7 +102,7 @@
           "say": "Los sostenidos de la armadura van siempre en este orden.",
           "cap": "Los ♯: siempre en este orden",
           "item": -1,
-          "pausa": 0.3
+          "pausa": 0.18
         },
         {
           "say": "[Fa]. [Do]. [Sol]. [Re]. [La]. [Mi]. [Si].",
@@ -116,8 +116,8 @@
             5,
             6
           ],
-          "pausa": 0.6,
-          "espaciar": 0.95
+          "pausa": 0.5,
+          "espaciar": 0.8
         }
       ]
     },
@@ -181,7 +181,7 @@
           "say": "Los bemoles, en el orden inverso.",
           "cap": "Los ♭: el orden inverso",
           "item": -1,
-          "pausa": 0.3
+          "pausa": 0.18
         },
         {
           "say": "[Si]. [Mi]. [La]. [Re]. [Sol]. [Do]. [Fa].",
@@ -195,8 +195,8 @@
             5,
             6
           ],
-          "pausa": 0.6,
-          "espaciar": 0.95
+          "pausa": 0.5,
+          "espaciar": 0.8
         }
       ]
     },
@@ -227,7 +227,7 @@
           "items": [
             0
           ],
-          "pausa": 0.5
+          "pausa": 0.3
         },
         {
           "say": "Medio tono arriba está la tonalidad: [Mi] mayor.",
@@ -235,7 +235,7 @@
           "items": [
             1
           ],
-          "pausa": 1.0
+          "pausa": 0.6
         }
       ]
     },
@@ -267,7 +267,7 @@
           "items": [
             1
           ],
-          "pausa": 0.5
+          "pausa": 0.3
         },
         {
           "say": "El anteúltimo es [La] bemol: la tonalidad es [La] bemol mayor.",
@@ -275,7 +275,7 @@
           "items": [
             0
           ],
-          "pausa": 0.5
+          "pausa": 0.3
         },
         {
           "say": "Es bemol porque la armadura también altera su fundamental, el [La].",
@@ -283,7 +283,7 @@
           "items": [
             0
           ],
-          "pausa": 1.0
+          "pausa": 0.6
         }
       ]
     },
@@ -316,7 +316,7 @@
             1,
             0
           ],
-          "pausa": 0.5
+          "pausa": 0.3
         },
         {
           "say": "Es la única tonalidad con bemoles cuya fundamental no queda alterada.",
@@ -324,7 +324,7 @@
           "items": [
             0
           ],
-          "pausa": 1.0
+          "pausa": 0.6
         }
       ]
     },
@@ -392,11 +392,11 @@
     {
       "type": "cta",
       "sub": "¡En otro minutito!",
-      "headline": "Los acordes de la escala",
+      "headline": "Los grados de la escala",
       "segs": [
         {
-          "say": "En otro minutito: los siete acordes de la escala mayor. ¡Seguí a Minutito Musical para no perdértelo!",
-          "cap": "En otro minutito: los acordes de la escala\nSeguí a @minutitomusical"
+          "say": "En otro minutito: la escala mayor y sus grados. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "En otro minutito: los grados de la escala\nSeguí a @minutitomusical"
         }
       ]
     }

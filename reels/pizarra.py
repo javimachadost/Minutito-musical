@@ -324,7 +324,7 @@ def ancho_armadura(g, clave, n):
     return _izq_clave(g, clave) + (abs(n) * g * 0.85 + g * 0.8 if n else 0)
 
 def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False, clave="sol", fija=False, armadura=0, sonando=None,
-          lugares_fijos=False, sig_nuevo=None, azules=(), barras=()):
+          lugares_fijos=False, sig_nuevo=None, azules=(), barras=(), reserva_sig=0):
     """Pentagrama en clave de sol con el acorde en redondas. notes: lista de Note (letra, alteración, midi).
     melodico=True: las notas van una al lado de la otra (intervalos), no apiladas, para que no se tapen."""
     x0, y0, x1, y1 = box; g = min(42, (y1 - y0) / 8.2)
@@ -353,7 +353,10 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False,
         nuevo = sig_nuevo is not None and i == sig_nuevo[0]
         al_s = ease((draw_p - 0.5) / 0.4) * (sig_nuevo[1] if nuevo else 1)
         write_acc(layer, ACC_SYM[sig_acc[L]], g * 2.0, CELESTE if nuevo else TIZA, izq + i * g * 0.85, ys, alpha=int(255 * al_s))
-    if sig: izq += len(sig) * g * 0.85 + g * 0.8
+    # reserva_sig: lugar para una armadura más larga que la actual (la que se va armando de a una), así las notas
+    # quedan siempre en la misma vertical aunque la armadura crezca
+    n_sig = max(len(sig), reserva_sig)
+    if n_sig: izq += n_sig * g * 0.85 + g * 0.8
     def lleva_signo(n): return n.acc != sig_acc.get(n.letter, 0)  # ♯/♭ que la armadura no dice, o ♮ que la anula
     if notes is None: return izq, bottom, g, sig_acc  # solo pentagrama, clave y armadura (para staff_compas)
     cx = ((x0 + x1) / 2 + 40) if not sig else (izq + x1) / 2; prev_step = None; shift = False  # sin armadura: igual que siempre
@@ -692,6 +695,10 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
                     for n in notes[k_pref or 0:]:
                         if n.midi not in orden_m: orden_m.append(n.midi)
                     vistas = {m: vistas[m] for m in orden_m if m in vistas} | {m: v_ for m, v_ in vistas.items() if m not in orden_m}
+                # armadura que se arma de a una: solo la nota de la casilla actual, siempre en la misma vertical
+                if any("armadura" in it for it in items) and 0 <= li < len(items) and items[li].get("note"):
+                    m_act = Note(*parse_note(items[li]["note"])).midi
+                    vistas = {m: v_ for m, v_ in vistas.items() if m == m_act}
                 # guitarra o bajo en la escena: el pentagrama muestra la nota ESCRITA (una octava arriba de lo que suena)
                 inst_ = instrumento_de(sc); k_ = ESCRITURA.get(inst_ or "", 0)
                 a_st = {m + k_: v_ for m, v_ in a.items()}
@@ -708,7 +715,8 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
                       clave=sc.get("clave", "sol"), fija=bool(sc.get("octava_fija")) or sc.get("clave", "sol") != "sol"
                            or any(has_octave(it.get("note", "")) for it in sc.get("items", [])),
                       armadura=arm, sonando=[m for m, v_ in a_st.items() if v_ > 0.5] if completo else None,
-                      lugares_fijos=fijos or completo, sig_nuevo=sig_nuevo, azules=azules, barras=barras)
+                      lugares_fijos=fijos or completo, sig_nuevo=sig_nuevo, azules=azules, barras=barras,
+                      reserva_sig=max([abs(it.get("armadura", 0)) for it in items] + [0]))
             elif v == "teclado":
                 nombres = {}
                 for n in notes: nombres.setdefault(n.midi, n.es)  # la tecla se llama como en la casilla (Re♭, no Do♯)
