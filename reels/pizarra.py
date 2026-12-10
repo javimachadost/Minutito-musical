@@ -782,6 +782,32 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
                     for kk in range(BAND[fg]):
                         yy = yc + rh * 0.2 - st + kk * gap * 1.6
                         d.line((a_, yy, b_, yy), fill=col + (int(240 * vis),), width=max(2, int(gap)))
+    elif t == "pares":  # lista doble: cada figura al lado de su silencio, sin pentagrama
+        from . import ritmo
+        filas = sc.get("filas", ["r", "b", "n", "c", "s", "f", "x"])
+        NOM1 = {"r": "Redonda", "b": "Blanca", "n": "Negra", "c": "Corchea", "s": "Semicorchea", "f": "Fusa", "x": "Semifusa"}
+        prev = [i for gg in sc["segs"][:gi] for i in gg.get("filas", [])]
+        cur = None
+        if g.get("filas"):
+            paso = segs_t[gi][1] / len(g["filas"]); j = min(len(g["filas"]) - 1, int(seg_t / paso))
+            cur = g["filas"][j]; prev += g["filas"][:j + 1]
+        hasta = max(prev) if prev else -1
+        if sc.get("titulo"):
+            write(layer, sc["titulo"], TITLE, fit(sc["titulo"], TITLE, 100, 960), TIZA, W / 2, 290, ease(scene_t / 0.5))
+        xf, xs_ = 640, 900; y0 = 380; rh = min(140, 980 / len(filas)); gg_ = 27
+        hv = ease((scene_t - 0.3) / 0.4)
+        write(layer, "Figura", HAND, 48, GRIS, xf, y0, hv); write(layer, "Silencio", HAND, 48, GRIS, xs_, y0, hv)
+        tam = min(fit(NOM1[q], HAND, 60, 400) for q in filas)
+        for i, fg in enumerate(filas):
+            if i > hasta: continue
+            yc = y0 + (i + 0.8) * rh
+            vis = 1.0 if i != cur else ease((seg_t - (g["filas"].index(i) * segs_t[gi][1] / len(g["filas"]))) / 0.4)
+            col = AMARILLA if i == cur else TIZA
+            yh = yc + rh * 0.18   # altura de la cabeza: las plicas no llegan a la línea de la fila de arriba
+            write(layer, NOM1[fg], HAND, tam, col, 60, yh - gg_ * 0.2, vis, anchor="l")
+            ritmo.figura_sola(layer, d, xf, yh, gg_, fg, False, col, vis, seed=700 + i * 5)
+            ritmo.figura_sola(layer, d, xs_, yh - gg_ * 0.5, gg_, fg, True, col, vis, seed=760 + i * 5)
+            if i < len(filas) - 1: line(d, (60, yc + rh * 0.45), (W - 60, yc + rh * 0.45), GRIS, 2, 820 + i, vis, 110)
     elif t == "summary":
         rows = sc["rows"]; r = g.get("row", -1); rh = min(190, 1000 / len(rows)); y0 = 230
         if g.get("rows"):  # la fila iluminada avanza a lo largo de la frase

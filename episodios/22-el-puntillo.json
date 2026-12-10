@@ -1,0 +1,171 @@
+{
+  "id": "el-puntillo",
+  "serie": "ritmo",
+  "topic": "El puntillo",
+  "label": "Ritmo",
+  "ig_caption": "El puntillo ⏺\n\n• El puntillo le suma a la nota la mitad de lo que dura\n• Blanca con puntillo: 2 + 1 = 3 tiempos\n• Negra con puntillo: 1 + ½ = 1½ tiempos\n\nGuardalo y contá cada tiempo en voz alta.",
+  "hashtags": [
+    "teoriamusical",
+    "ritmo",
+    "figurasmusicales",
+    "lecturamusical",
+    "aprendemusica",
+    "musicos",
+    "puntillo"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [],
+      "headline": "El puntillo",
+      "segs": [
+        {
+          "say": "¿Qué hace ese puntito al lado de una nota?",
+          "cap": "¿Y ese puntito?"
+        },
+        {
+          "say": "¡Te lo explico en un minutito!",
+          "cap": "¡Te lo explico en un minutito!"
+        }
+      ]
+    },
+    {
+      "type": "ritmo",
+      "titulo": "Blanca",
+      "compas": "4/4",
+      "figuras": [
+        "b",
+        "b"
+      ],
+      "tempo": 72,
+      "nombres": true,
+      "segs": [
+        {
+          "say": "Ya sabés que la blanca dura dos tiempos.",
+          "cap": "Blanca = 2 tiempos",
+          "resaltar": [
+            0
+          ]
+        },
+        {
+          "tocar": true,
+          "cap": "1 – 2 · 3 – 4"
+        }
+      ]
+    },
+    {
+      "type": "ritmo",
+      "titulo": "Blanca con puntillo",
+      "compas": "4/4",
+      "figuras": [
+        "b.",
+        "n"
+      ],
+      "tempo": 72,
+      "nombres": true,
+      "segs": [
+        {
+          "say": "El puntillo le suma la mitad de lo que dura la nota.",
+          "cap": "Puntillo = + la mitad",
+          "resaltar": [
+            0
+          ]
+        },
+        {
+          "say": "La mitad de dos es uno: la blanca con puntillo dura tres tiempos.",
+          "cap": "2 + 1 = 3 tiempos",
+          "resaltar": [
+            0
+          ]
+        },
+        {
+          "tocar": true,
+          "cap": "1 – 2 – 3 · 4"
+        }
+      ]
+    },
+    {
+      "type": "ritmo",
+      "titulo": "Negra con puntillo",
+      "compas": "4/4",
+      "figuras": [
+        "n.",
+        "c",
+        "n.",
+        "c"
+      ],
+      "tempo": 72,
+      "nombres": false,
+      "segs": [
+        {
+          "say": "Con la negra pasa lo mismo: uno más medio, un tiempo y medio.",
+          "cap": "1 + ½ = 1½ tiempos",
+          "resaltar": [
+            0,
+            2
+          ]
+        },
+        {
+          "say": "Por eso suele ir con una corchea, que completa los dos tiempos.",
+          "cap": "1½ + ½ = 2",
+          "resaltar": [
+            1,
+            3
+          ]
+        },
+        {
+          "tocar": true,
+          "cap": "1 – – y · 3 – – y"
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "Puntillo",
+          "text": "+ la mitad",
+          "texto": true
+        },
+        {
+          "symbol": "Blanca con puntillo",
+          "text": "3 tiempos",
+          "texto": true
+        },
+        {
+          "symbol": "Negra con puntillo",
+          "text": "1½ tiempos",
+          "texto": true
+        }
+      ],
+      "segs": [
+        {
+          "say": "En resumen, el puntillo suma la mitad del valor de la nota.",
+          "cap": "Puntillo: + la mitad",
+          "rows": [
+            0
+          ]
+        },
+        {
+          "say": "La blanca con puntillo dura tres tiempos, y la negra con puntillo, uno y medio.",
+          "cap": "Blanca 3 · Negra 1½",
+          "rows": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "¡En otro minutito!",
+      "headline": "La ligadura",
+      "segs": [
+        {
+          "say": "En otro minutito: la ligadura. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "En otro minutito: la ligadura\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

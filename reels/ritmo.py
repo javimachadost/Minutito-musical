@@ -173,7 +173,7 @@ def dibujar(layer, d, box, figuras, comp, t_scene, actual=None, pulso=None, resa
         col = AMARILLA if (e["idx"] == actual or e["idx"] in resaltar) else TIZA
         x = xpos(e)
         if e["silencio"]:
-            _silencio(layer, e["fig"], g, col, x, mid, int(255 * vis))
+            _silencio(layer, e["fig"], g, col, x, mid, int(255 * vis), d=d)
         else:
             lleno = e["fig"] in "ncsfx"
             if e["fig"] == "r": w_ = rx * 1.15
@@ -227,9 +227,19 @@ def dibujar(layer, d, box, figuras, comp, t_scene, actual=None, pulso=None, resa
                       ease((t_scene - 0.8) / 0.4))
 
 
-def _silencio(layer, fig, g, col, x, mid, alpha):
-    """Silencio en su lugar: el de redonda cuelga de la 4ª línea, el de blanca se apoya en la 3ª, el resto centrado."""
+def _silencio(layer, fig, g, col, x, mid, alpha, d=None, linea=False):
+    """Silencio en su lugar. El de redonda y el de blanca son un rectángulo lleno (no un dibujo con sombrero):
+    el de redonda cuelga por debajo de la 4ª línea y el de blanca se apoya por encima de la 3ª. La línea es la del
+    pentagrama; fuera del pentagrama (linea=True) se dibuja un pedacito de línea. El resto, con su signo."""
     from .pizarra import _text_img, MUS
+    if fig in "rb" and d is not None:
+        w, h = g * 0.75, g * 0.5
+        ly = mid if linea else (mid - g if fig == "r" else mid)   # la línea que toca: 4ª (redonda) o 3ª (blanca); suelto, la propia
+        y_a, y_b = (ly, ly + h) if fig == "r" else (ly - h, ly)
+        d.rectangle((x - w, y_a, x + w, y_b), fill=col + (alpha,))
+        if linea:
+            d.line((x - w * 1.7, ly, x + w * 1.7, ly), fill=col + (alpha,), width=4)
+        return
     size = g * (3.0 if fig in "rb" else 3.6)
     im = _text_img(SILENCIO_GLIFO[fig], MUS, int(size), col)
     bb = im.getchannel("A").getbbox()
@@ -241,6 +251,23 @@ def _silencio(layer, fig, g, col, x, mid, alpha):
     if alpha < 255:
         im = im.copy(); im.putalpha(im.getchannel("A").point(lambda p: int(p * alpha / 255)))
     layer.alpha_composite(im, (int(x - (l + r) / 2), int(y - ancla)))
+
+
+def figura_sola(layer, d, x, mid, g, fig, silencio, col, vis, seed=600):
+    """Una figura o un silencio suelto, sin pentagrama (para listas): mid es la altura de la cabeza."""
+    from .pizarra import line
+    if vis <= 0: return
+    if silencio:
+        _silencio(layer, fig, g, col, x, mid, int(255 * vis), d=d, linea=True); return
+    rx, ry = g * 0.78, g * 0.56; lleno = fig in "ncsfx"
+    w_ = rx * 1.15 if fig == "r" else rx * (0.8 if lleno else 0.9)
+    _cabeza(d, x, mid, w_, ry * (0.82 if lleno else 0.92), col, lleno, vis, recta=fig == "r")
+    if fig != "r":
+        sx = x + w_ - 3; stem = 3.0 * g
+        line(d, (sx, mid), (sx, mid - stem), col, 5, seed, vis)
+        for k in range(BANDERAS.get(fig, 0)):
+            yy = mid - stem + k * g * 0.9
+            line(d, (sx, yy), (sx + g * 1.1, yy + g * 1.3), col, 5, seed + 1 + k, vis)
 
 
 def _cabeza(d, x, y, rx, ry, col, llena, vis, recta=False):
