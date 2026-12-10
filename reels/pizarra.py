@@ -746,7 +746,42 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
                 paso = 4 / den
                 pulso = (int(tb // largo), int((tb % largo) // paso))
         ritmo.dibujar(layer, d, (50, 520, 1030, 1250), sc["figuras"], comp, scene_t, actual=actual, pulso=pulso,
-                      resaltar=g.get("resaltar", []), nombres=sc.get("nombres", False))
+                      resaltar=g.get("resaltar", []), nombres=sc.get("nombres", False), escala=sc.get("escala", 1.0))
+    elif t == "arbol":  # el árbol de las figuras: cada fila tiene el doble de figuras que la de arriba
+        filas = sc.get("filas", ["r", "b", "n", "c", "s", "f", "x"])
+        NOMS = {"r": "Redonda", "b": "Blancas", "n": "Negras", "c": "Corcheas", "s": "Semicorcheas", "f": "Fusas", "x": "Semifusas"}
+        BAND = {"c": 1, "s": 2, "f": 3, "x": 4}
+        prev = [i for gg in sc["segs"][:gi] for i in gg.get("filas", [])]
+        cur = None
+        if g.get("filas"):
+            paso = segs_t[gi][1] / len(g["filas"]); j = min(len(g["filas"]) - 1, int(seg_t / paso))
+            cur = g["filas"][j]; k = ease((seg_t - j * paso) / 0.3); prev += g["filas"][:j + 1]
+        hasta = max(prev) if prev else -1
+        if sc.get("titulo"):
+            write(layer, sc["titulo"], TITLE, fit(sc["titulo"], TITLE, 100, 960), TIZA, W / 2, 290, ease(scene_t / 0.5))
+        y0, rh = 430, min(130, 880 / len(filas)); xa, xb = 370, 1040  # aire entre el número y las figuras
+        for i, fg in enumerate(filas):
+            if i > hasta: continue
+            n = 2 ** i; esp = (xb - xa) / n; yc = y0 + i * rh
+            vis = 1.0 if i != cur else ease((seg_t - (g["filas"].index(i) * segs_t[gi][1] / len(g["filas"]))) / 0.4)
+            col = AMARILLA if i == cur else TIZA
+            nm_ = NOMS[fg] if n > 1 else "Redonda"
+            write(layer, nm_, HAND, min(fit(NOMS[q], HAND, 46, 225) for q in filas), col, 40, yc + rh * 0.1, vis, anchor="l")
+            write(layer, str(n), TITLE, 44, col, 318, yc + rh * 0.1, vis)
+            rx = min(26, esp * 0.38); ry = rx * 0.72; st = min(rx * 3.4, rh * 0.55)
+            lleno = fg in "ncsfx"; xs = []
+            for j_ in range(n):
+                x = xa + esp * (j_ + 0.5); xs.append(x); y = yc + rh * 0.2
+                if lleno: d.ellipse((x - rx, y - ry, x + rx, y + ry), fill=col + (int(240 * vis),))
+                else: circle(d, x, y, rx * (1.25 if fg == "r" else 1), ry * 1.1, col, 4, 500 + i * 7 + j_ % 5, vis)
+                if fg != "r": d.line((x + rx - 1, y, x + rx - 1, y - st), fill=col + (int(240 * vis),), width=3 if rx > 6 else 2)
+            if fg in BAND:  # barras: se agrupan de a una negra (2 corcheas, 4 semicorcheas, 8 fusas, 16 semifusas)
+                grupo = n // 4; gap = max(2.5, st * 0.13)
+                for gi_ in range(4):
+                    a_ = xs[gi_ * grupo] + rx - 1; b_ = xs[gi_ * grupo + grupo - 1] + rx - 1
+                    for kk in range(BAND[fg]):
+                        yy = yc + rh * 0.2 - st + kk * gap * 1.6
+                        d.line((a_, yy, b_, yy), fill=col + (int(240 * vis),), width=max(2, int(gap)))
     elif t == "summary":
         rows = sc["rows"]; r = g.get("row", -1); rh = min(190, 1000 / len(rows)); y0 = 230
         if g.get("rows"):  # la fila iluminada avanza a lo largo de la frase

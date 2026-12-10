@@ -226,6 +226,9 @@ def compile_spec(spec):
                     r["dur"] = ritmo.duracion(sc["figuras"], sc.get("compas", "4/4"), sc.get("tempo", 80)) + 0.6
                 if r["say"] is None: del r["say"]
                 segs.append(r)
+        elif t == "arbol":
+            for g in sc["segs"]:
+                segs.append(dict(say=g["say"], cap=g.get("cap", ""), filas=list(g.get("filas", []))))
         elif t == "summary":
             for g in sc["segs"]:
                 r = dict(say=g["say"], cap=g.get("cap", ""), row=g.get("row", -1))

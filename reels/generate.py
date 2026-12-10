@@ -74,7 +74,7 @@ def validate(spec):
         except Exception as e: errs.append(f"{where}: {e}")
     for i, s in enumerate(sc):
         t = s.get("type"); w = f"escena {i + 1} ({t})"
-        if t not in ("hook", "chord", "grid", "summary", "cta", "ritmo"): errs.append(f"{w}: tipo desconocido."); continue
+        if t not in ("hook", "chord", "grid", "summary", "cta", "ritmo", "arbol"): errs.append(f"{w}: tipo desconocido."); continue
         if t == "ritmo":
             from .ritmo import validar as validar_ritmo
             for e in validar_ritmo(s.get("figuras", []), s.get("compas", "4/4")): errs.append(f"{w}: {e}.")

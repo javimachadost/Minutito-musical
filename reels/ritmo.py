@@ -13,10 +13,12 @@ y segs con "say" (se ve el ritmo quieto, "resaltar": [índices] en amarillo) o "
 import re
 import numpy as np
 
-FIG = {"r": 4.0, "b": 2.0, "n": 1.0, "c": 0.5, "s": 0.25}
-NOMBRE = {"r": "redonda", "b": "blanca", "n": "negra", "c": "corchea", "s": "semicorchea"}
-SILENCIO_GLIFO = {"r": "𝄻", "b": "𝄼", "n": "𝄽", "c": "𝄾", "s": "𝄿"}
-TOKEN = re.compile(r"^(-)?(t3)?([rbncs])(\.)?$")
+FIG = {"r": 4.0, "b": 2.0, "n": 1.0, "c": 0.5, "s": 0.25, "f": 0.125, "x": 0.0625}
+NOMBRE = {"r": "redonda", "b": "blanca", "n": "negra", "c": "corchea", "s": "semicorchea", "f": "fusa", "x": "semifusa"}
+SILENCIO_GLIFO = {"r": "𝄻", "b": "𝄼", "n": "𝄽", "c": "𝄾", "s": "𝄿", "f": "𝅀", "x": "𝅁"}
+BANDERAS = {"c": 1, "s": 2, "f": 3, "x": 4}   # corchetes (o barras) de cada figura
+# "~" al final: ligada a la figura siguiente (se toca la primera y se sostiene la suma)
+TOKEN = re.compile(r"^(-)?(t3)?([rbncsfx])(\.)?(~)?$")
 
 
 def compas(s):
@@ -33,9 +35,10 @@ def parse(figuras, comp="4/4"):
             c += 1; t = c * largo; continue
         m = TOKEN.match(tok)
         if not m: raise ValueError(f"Figura desconocida: {tok!r}")
-        rest, tres, f, dot = m.groups()
+        rest, tres, f, dot, lig = m.groups()
         dur = FIG[f] * (1.5 if dot else 1) * (2 / 3 if tres else 1)
-        ev.append(dict(fig=f, silencio=bool(rest), puntillo=bool(dot), tresillo=bool(tres), inicio=t, dur=dur, compas=c, idx=idx))
+        ev.append(dict(fig=f, silencio=bool(rest), puntillo=bool(dot), tresillo=bool(tres), ligada=bool(lig),
+                       inicio=t, dur=dur, compas=c, idx=idx))
         t += dur; idx += 1
     return ev
 
@@ -79,10 +82,17 @@ def audio(figuras, comp, tempo, sr=44100, nota=67):
     while t < total / beat - 1e-6:
         acento = abs((t % largo)) < 1e-6
         sonido._add(out, click(acento, sr), t * beat); t += paso; k += 1
-    for e in parse(figuras, comp):
-        if e["silencio"]: continue
-        d = max(0.12, e["dur"] * beat * 0.92)
-        sonido._add(out, sonido.rhodes_chord([nota], d, vel=0.32, strum=0), e["inicio"] * beat)
+    ev = parse(figuras, comp)
+    for i, e in enumerate(ev):
+        if e["silencio"] or (i > 0 and ev[i - 1]["ligada"]): continue  # la nota ligada no se vuelve a tocar
+        largo_ = e["dur"]; j = i
+        while ev[j]["ligada"] and j + 1 < len(ev): j += 1; largo_ += ev[j]["dur"]  # se sostiene la suma
+        d = max(0.05, largo_ * beat * 0.92)
+        # el Rhodes necesita al menos ~0.3 s para armarse: se genera largo y se corta a la duración real
+        c = sonido.rhodes_chord([nota], max(0.35, d), vel=0.32, strum=0)
+        n_ = min(len(c), int((d + 0.03) * sr)); c = c[:n_].copy(); f_ = min(n_ // 3, int(0.025 * sr))
+        if f_ > 0: c[-f_:] *= np.linspace(1, 0, f_)
+        sonido._add(out, c, e["inicio"] * beat)
     return out
 
 
@@ -96,12 +106,12 @@ def click(acento=False, sr=44100):
 
 # ---------------------------------------------------------------- dibujo
 
-def dibujar(layer, d, box, figuras, comp, t_scene, actual=None, pulso=None, resaltar=(), nombres=False, seed=40):
+def dibujar(layer, d, box, figuras, comp, t_scene, actual=None, pulso=None, resaltar=(), nombres=False, seed=40, escala=1.0):
     """Pentagrama con la cifra de compás y las figuras (todas en la línea de Si).
     actual: índice de la figura que suena (amarilla) · pulso: tiempo del compás que se cuenta (0, 1, 2…)."""
     from .pizarra import line, circle, write, TIZA, AMARILLA, GRIS, TITLE, HAND, MUS, ease
     x0, y0, x1, y1 = box
-    g = min(50, (y1 - y0) / 9)
+    g = min(50, (y1 - y0) / 9) * escala  # escala < 1: muchas figuras por compás (fusas, semifusas)
     mid = y0 + (y1 - y0) * 0.42; bottom = mid + 2 * g
     draw_p = ease(t_scene / 0.6)
     for i in range(5):
@@ -114,35 +124,42 @@ def dibujar(layer, d, box, figuras, comp, t_scene, actual=None, pulso=None, resa
     write(layer, str(den), TITLE, g * 2.6, TIZA, tx, mid + g, draw_p)
     ev = parse(figuras, comp)
     n_comp = 1 + figuras.count("|")
-    ax0 = x0 + 120; ancho = (x1 - 20 - ax0) / n_comp
-    # espaciado: cada figura ocupa un lugar según su duración, con un mínimo para que las cortas no se pisen
-    peso = lambda e: 0.9 + 0.55 * e["dur"]
-    pos = {}
+    ax0 = x0 + 120; total_w = x1 - 20 - ax0
+    # Espaciado como en una partitura: todos los compases miden lo mismo (como una regla: 4 cm = un compás) y
+    # adentro cada figura ocupa según lo que dura (redonda todo, blanca la mitad, negra un cuarto…). No es exacto:
+    # las figuras cortas tienen un mínimo para que no se pisen, así que da la impresión, no el cálculo.
+    # los silencios cortos (semicorchea, fusa, semifusa) son altos y con banderitas: necesitan su lugar
+    peso = lambda e: max(e["dur"] ** 0.8 + 0.4, 1.5 if e["silencio"] and e["fig"] in "csfx" else 0)
+    PAD_I, PAD_F = 0.06, 0.04   # aire al principio y al final de cada compás (fracción del compás)
+    ancho = total_w / n_comp
+    mstart = [ax0 + c * ancho for c in range(n_comp + 1)]
+    # cada figura queda centrada en su espacio: nada toca las barras y las negras quedan parejas en el compás
+    pos, slot = {}, {}
     for c in range(n_comp):
         del_c = [e for e in ev if e["compas"] == c]
-        tot = sum(peso(e) for e in del_c) or 1; acc = 0.0
+        tot = sum(peso(e) for e in del_c) or 1; util = ancho * (1 - PAD_I - PAD_F); acc = 0.0
         for e in del_c:
-            pos[e["idx"]] = ax0 + c * ancho + 40 + acc / tot * (ancho - 70); acc += peso(e)
-        if len(del_c) == 1 and del_c[0]["silencio"]:  # silencio de compás entero: centrado
-            pos[del_c[0]["idx"]] = ax0 + c * ancho + ancho / 2 - 10
+            xs = mstart[c] + ancho * PAD_I + acc / tot * util; w = peso(e) / tot * util
+            slot[e["idx"]] = (xs, w); pos[e["idx"]] = xs + w / 2; acc += peso(e)
     def xpos(e): return pos[e["idx"]]
-    def x_tiempo(c, b_inicio):  # dónde cae un tiempo del compás (para el conteo)
-        del_c = [e for e in ev if e["compas"] == c]
-        tb = c * largo + b_inicio
-        for e in del_c:
-            if e["inicio"] - 1e-6 <= tb < e["inicio"] + e["dur"] - 1e-6:
-                sig = next((pos[f["idx"]] for f in del_c if f["idx"] == e["idx"] + 1), ax0 + (c + 1) * ancho - 30)
-                return pos[e["idx"]] + (tb - e["inicio"]) / e["dur"] * (sig - pos[e["idx"]])
-        return ax0 + c * ancho + 40 + b_inicio / largo * (ancho - 70)
+    def x_tiempo(c, b_inicio, paso=1.0):  # el conteo va en el centro de cada tiempo, dentro del espacio de la figura que suena
+        tc = c * largo + b_inicio + paso / 2
+        for e in ev:
+            if e["compas"] == c and e["inicio"] - 1e-6 <= tc < e["inicio"] + e["dur"] - 1e-6:
+                xs, w = slot[e["idx"]]
+                return xs + (tc - e["inicio"]) / e["dur"] * w
+        return mstart[c] + (b_inicio + paso / 2) / largo * ancho
     for c in range(1, n_comp + 1):  # barras de compás (la última, doble)
-        bx = ax0 + c * ancho - 8
+        bx = mstart[c] - 8
         line(d, (bx, bottom), (bx, bottom - 4 * g), TIZA, 4, seed + 20 + c, draw_p)
         if c == n_comp: line(d, (bx + 10, bottom), (bx + 10, bottom - 4 * g), TIZA, 9, seed + 30, draw_p)
-    # corcheas/semicorcheas del mismo tiempo van unidas con una barra
+    # corcheas (y más chicas) del mismo tiempo van unidas con barras; en 6/8 el tiempo es la negra con puntillo
+    unidad = 1.5 if (den == 8 and num % 3 == 0) else 1.0
+    tiempo_de = lambda e: int((e["inicio"] + 1e-6) / unidad)
     grupos, cur = [], []
     for e in ev:
-        unible = e["fig"] in "cs" and not e["silencio"] and not e["puntillo"]
-        if unible and cur and int(cur[-1]["inicio"] + 1e-6) == int(e["inicio"] + 1e-6) and cur[-1]["compas"] == e["compas"]:
+        unible = e["fig"] in "csfx" and not e["silencio"] and not e["puntillo"]
+        if unible and cur and tiempo_de(cur[-1]) == tiempo_de(e) and cur[-1]["compas"] == e["compas"]:
             cur.append(e)
         else:
             if len(cur) > 1: grupos.append(cur)
@@ -154,11 +171,11 @@ def dibujar(layer, d, box, figuras, comp, t_scene, actual=None, pulso=None, resa
         vis = ease((t_scene - 0.35 - 0.12 * e["idx"]) / 0.4)
         if vis <= 0: continue
         col = AMARILLA if (e["idx"] == actual or e["idx"] in resaltar) else TIZA
-        x = xpos(e) + (rx if e["fig"] == "r" else 0)
+        x = xpos(e)
         if e["silencio"]:
             _silencio(layer, e["fig"], g, col, x, mid, int(255 * vis))
         else:
-            lleno = e["fig"] in "ncs"
+            lleno = e["fig"] in "ncsfx"
             if e["fig"] == "r": w_ = rx * 1.15
             elif lleno: w_ = rx * 0.8       # cabeza llena: más chica y compacta, como en la partitura
             else: w_ = rx * 0.9
@@ -166,8 +183,8 @@ def dibujar(layer, d, box, figuras, comp, t_scene, actual=None, pulso=None, resa
             if e["fig"] != "r":
                 sx = x + w_ - 3
                 line(d, (sx, mid), (sx, mid - stem), col, 5, seed + 70 + e["idx"], vis)
-                if e["fig"] in "cs" and e["idx"] not in en_grupo:  # corchete
-                    for k in range(1 if e["fig"] == "c" else 2):
+                if e["fig"] in BANDERAS and e["idx"] not in en_grupo:  # corchetes
+                    for k in range(BANDERAS[e["fig"]]):
                         yy = mid - stem + k * g * 0.9
                         line(d, (sx, yy), (sx + g * 1.1, yy + g * 1.3), col, 5, seed + 80 + e["idx"] + k, vis)
         if e["puntillo"]:
@@ -176,24 +193,35 @@ def dibujar(layer, d, box, figuras, comp, t_scene, actual=None, pulso=None, resa
                               int(ev[e["idx"] - 1]["inicio"] + 1e-6) != int(e["inicio"] + 1e-6)):
             write(layer, "3", HAND, g * 1.4, col, x + g * 1.6, mid - stem - g * 1.4, alpha=int(255 * vis))
         if nombres and len(ev) <= 4 * n_comp:  # con muchas figuras, los nombres no entran
-            nm = ("silencio de " if e["silencio"] else "") + NOMBRE[e["fig"]] + (" con puntillo" if e["puntillo"] else "")
+            # el silencio se nombra solo «silencio» (el título ya dice de qué figura): el nombre largo se pisaba
+            nm = "silencio" if e["silencio"] else NOMBRE[e["fig"]] + (" con puntillo" if e["puntillo"] else "")
             write(layer, nm, HAND, g * 1.05, col, x, bottom + g * 2.0, alpha=int(255 * vis))
     for gr in grupos:  # barras que unen
         vis = ease((t_scene - 0.35 - 0.12 * gr[-1]["idx"]) / 0.4)
         col = AMARILLA if any(e["idx"] == actual or e["idx"] in resaltar for e in gr) else TIZA
-        xa, xb = xpos(gr[0]) + rx - 3, xpos(gr[-1]) + rx - 3
-        n_barras = 2 if all(e["fig"] == "s" for e in gr) else 1
+        xa, xb = xpos(gr[0]) + rx * 0.8 - 3, xpos(gr[-1]) + rx * 0.8 - 3  # justo en las plicas
+        n_barras = min(BANDERAS[e["fig"]] for e in gr)
         for k in range(n_barras):
             yy = mid - stem + k * g * 0.7
             for o in (-3, 0, 3):
                 line(d, (xa, yy + o), (xb, yy + o), col, 4, seed + 100 + gr[0]["idx"] + k, vis)
+    # ligaduras: un arco debajo de las cabezas, de una nota a la siguiente
+    for i, e in enumerate(ev):
+        if not e["ligada"] or i + 1 >= len(ev): continue
+        vis = ease((t_scene - 0.35 - 0.12 * ev[i + 1]["idx"]) / 0.4)
+        if vis <= 0: continue
+        col = AMARILLA if any(k in resaltar or k == actual for k in (e["idx"], ev[i + 1]["idx"])) else TIZA
+        xa = xpos(e) + rx * 0.6; xb = xpos(ev[i + 1]) - rx * 0.6
+        ya = mid + ry + g * 0.35
+        pts = [(xa + (xb - xa) * k / 30, ya + g * 0.7 * np.sin(np.pi * k / 30)) for k in range(31)]
+        d.line(pts, fill=col + (int(255 * vis),), width=6, joint="curve")
     # conteo debajo: 1 2 3 4 (en 6/8: 1 2 3 4 5 6)
     if pulso is not None or t_scene > 0.8:
         cy = bottom + g * (4.2 if nombres else 2.6)
         pasos = num if den in (4, 8) else int(largo)
         for c in range(n_comp):
             for b in range(pasos):
-                bx = x_tiempo(c, b * largo / pasos)
+                bx = x_tiempo(c, b * largo / pasos, largo / pasos)
                 on = pulso is not None and pulso == (c, b)
                 write(layer, str(b + 1), TITLE, g * (2.2 if on else 1.6), AMARILLA if on else GRIS, bx, cy,
                       ease((t_scene - 0.8) / 0.4))

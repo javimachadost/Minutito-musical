@@ -1,0 +1,167 @@
+{
+  "id": "las-figuras",
+  "serie": "ritmo",
+  "topic": "Las figuras: redonda, blanca y negra",
+  "label": "Ritmo",
+  "ig_caption": "Las figuras: redonda, blanca y negra 🥁\n\n• Redonda: cabeza hueca, sin plica, 4 tiempos\n• Blanca: hueca con plica, 2 tiempos\n• Negra: rellena con plica, 1 tiempo (el pulso)\n• Una redonda = 2 blancas = 4 negras\n\nGuardalo y contá en voz alta mientras escuchás.",
+  "hashtags": [
+    "teoriamusical",
+    "ritmo",
+    "figurasmusicales",
+    "lecturamusical",
+    "aprendemusica",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [],
+      "headline": "Las figuras",
+      "segs": [
+        {
+          "say": "¿Cuánto dura una nota? Depende de su figura.",
+          "cap": "¿Cuánto dura una nota?"
+        },
+        {
+          "say": "¡Te lo explico en un minutito!",
+          "cap": "¡Te lo explico en un minutito!"
+        }
+      ]
+    },
+    {
+      "type": "ritmo",
+      "titulo": "Redonda",
+      "compas": "4/4",
+      "figuras": [
+        "r"
+      ],
+      "tempo": 72,
+      "nombres": true,
+      "segs": [
+        {
+          "say": "La redonda es una cabeza hueca, sin plica, y dura cuatro tiempos.",
+          "cap": "Redonda = 4 tiempos"
+        },
+        {
+          "tocar": true,
+          "cap": "1 – 2 – 3 – 4"
+        }
+      ]
+    },
+    {
+      "type": "ritmo",
+      "titulo": "Blanca",
+      "compas": "4/4",
+      "figuras": [
+        "b",
+        "b"
+      ],
+      "tempo": 72,
+      "nombres": true,
+      "segs": [
+        {
+          "say": "La blanca también es hueca, pero lleva plica, el palito. Dura dos tiempos.",
+          "cap": "Blanca = 2 tiempos"
+        },
+        {
+          "tocar": true,
+          "cap": "1 – 2 · 3 – 4"
+        }
+      ]
+    },
+    {
+      "type": "ritmo",
+      "titulo": "Negra",
+      "compas": "4/4",
+      "figuras": [
+        "n",
+        "n",
+        "n",
+        "n"
+      ],
+      "tempo": 72,
+      "nombres": true,
+      "segs": [
+        {
+          "say": "La negra tiene la cabeza rellena y plica. Dura un tiempo: marca el pulso.",
+          "cap": "Negra = 1 tiempo"
+        },
+        {
+          "tocar": true,
+          "cap": "1 · 2 · 3 · 4"
+        }
+      ]
+    },
+    {
+      "type": "ritmo",
+      "titulo": "Juntas",
+      "compas": "4/4",
+      "figuras": [
+        "r",
+        "|",
+        "b",
+        "b",
+        "|",
+        "n",
+        "n",
+        "n",
+        "n"
+      ],
+      "tempo": 72,
+      "nombres": false,
+      "segs": [
+        {
+          "say": "Una redonda dura lo mismo que dos blancas, o que cuatro negras.",
+          "cap": "Redonda = 2 blancas = 4 negras"
+        },
+        {
+          "tocar": true,
+          "cap": "Escuchá y contá"
+        }
+      ],
+      "escala": 0.75
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "Redonda",
+          "text": "4 tiempos",
+          "texto": true
+        },
+        {
+          "symbol": "Blanca",
+          "text": "2 tiempos",
+          "texto": true
+        },
+        {
+          "symbol": "Negra",
+          "text": "1 tiempo",
+          "texto": true
+        }
+      ],
+      "segs": [
+        {
+          "say": "En resumen, la redonda dura cuatro tiempos, la blanca dos y la negra uno.",
+          "cap": "Redonda 4 · Blanca 2 · Negra 1",
+          "rows": [
+            0,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "¡En otro minutito!",
+      "headline": "Las figuras, parte 2",
+      "segs": [
+        {
+          "say": "En otro minutito: más figuras. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "En otro minutito: más figuras\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}

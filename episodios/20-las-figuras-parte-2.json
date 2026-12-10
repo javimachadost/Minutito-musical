@@ -1,0 +1,277 @@
+{
+  "id": "las-figuras-parte-2",
+  "serie": "ritmo",
+  "topic": "Las figuras, parte 2: corchea, semicorchea, fusa y semifusa",
+  "label": "Ritmo",
+  "ig_caption": "Las figuras, parte 2 🥁\n\n• La negra se divide en 2 corcheas (½ tiempo cada una)\n• La corchea, en 2 semicorcheas: 4 por tiempo\n• Una bandera o barra = corchea; dos = semicorchea\n• Y siguen: fusa (3 barras, 8 por tiempo) y semifusa (4 barras, 16 por tiempo)\n\nGuardalo y probá contar «1 y 2 y».",
+  "hashtags": [
+    "teoriamusical",
+    "ritmo",
+    "figurasmusicales",
+    "lecturamusical",
+    "aprendemusica",
+    "musicos"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "symbols": [],
+      "headline": "Las figuras, parte 2",
+      "segs": [
+        {
+          "say": "¿Qué pasa cuando un tiempo se divide en partes más chicas?",
+          "cap": "¿Y si el tiempo se divide?"
+        },
+        {
+          "say": "¡Te lo explico en un minutito!",
+          "cap": "¡Te lo explico en un minutito!"
+        }
+      ]
+    },
+    {
+      "type": "ritmo",
+      "titulo": "Corcheas",
+      "compas": "4/4",
+      "figuras": [
+        "n",
+        "c",
+        "c",
+        "n",
+        "c",
+        "c"
+      ],
+      "tempo": 72,
+      "nombres": false,
+      "segs": [
+        {
+          "say": "La negra se divide en dos corcheas: cada una dura medio tiempo.",
+          "cap": "Negra = 2 corcheas",
+          "resaltar": [
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Solas llevan una bandera; juntas, se unen con una barra.",
+          "cap": "1 bandera o 1 barra"
+        },
+        {
+          "tocar": true,
+          "cap": "1 · 2 y · 3 · 4 y"
+        }
+      ]
+    },
+    {
+      "type": "ritmo",
+      "titulo": "Semicorcheas",
+      "compas": "4/4",
+      "figuras": [
+        "n",
+        "s",
+        "s",
+        "s",
+        "s",
+        "n",
+        "s",
+        "s",
+        "s",
+        "s"
+      ],
+      "tempo": 72,
+      "nombres": false,
+      "segs": [
+        {
+          "say": "Y cada corchea se divide en dos semicorcheas: cuatro por tiempo, con dos barras.",
+          "cap": "Negra = 4 semicorcheas",
+          "resaltar": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "tocar": true,
+          "cap": "1 · 2 · 3 · 4"
+        }
+      ]
+    },
+    {
+      "type": "ritmo",
+      "titulo": "Fusas",
+      "compas": "4/4",
+      "figuras": [
+        "n",
+        "n",
+        "n",
+        "f",
+        "f",
+        "f",
+        "f",
+        "f",
+        "f",
+        "f",
+        "f"
+      ],
+      "tempo": 60,
+      "nombres": false,
+      "segs": [
+        {
+          "say": "Si seguimos dividiendo, aparece la fusa: tres barras y ocho por tiempo.",
+          "cap": "Fusa: 8 por tiempo",
+          "resaltar": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "tocar": true,
+          "cap": "1 · 2 · 3 · 4"
+        }
+      ],
+      "escala": 0.7
+    },
+    {
+      "type": "ritmo",
+      "titulo": "Semifusas",
+      "compas": "4/4",
+      "figuras": [
+        "n",
+        "n",
+        "n",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x"
+      ],
+      "tempo": 50,
+      "nombres": false,
+      "segs": [
+        {
+          "say": "Y la semifusa, con cuatro barras: dieciséis por tiempo. Se usan poco, pero existen.",
+          "cap": "Semifusa: 16 por tiempo",
+          "resaltar": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        },
+        {
+          "tocar": true,
+          "cap": "1 · 2 · 3 · 4"
+        }
+      ],
+      "escala": 0.5
+    },
+    {
+      "type": "arbol",
+      "titulo": "El árbol de las figuras",
+      "segs": [
+        {
+          "say": "Cada figura se divide en dos: la redonda en dos blancas, y la blanca en dos negras.",
+          "cap": "Cada figura = 2 de la siguiente",
+          "filas": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Y así siguen las corcheas, las semicorcheas, las fusas y las semifusas.",
+          "cap": "… hasta 64 semifusas",
+          "filas": [
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "rows": [
+        {
+          "symbol": "Corchea",
+          "text": "½ tiempo",
+          "texto": true
+        },
+        {
+          "symbol": "Semicorchea",
+          "text": "¼ de tiempo",
+          "texto": true
+        },
+        {
+          "symbol": "Fusa",
+          "text": "1/8 de tiempo",
+          "texto": true
+        },
+        {
+          "symbol": "Semifusa",
+          "text": "1/16 de tiempo",
+          "texto": true
+        }
+      ],
+      "segs": [
+        {
+          "say": "En resumen, la corchea dura medio tiempo y la semicorchea, un cuarto.",
+          "cap": "Corchea ½ · Semicorchea ¼",
+          "rows": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Y si hace falta, la fusa y la semifusa dividen todavía más.",
+          "cap": "Fusa 1/8 · Semifusa 1/16",
+          "rows": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "sub": "¡En otro minutito!",
+      "headline": "Los silencios",
+      "segs": [
+        {
+          "say": "En otro minutito: los silencios. ¡Seguí a Minutito Musical para no perdértelo!",
+          "cap": "En otro minutito: los silencios\nSeguí a @minutitomusical"
+        }
+      ]
+    }
+  ]
+}
