@@ -64,7 +64,7 @@ Si algún día quieres que publique sin pedir permiso, activa la variable `AUTO_
 3. Tarda unos 5 minutos. Al terminar, en **Issues** tendrás "Reel: Acordes disminuidos y suspendidos".
 4. Abre el vídeo y, si te gusta, comenta `/publicar`. Unos minutos después, el issue se cierra con el enlace al Reel.
 
-A partir de ahí se ejecuta solo cada día a las 07:43 UTC (08:43 en Madrid, 07:43 en Dublín), con el siguiente tema de `temas.txt`.
+A partir de ahí se ejecuta solo cada día desde las 06:07 UTC (07:07 en Madrid, 06:07 en Dublín; con varios intentos hasta las 08:37 de Madrid), con el siguiente tema de `temas.txt`.
 
 ---
 

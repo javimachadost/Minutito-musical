@@ -4,17 +4,17 @@ name: Preparar siguiente Reel
 # lo deja en una URL pública y abre un issue para aprobarlo. Con /publicar se sube a Instagram.
 # Para que corra solo, descomenta el bloque schedule y elige la frecuencia.
 on:
-  # Publicación automática en Instagram, al mediodía de Madrid. GitHub atrasa o descarta las ejecuciones
+  # Publicación automática en Instagram, a las 7 de la mañana de Madrid. GitHub atrasa o descarta las ejecuciones
   # programadas cuando sus servidores están cargados (sobre todo en punto y a las y media), así que hay varios
-  # intentos en minutos poco usados: 12:23, 12:43, 13:07, 13:37 y 14:13 de Madrid (UTC+1 en invierno).
+  # intentos en minutos poco usados: 7:07, 7:23, 7:43, 8:13 y 8:37 de Madrid (UTC+1 en invierno).
   # Cada intento publica solo si hoy todavía no se preparó ni publicó ningún Reel, y solo si el próximo vídeo
   # de la lista ya está aprobado (aprobados/NN-tema.mp4); si no, no hace nada.
   schedule:
-    - cron: "23 11 * * *"
-    - cron: "43 11 * * *"
-    - cron: "7 12 * * *"
-    - cron: "37 12 * * *"
-    - cron: "13 13 * * *"
+    - cron: "7 6 * * *"
+    - cron: "23 6 * * *"
+    - cron: "43 6 * * *"
+    - cron: "13 7 * * *"
+    - cron: "37 7 * * *"
   workflow_dispatch:
     inputs:
       guion:
