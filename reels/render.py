@@ -226,7 +226,7 @@ def compile_spec(spec):
                     r["dur"] = ritmo.duracion(sc["figuras"], sc.get("compas", "4/4"), sc.get("tempo", 80)) + 0.6
                 if r["say"] is None: del r["say"]
                 segs.append(r)
-        elif t in ("arbol", "pares"):
+        elif t in ("arbol", "pares", "cifra"):
             for g in sc["segs"]:
                 segs.append(dict(say=g["say"], cap=g.get("cap", ""), filas=list(g.get("filas", []))))
         elif t == "summary":
@@ -532,7 +532,8 @@ def build(spec, out_path, workdir, preview_times=None):
                 n = min(len(c), len(aud) - o); aud[o:o + n] += c[:n]
             if g.get("ritmo"):
                 from . import ritmo
-                c = ritmo.audio(sc["figuras"], sc.get("compas", "4/4"), sc.get("tempo", 80), SR)
+                c = ritmo.audio(sc["figuras"], sc.get("compas", "4/4"), sc.get("tempo", 80), SR,
+                                fuertes=sc.get("fuertes"), grupos=sc.get("grupos"), niveles=sc.get("niveles"))
                 o = int((st + 0.1) * SR); n = min(len(c), len(aud) - o); aud[o:o + n] += c[:n]
             for i, m in enumerate(g.get("unders", [])):  # acordes de las filas, uno tras otro durante la frase
                 paso = g.get("espaciar") or (du - (0 if sc.get("repartir") else g.get("pausa", 0))) / len(g["unders"])

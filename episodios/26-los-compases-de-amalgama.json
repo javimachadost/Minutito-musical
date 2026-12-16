@@ -1,0 +1,203 @@
+{
+ "id": "los-compases-de-amalgama",
+ "serie": "ritmo",
+ "topic": "Los compases de amalgama",
+ "label": "Ritmo",
+ "ig_caption": "Los compases de amalgama 🥁\n\n• Un compás de amalgama es la suma de dos o más compases\n• 5/4 = 3/4 + 2/4: F d d · sf d\n• 7/8 = 2 + 2 + 3 corcheas: F d · sf d · sf d d\n• Cada parte conserva su tiempo fuerte\n\nGuardalo y contá: 1 2 · 3 4 · 5 6 7.",
+ "hashtags": [
+  "teoriamusical",
+  "ritmo",
+  "compas",
+  "amalgama",
+  "lecturamusical",
+  "aprendemusica",
+  "musicos"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "headline": "Amalgama",
+   "segs": [
+    {
+     "say": "¿Se puede tocar en un compás de cinco o de siete?",
+     "cap": "¿Compás de cinco? ¿De siete?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ],
+   "cifras": [
+    "5/4",
+    "7/8"
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Cinco por cuatro",
+   "compas": "5/4",
+   "figuras": [
+    "n",
+    "n",
+    "n",
+    "n",
+    "n"
+   ],
+   "tempo": 72,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "Un compás de amalgama es la suma de dos o más compases.",
+     "cap": "Suma de dos o más compases"
+    },
+    {
+     "say": "Cinco por cuatro es un tres por cuatro más un dos por cuatro.",
+     "cap": "5/4 = 3/4 + 2/4"
+    },
+    {
+     "say": "Cada parte trae su tiempo fuerte: el primero queda fuerte, y el del dos por cuatro, semifuerte.",
+     "cap": "F d d · sf d"
+    },
+    {
+     "tocar": true,
+     "cap": "F d d · sf d"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Siete por ocho",
+   "compas": "7/8",
+   "figuras": [
+    "c",
+    "c",
+    "c",
+    "c",
+    "c",
+    "c",
+    "c"
+   ],
+   "tempo": 60,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "Siete por ocho son siete corcheas, por ejemplo dos más dos más tres.",
+     "cap": "7/8 = 2 + 2 + 3"
+    },
+    {
+     "say": "Cada grupo empieza con un acento: fuerte, semifuerte y semifuerte.",
+     "cap": "F d · sf d · sf d d"
+    },
+    {
+     "tocar": true,
+     "cap": "F d · sf d · sf d d"
+    }
+   ],
+   "grupos": [
+    1,
+    1,
+    1.5
+   ],
+   "niveles": [
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Con negras",
+   "compas": "7/8",
+   "figuras": [
+    "n",
+    "n",
+    "n."
+   ],
+   "tempo": 60,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "Con negras se siente igual: corto, corto, largo.",
+     "cap": "Corto · corto · largo"
+    },
+    {
+     "tocar": true,
+     "cap": "2 + 2 + 3"
+    }
+   ],
+   "grupos": [
+    1,
+    1,
+    1.5
+   ],
+   "niveles": [
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "Amalgama",
+     "text": "suma de compases",
+     "texto": true
+    },
+    {
+     "symbol": "5/4",
+     "text": "3/4 + 2/4",
+     "texto": true
+    },
+    {
+     "symbol": "7/8",
+     "text": "2 + 2 + 3",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen, un compás de amalgama suma dos o más compases.",
+     "cap": "Suma de compases",
+     "rows": [
+      0
+     ]
+    },
+    {
+     "say": "Y cada parte conserva su tiempo fuerte.",
+     "cap": "Cada parte, su acento",
+     "rows": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "Los acentos",
+   "segs": [
+    {
+     "say": "En otro minutito: cómo cambiar los acentos. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: cómo cambiar los acentos\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}

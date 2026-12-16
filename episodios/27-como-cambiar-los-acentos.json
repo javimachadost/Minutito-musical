@@ -1,0 +1,177 @@
+{
+ "id": "como-cambiar-los-acentos",
+ "serie": "ritmo",
+ "topic": "Cómo cambiar la acentuación natural",
+ "label": "Ritmo",
+ "ig_caption": "Cómo cambiar la acentuación natural 🥁\n\n• El acento (>) pide tocar esa nota más fuerte\n• Acentuar el 2 y el 4 cambia la acentuación natural: así suena el rock\n• Acentuar entre los tiempos es tocar a contratiempo\n\nGuardalo y probá aplaudir en el 2 y el 4.",
+ "hashtags": [
+  "teoriamusical",
+  "ritmo",
+  "acentos",
+  "acentuacion",
+  "lecturamusical",
+  "aprendemusica",
+  "musicos"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "headline": "Los acentos",
+   "segs": [
+    {
+     "say": "¿Se puede hacer fuerte un tiempo débil?",
+     "cap": "¿Un tiempo débil, fuerte?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ],
+   "symbols": []
+  },
+  {
+   "type": "ritmo",
+   "titulo": "El acento",
+   "compas": "4/4",
+   "figuras": [
+    "n",
+    "n",
+    "n>",
+    "n"
+   ],
+   "tempo": 72,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "El acento es este signo, como una flechita: pide tocar esa nota más fuerte.",
+     "cap": "> = más fuerte"
+    },
+    {
+     "tocar": true,
+     "cap": "1 · 2 · 3 · 4"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "En los tiempos débiles",
+   "compas": "4/4",
+   "figuras": [
+    "n",
+    "n>",
+    "n",
+    "n>",
+    "|",
+    "n",
+    "n>",
+    "n",
+    "n>"
+   ],
+   "tempo": 72,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "Si acentuamos el dos y el cuatro, cambiamos la acentuación natural. Así suena el rock.",
+     "cap": "Acento en el 2 y el 4"
+    },
+    {
+     "tocar": true,
+     "cap": "1 · 2 · 3 · 4"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Entre los tiempos",
+   "compas": "4/4",
+   "figuras": [
+    "c",
+    "c>",
+    "c",
+    "c>",
+    "c",
+    "c>",
+    "c",
+    "c>"
+   ],
+   "tempo": 72,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "También se puede acentuar la segunda corchea de cada tiempo: el contratiempo.",
+     "cap": "Acento a contratiempo"
+    },
+    {
+     "tocar": true,
+     "cap": "1 y 2 y 3 y 4 y"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": ">",
+     "text": "acento",
+     "texto": true
+    },
+    {
+     "symbol": "2 y 4",
+     "text": "como en el rock",
+     "texto": true
+    },
+    {
+     "symbol": "Contratiempo",
+     "text": "entre los tiempos",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen, el acento hace fuerte una nota, aunque caiga en un tiempo débil.",
+     "cap": "El acento",
+     "rows": [
+      0
+     ]
+    },
+    {
+     "say": "Puede ir en el dos y el cuatro, o entre los tiempos, a contratiempo.",
+     "cap": "2 y 4 · contratiempo",
+     "rows": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "La síncopa",
+   "segs": [
+    {
+     "say": "En otro minutito: la síncopa. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: la síncopa\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}

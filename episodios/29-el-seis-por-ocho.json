@@ -1,0 +1,185 @@
+{
+ "id": "el-seis-por-ocho",
+ "serie": "ritmo",
+ "topic": "El seis por ocho",
+ "label": "Ritmo",
+ "ig_caption": "El 6/8 🥁\n\n• Seis corcheas por compás\n• Se agrupan de a tres: se siente en dos pulsos\n• Cada pulso es una negra con puntillo\n• Ritmo típico: negra y corchea, negra y corchea\n\nGuardalo y contá: 1 2 3 4 5 6.",
+ "hashtags": [
+  "teoriamusical",
+  "ritmo",
+  "figurasmusicales",
+  "lecturamusical",
+  "aprendemusica",
+  "musicos",
+  "compas"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [],
+   "headline": "El 6/8",
+   "segs": [
+    {
+     "say": "¿Por qué el seis por ocho se siente en dos?",
+     "cap": "¿Por qué se siente en dos?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Seis corcheas",
+   "compas": "6/8",
+   "figuras": [
+    "c",
+    "c",
+    "c",
+    "c",
+    "c",
+    "c"
+   ],
+   "tempo": 60,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "El seis por ocho tiene seis corcheas por compás.",
+     "cap": "6/8 = 6 corcheas"
+    },
+    {
+     "say": "Se agrupan de a tres: el uno es fuerte, el cuatro semifuerte, y los demás, débiles.",
+     "cap": "F d d · sf d d"
+    },
+    {
+     "tocar": true,
+     "cap": "F d d · sf d d"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "El pulso",
+   "compas": "6/8",
+   "figuras": [
+    "n.",
+    "n.",
+    "|",
+    "n.",
+    "n."
+   ],
+   "tempo": 60,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "Cada pulso dura una negra con puntillo: tres corcheas.",
+     "cap": "Pulso = negra con puntillo",
+     "resaltar": [
+      0,
+      1
+     ]
+    },
+    {
+     "tocar": true,
+     "cap": "1 – – · 4 – –"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Un ritmo típico",
+   "compas": "6/8",
+   "figuras": [
+    "n",
+    "c",
+    "n",
+    "c"
+   ],
+   "tempo": 60,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "Un ritmo muy común: negra y corchea, negra y corchea.",
+     "cap": "Negra + corchea, dos veces"
+    },
+    {
+     "tocar": true,
+     "cap": "1 – 3 · 4 – 6"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "6/8",
+     "text": "6 corcheas",
+     "texto": true
+    },
+    {
+     "symbol": "Se siente",
+     "text": "en 2",
+     "texto": true
+    },
+    {
+     "symbol": "Pulso",
+     "text": "negra con puntillo",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen, el seis por ocho tiene seis corcheas agrupadas de a tres.",
+     "cap": "6 corcheas, de a 3",
+     "rows": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "Se siente en dos, y cada pulso es una negra con puntillo.",
+     "cap": "Pulso: negra con puntillo",
+     "rows": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "El tresillo",
+   "segs": [
+    {
+     "say": "En otro minutito: el tresillo. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: el tresillo\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}

@@ -580,6 +580,18 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
         underline(d, W / 2 - hw / 2, W / 2 + hw / 2, hy + 80, AMARILLA, 7, 3, ease((scene_t - 1.4) / 0.5))
         for i, (x, y, w_) in enumerate(pos):
             write(layer, "?", HAND, 100, ROJA, min(W - 50, x + w_ / 2 + 30), y - 110, ease((scene_t - 1.6 - 0.2 * i) / 0.3), alpha=220)
+    elif t == "hook" and sc.get("cifras"):  # portada: pentagramas cortos con cifras de compás (4/4, 6/8, 3/4)
+        cif = sc["cifras"][:3]; gh = 62; yc = HOOK_Y0 + 290; anc = 200; sep = 80   # solo los números, en blanco, sin pentagrama
+        total = len(cif) * anc + sep * (len(cif) - 1); x = W / 2 - total / 2
+        for i, cf in enumerate(cif):
+            nu, de = cf.split("/"); p_ = ease((scene_t - 0.3 * i) / 0.5)
+            write(layer, nu, TITLE, gh * 2.6, TIZA, x + anc / 2, yc - gh * 1.05, p_)
+            write(layer, de, TITLE, gh * 2.6, TIZA, x + anc / 2, yc + gh * 1.05, p_)
+            x += anc + sep
+        hs = fit(sc["headline"], TITLE, 120, 960); hy = HOOK_Y0 + 640
+        write(layer, sc["headline"], TITLE, hs, AMARILLA, W / 2, hy, ease((scene_t - 0.9) / 0.6))
+        hw = tlen(sc["headline"], F(TITLE, hs))
+        underline(d, W / 2 - hw / 2, W / 2 + hw / 2, hy + 80, AMARILLA, 7, 3, ease((scene_t - 1.4) / 0.5))
     elif t == "hook" and sc.get("armaduras"):  # portada: clave + armadura, una al lado de la otra, sin líneas vacías
         arms = sc["armaduras"][:2]; gh = 40; alto = gh * 8.2; yc = HOOK_Y0 + 290
         anchos = [ancho_armadura(gh, ar.get("clave", "sol"), ar["armadura"]) + gh * 0.6 for ar in arms]
@@ -746,7 +758,9 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
                 paso = 4 / den
                 pulso = (int(tb // largo), int((tb % largo) // paso))
         ritmo.dibujar(layer, d, (50, 520, 1030, 1250), sc["figuras"], comp, scene_t, actual=actual, pulso=pulso,
-                      resaltar=g.get("resaltar", []), nombres=sc.get("nombres", False), escala=sc.get("escala", 1.0))
+                      resaltar=g.get("resaltar", []), nombres=sc.get("nombres", False), escala=sc.get("escala", 1.0),
+                      grupos=sc.get("grupos"), niveles=sc.get("niveles"),
+                      ver_niveles=sc.get("ver_niveles", True))
     elif t == "arbol":  # el árbol de las figuras: cada fila tiene el doble de figuras que la de arriba
         filas = sc.get("filas", ["r", "b", "n", "c", "s", "f", "x"])
         NOMS = {"r": "Redonda", "b": "Blancas", "n": "Negras", "c": "Corcheas", "s": "Semicorcheas", "f": "Fusas", "x": "Semifusas"}
@@ -782,6 +796,17 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
                     for kk in range(BAND[fg]):
                         yy = yc + rh * 0.2 - st + kk * gap * 1.6
                         d.line((a_, yy, b_, yy), fill=col + (int(240 * vis),), width=max(2, int(gap)))
+    elif t == "cifra":  # la cifra de compás explicada: arriba / abajo, sin barra entre los dos
+        prev = [i for gg in sc["segs"][:gi] for i in gg.get("filas", [])] + list(g.get("filas", []))
+        cur = g.get("filas", [None])[-1] if g.get("filas") else None
+        if sc.get("titulo"):
+            write(layer, sc["titulo"], TITLE, fit(sc["titulo"], TITLE, 100, 960), TIZA, W / 2, 290, ease(scene_t / 0.5))
+        partes = sc.get("partes", [["Arriba", "cuántos tiempos"], ["Abajo", "qué figura vale un tiempo"]])
+        for i, (gr, ch) in enumerate(partes):
+            if i not in prev: continue
+            v = 1.0 if i != cur else ease(seg_t / 0.4); col = AMARILLA if i == cur else TIZA; y = 620 + i * 300
+            write(layer, gr, TITLE, 130, col, W / 2, y, v)
+            write(layer, ch, HAND, fit(ch, HAND, 64, 900), col, W / 2, y + 120, v)
     elif t == "pares":  # lista doble: cada figura al lado de su silencio, sin pentagrama
         from . import ritmo
         filas = sc.get("filas", ["r", "b", "n", "c", "s", "f", "x"])
@@ -794,9 +819,11 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
         hasta = max(prev) if prev else -1
         if sc.get("titulo"):
             write(layer, sc["titulo"], TITLE, fit(sc["titulo"], TITLE, 100, 960), TIZA, W / 2, 290, ease(scene_t / 0.5))
+        numeros = sc.get("numeros")  # en lugar del silencio, el número que la representa abajo en la cifra
+        NUM1 = {"r": "1", "b": "2", "n": "4", "c": "8", "s": "16", "f": "32", "x": "64"}
         xf, xs_ = 640, 900; y0 = 380; rh = min(140, 980 / len(filas)); gg_ = 27
         hv = ease((scene_t - 0.3) / 0.4)
-        write(layer, "Figura", HAND, 48, GRIS, xf, y0, hv); write(layer, "Silencio", HAND, 48, GRIS, xs_, y0, hv)
+        write(layer, "Figura", HAND, 48, GRIS, xf, y0, hv); write(layer, sc.get("columna", "Número" if numeros else "Silencio"), HAND, 48, GRIS, xs_, y0, hv)
         tam = min(fit(NOM1[q], HAND, 60, 400) for q in filas)
         for i, fg in enumerate(filas):
             if i > hasta: continue
@@ -806,7 +833,8 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
             yh = yc + rh * 0.18   # altura de la cabeza: las plicas no llegan a la línea de la fila de arriba
             write(layer, NOM1[fg], HAND, tam, col, 60, yh - gg_ * 0.2, vis, anchor="l")
             ritmo.figura_sola(layer, d, xf, yh, gg_, fg, False, col, vis, seed=700 + i * 5)
-            ritmo.figura_sola(layer, d, xs_, yh - gg_ * 0.5, gg_, fg, True, col, vis, seed=760 + i * 5)
+            if numeros: write(layer, NUM1[fg], TITLE, 74, col, xs_, yh - gg_ * 0.6, vis)
+            else: ritmo.figura_sola(layer, d, xs_, yh - gg_ * 0.5, gg_, fg, True, col, vis, seed=760 + i * 5)
             if i < len(filas) - 1: line(d, (60, yc + rh * 0.45), (W - 60, yc + rh * 0.45), GRIS, 2, 820 + i, vis, 110)
     elif t == "summary":
         rows = sc["rows"]; r = g.get("row", -1); rh = min(190, 1000 / len(rows)); y0 = 230

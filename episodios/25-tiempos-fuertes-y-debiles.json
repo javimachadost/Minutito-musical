@@ -1,0 +1,215 @@
+{
+ "id": "tiempos-fuertes-y-debiles",
+ "serie": "ritmo",
+ "topic": "Tiempos fuertes y débiles",
+ "label": "Ritmo",
+ "ig_caption": "Tiempos fuertes y débiles 🥁\n\n• Cada compás tiene tiempos fuertes y débiles\n• 2/4: fuerte · débil\n• 3/4: fuerte · débil · débil (el vals)\n• 4/4: fuerte · débil · semifuerte · débil\n• Pesa más la nota que cae en el tiempo fuerte\n\nGuardalo y contá marcando el 1.",
+ "hashtags": [
+  "teoriamusical",
+  "ritmo",
+  "compas",
+  "acentuacion",
+  "lecturamusical",
+  "aprendemusica",
+  "musicos"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "headline": "Fuertes y débiles",
+   "segs": [
+    {
+     "say": "¿Por qué algunos tiempos suenan más fuertes que otros?",
+     "cap": "¿Qué tiempo pesa más?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ],
+   "cifras": [
+    "2/4",
+    "3/4",
+    "4/4"
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Dos por cuatro",
+   "compas": "2/4",
+   "figuras": [
+    "n",
+    "n",
+    "|",
+    "n",
+    "n"
+   ],
+   "tempo": 72,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "Cada compás tiene su acentuación natural. En dos por cuatro: fuerte, débil.",
+     "cap": "2/4: fuerte · débil"
+    },
+    {
+     "tocar": true,
+     "cap": "F d | F d"
+    }
+   ],
+   "niveles": [
+    2,
+    0
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Tres por cuatro",
+   "compas": "3/4",
+   "figuras": [
+    "n",
+    "n",
+    "n",
+    "|",
+    "n",
+    "n",
+    "n"
+   ],
+   "tempo": 72,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "En tres por cuatro: fuerte, débil, débil. Es el balanceo del vals.",
+     "cap": "3/4: fuerte · débil · débil"
+    },
+    {
+     "tocar": true,
+     "cap": "F d d | F d d"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Cuatro por cuatro",
+   "compas": "4/4",
+   "figuras": [
+    "n",
+    "n",
+    "n",
+    "n",
+    "|",
+    "n",
+    "n",
+    "n",
+    "n"
+   ],
+   "tempo": 72,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "En cuatro por cuatro: fuerte, débil, semifuerte, débil.",
+     "cap": "4/4: F · d · sf · d"
+    },
+    {
+     "say": "El tres no es tan fuerte como el uno, pero pesa más que el dos y el cuatro.",
+     "cap": "El 3: semifuerte"
+    },
+    {
+     "tocar": true,
+     "cap": "F d sf d | F d sf d"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Con otras figuras",
+   "compas": "4/4",
+   "figuras": [
+    "b",
+    "n",
+    "n",
+    "|",
+    "n",
+    "c",
+    "c",
+    "b"
+   ],
+   "tempo": 72,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "Con otras figuras pasa lo mismo: pesa más la nota que cae en el tiempo fuerte.",
+     "cap": "Manda el tiempo, no la figura"
+    },
+    {
+     "tocar": true,
+     "cap": "Escuchá los tiempos fuertes"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "2/4",
+     "text": "F · d",
+     "texto": true
+    },
+    {
+     "symbol": "3/4",
+     "text": "F · d · d",
+     "texto": true
+    },
+    {
+     "symbol": "4/4",
+     "text": "F · d · sf · d",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen: dos por cuatro, fuerte y débil; tres por cuatro, fuerte, débil, débil.",
+     "cap": "2/4 · 3/4",
+     "rows": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "Y cuatro por cuatro, fuerte, débil, semifuerte, débil.",
+     "cap": "4/4",
+     "rows": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "Amalgama",
+   "segs": [
+    {
+     "say": "En otro minutito: los compases de amalgama. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: los compases de amalgama\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}

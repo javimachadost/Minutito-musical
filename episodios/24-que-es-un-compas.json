@@ -1,0 +1,278 @@
+{
+ "id": "que-es-un-compas",
+ "serie": "ritmo",
+ "topic": "¿Qué es un compás?",
+ "label": "Ritmo",
+ "ig_caption": "¿Qué es un compás? 🥁\n\n• Los pulsos se agrupan: cada grupo es un compás, y la barra los separa\n• Al principio van dos números\n• Número superior: cuántos pulsos hay en el compás\n• Número inferior: cuánto dura cada pulso, con una figura: 1 redonda · 2 blanca · 4 negra · 8 corchea · 16 semicorchea · 32 fusa · 64 semifusa\n• Ejemplos: 4/4 · 3/4 · 6/8\n\nGuardalo y mirá la cifra de tu próxima partitura.",
+ "hashtags": [
+  "teoriamusical",
+  "ritmo",
+  "figurasmusicales",
+  "lecturamusical",
+  "aprendemusica",
+  "musicos",
+  "compas"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "headline": "¿Qué es un compás?",
+   "segs": [
+    {
+     "say": "¿Sabés qué es un compás en la música?",
+     "cap": "¿Qué es un compás?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ],
+   "cifras": [
+    "4/4",
+    "6/8",
+    "3/4"
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Compases",
+   "compas": "4/4",
+   "figuras": [
+    "n",
+    "n",
+    "n",
+    "n",
+    "|",
+    "b",
+    "-n",
+    "n"
+   ],
+   "tempo": 72,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "Un compás es un grupo de pulsos. La música se divide en compases, y una barra los separa.",
+     "cap": "Compás = grupo de pulsos"
+    },
+    {
+     "say": "Todos duran lo mismo, aunque cambien las figuras o haya silencios.",
+     "cap": "Siempre la misma duración"
+    },
+    {
+     "tocar": true,
+     "cap": "1 · 2 · 3 · 4 | 1 – 2 · 3 · 4"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    1,
+    0
+   ],
+   "ver_niveles": false
+  },
+  {
+   "type": "cifra",
+   "titulo": "Los dos números",
+   "segs": [
+    {
+     "say": "Al principio del pentagrama hay dos números. El número superior indica cuántos pulsos hay en el compás.",
+     "cap": "Superior: cuántos pulsos",
+     "filas": [
+      0
+     ]
+    },
+    {
+     "say": "El número inferior indica cuánto dura cada pulso, con una figura.",
+     "cap": "Inferior: cuánto dura cada pulso",
+     "filas": [
+      1
+     ]
+    }
+   ],
+   "partes": [
+    [
+     "Número superior",
+     "cuántos pulsos hay en el compás"
+    ],
+    [
+     "Número inferior",
+     "cuánto dura cada pulso"
+    ]
+   ]
+  },
+  {
+   "type": "pares",
+   "titulo": "El número inferior",
+   "numeros": true,
+   "segs": [
+    {
+     "say": "Cada figura tiene su número: redonda uno, blanca dos, negra cuatro.",
+     "cap": "1 · 2 · 4",
+     "filas": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "say": "Corchea ocho, semicorchea dieciséis, fusa treinta y dos, y semifusa sesenta y cuatro.",
+     "cap": "8 · 16 · 32 · 64",
+     "filas": [
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Cuatro por cuatro",
+   "compas": "4/4",
+   "figuras": [
+    "n",
+    "n",
+    "n",
+    "n",
+    "|",
+    "b",
+    "n",
+    "n"
+   ],
+   "tempo": 72,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "Cuatro por cuatro: cuatro pulsos, y cada uno dura una negra.",
+     "cap": "4/4 = 4 pulsos de negra"
+    },
+    {
+     "tocar": true,
+     "cap": "1 · 2 · 3 · 4 | 1 – 2 · 3 · 4"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    1,
+    0
+   ],
+   "ver_niveles": false
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Tres por cuatro",
+   "compas": "3/4",
+   "figuras": [
+    "n",
+    "n",
+    "n",
+    "|",
+    "b",
+    "n"
+   ],
+   "tempo": 72,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "Tres por cuatro: tres pulsos de negra, como en el vals.",
+     "cap": "3/4 = 3 pulsos de negra"
+    },
+    {
+     "tocar": true,
+     "cap": "1 · 2 · 3 | 1 – 2 · 3"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    0
+   ],
+   "ver_niveles": false
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Seis por ocho",
+   "compas": "6/8",
+   "figuras": [
+    "c",
+    "c",
+    "c",
+    "c",
+    "c",
+    "c"
+   ],
+   "tempo": 60,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "Seis por ocho: seis pulsos, y cada uno dura una corchea.",
+     "cap": "6/8 = 6 pulsos de corchea"
+    },
+    {
+     "tocar": true,
+     "cap": "1 2 3 4 5 6"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "ver_niveles": false
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "Superior",
+     "text": "cuántos pulsos",
+     "texto": true
+    },
+    {
+     "symbol": "Inferior",
+     "text": "cuánto dura cada uno",
+     "texto": true
+    },
+    {
+     "symbol": "4",
+     "text": "negra",
+     "texto": true
+    },
+    {
+     "symbol": "8",
+     "text": "corchea",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen: el número superior, cuántos pulsos; el inferior, cuánto dura cada pulso.",
+     "cap": "Superior cuántos · inferior cuánto dura",
+     "rows": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "Fuertes y débiles",
+   "segs": [
+    {
+     "say": "En otro minutito: tiempos fuertes y débiles. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: tiempos fuertes y débiles\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+{
+ "id": "el-tresillo",
+ "serie": "ritmo",
+ "topic": "El tresillo",
+ "label": "Ritmo",
+ "ig_caption": "El tresillo 3️⃣\n\n• Tres notas en el lugar de dos\n• Tres corcheas de tresillo duran lo mismo que dos corcheas: un tiempo\n• Se marca con un 3 arriba\n• Es una figura irregular: divide el tiempo en tres en lugar de dos\n\nGuardalo y probá decir «tri-pu-la» en cada tiempo.",
+ "hashtags": [
+  "teoriamusical",
+  "ritmo",
+  "figurasmusicales",
+  "lecturamusical",
+  "aprendemusica",
+  "musicos",
+  "tresillo"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [],
+   "headline": "El tresillo",
+   "segs": [
+    {
+     "say": "¿Cómo entran tres notas donde caben dos?",
+     "cap": "¿Tres donde caben dos?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Corcheas",
+   "compas": "4/4",
+   "figuras": [
+    "c",
+    "c",
+    "n",
+    "c",
+    "c",
+    "n"
+   ],
+   "tempo": 72,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "Normalmente, el tiempo se divide en dos: dos corcheas.",
+     "cap": "Un tiempo = 2 corcheas",
+     "resaltar": [
+      0,
+      1
+     ]
+    },
+    {
+     "tocar": true,
+     "cap": "1 y 2 y 3 y 4 y"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Tresillo",
+   "compas": "4/4",
+   "figuras": [
+    "t3c",
+    "t3c",
+    "t3c",
+    "n",
+    "t3c",
+    "t3c",
+    "t3c",
+    "n"
+   ],
+   "tempo": 72,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "El tresillo mete tres corcheas en el lugar de dos, y lleva un tres arriba.",
+     "cap": "3 en el lugar de 2",
+     "resaltar": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "say": "La primera nota del tresillo cae en el tiempo, por eso suena más fuerte que las otras dos.",
+     "cap": "La 1ª del tresillo, más fuerte"
+    },
+    {
+     "tocar": true,
+     "cap": "1 2 3 · 1 2 3 · 3 · 4"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Comparando",
+   "compas": "4/4",
+   "figuras": [
+    "c",
+    "c",
+    "t3c",
+    "t3c",
+    "t3c",
+    "c",
+    "c",
+    "t3c",
+    "t3c",
+    "t3c"
+   ],
+   "tempo": 72,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "Escuchá la diferencia: dos, tres, dos, tres.",
+     "cap": "Dos · tres · dos · tres"
+    },
+    {
+     "tocar": true,
+     "cap": "Escuchá la diferencia"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "Tresillo",
+     "text": "3 en lugar de 2",
+     "texto": true
+    },
+    {
+     "symbol": "Se marca",
+     "text": "con un 3",
+     "texto": true
+    },
+    {
+     "symbol": "Figura",
+     "text": "irregular",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen, el tresillo pone tres notas en el lugar de dos.",
+     "cap": "3 en lugar de 2",
+     "rows": [
+      0
+     ]
+    },
+    {
+     "say": "Se marca con un tres, y es una figura irregular.",
+     "cap": "Un 3 · figura irregular",
+     "rows": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "Los grados",
+   "segs": [
+    {
+     "say": "En otro minutito: la escala mayor y sus grados. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: los grados\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}

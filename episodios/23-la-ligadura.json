@@ -1,0 +1,149 @@
+{
+ "id": "la-ligadura",
+ "serie": "ritmo",
+ "topic": "La ligadura",
+ "label": "Ritmo",
+ "ig_caption": "La ligadura 🔗\n\n• Une dos notas iguales: se toca la primera y se sostiene la suma\n• Sirve para que una nota pase por encima de la barra de compás\n• Blanca ligada a negra = 3 tiempos, igual que la blanca con puntillo\n\nGuardalo y escuchá dónde no se vuelve a tocar.",
+ "hashtags": [
+  "teoriamusical",
+  "ritmo",
+  "figurasmusicales",
+  "lecturamusical",
+  "aprendemusica",
+  "musicos",
+  "ligadura"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [],
+   "headline": "La ligadura",
+   "segs": [
+    {
+     "say": "¿Y si una nota tiene que durar más que el compás?",
+     "cap": "¿Una nota más larga que el compás?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Ligadura",
+   "compas": "4/4",
+   "figuras": [
+    "n",
+    "b",
+    "n~",
+    "|",
+    "b",
+    "n",
+    "n"
+   ],
+   "tempo": 72,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "La ligadura une dos notas iguales: se toca la primera y se sostiene la segunda.",
+     "cap": "Se toca una vez y se sostiene",
+     "resaltar": [
+      2,
+      3
+     ]
+    },
+    {
+     "say": "Así una nota puede pasar por encima de la barra de compás.",
+     "cap": "Cruza la barra de compás",
+     "resaltar": [
+      2,
+      3
+     ]
+    },
+    {
+     "tocar": true,
+     "cap": "1 · 2 · 3 · 4 – 1 · 2 · 3 · 4"
+    }
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Blanca ligada a negra",
+   "compas": "4/4",
+   "figuras": [
+    "b~",
+    "n",
+    "n",
+    "|",
+    "b.",
+    "n"
+   ],
+   "tempo": 72,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "Una blanca ligada a una negra dura tres tiempos, igual que la blanca con puntillo.",
+     "cap": "Blanca + negra = 3 tiempos",
+     "resaltar": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "tocar": true,
+     "cap": "Escuchá: suenan igual"
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "Ligadura",
+     "text": "suma las duraciones",
+     "texto": true
+    },
+    {
+     "symbol": "Se toca",
+     "text": "una sola vez",
+     "texto": true
+    },
+    {
+     "symbol": "Barra",
+     "text": "la puede cruzar",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen, la ligadura suma las duraciones, y la nota se toca una sola vez.",
+     "cap": "Suma · se toca una vez",
+     "rows": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "Y sirve para pasar por encima de la barra de compás.",
+     "cap": "Cruza la barra",
+     "rows": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "El compás",
+   "segs": [
+    {
+     "say": "En otro minutito: qué es un compás. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: qué es un compás\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}

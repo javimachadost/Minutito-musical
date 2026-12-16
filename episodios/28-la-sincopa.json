@@ -1,0 +1,186 @@
+{
+ "id": "la-sincopa",
+ "serie": "ritmo",
+ "topic": "La síncopa",
+ "label": "Ritmo",
+ "ig_caption": "La síncopa 🥁\n\n• En 4/4, el 1 y el 3 son tiempos fuertes; el 2 y el 4, débiles\n• La síncopa pone el acento en un lugar débil y lo estira sobre el fuerte\n• Se escribe corchea · negra · corchea, o con una ligadura que cruza el tiempo\n\nGuardalo y marcá el pulso con el pie mientras escuchás.",
+ "hashtags": [
+  "teoriamusical",
+  "ritmo",
+  "sincopa",
+  "figurasmusicales",
+  "lecturamusical",
+  "aprendemusica",
+  "musicos"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [],
+   "headline": "La síncopa",
+   "segs": [
+    {
+     "say": "¿Por qué algunos ritmos parecen ir a contratiempo?",
+     "cap": "¿A contratiempo?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Tiempos fuertes",
+   "compas": "4/4",
+   "figuras": [
+    "n",
+    "n",
+    "n",
+    "n"
+   ],
+   "tempo": 72,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "Recordá: en cuatro por cuatro, el uno es fuerte y el tres, semifuerte; el dos y el cuatro, débiles.",
+     "cap": "F · d · sf · d"
+    },
+    {
+     "tocar": true,
+     "cap": "F d sf d"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Síncopa",
+   "compas": "4/4",
+   "figuras": [
+    "c",
+    "n>",
+    "c",
+    "n",
+    "n"
+   ],
+   "tempo": 72,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "La síncopa pone el acento en un lugar débil y lo estira sobre el fuerte.",
+     "cap": "Acento en lo débil",
+     "resaltar": [
+      1
+     ]
+    },
+    {
+     "say": "Esta negra empieza en la mitad del tiempo y se sostiene sobre el siguiente.",
+     "cap": "Empieza en el «y»",
+     "resaltar": [
+      1
+     ]
+    },
+    {
+     "tocar": true,
+     "cap": "1 y – 2 y · 3 · 4"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "type": "ritmo",
+   "titulo": "Cruzando la barra",
+   "compas": "4/4",
+   "figuras": [
+    "b",
+    "n.",
+    "c>~",
+    "|",
+    "c",
+    "n.",
+    "b"
+   ],
+   "tempo": 72,
+   "nombres": false,
+   "segs": [
+    {
+     "say": "También puede cruzar la barra: esta corchea empieza en la mitad del cuatro y se liga al uno siguiente.",
+     "cap": "Del «y» del 4 al 1",
+     "resaltar": [
+      2,
+      3
+     ]
+    },
+    {
+     "tocar": true,
+     "cap": "Escuchá dónde cae el acento"
+    }
+   ],
+   "niveles": [
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "Síncopa",
+     "text": "acento en lo débil",
+     "texto": true
+    },
+    {
+     "symbol": "Se estira",
+     "text": "sobre el fuerte",
+     "texto": true
+    },
+    {
+     "symbol": "Se escribe",
+     "text": "corchea-negra-corchea",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen, la síncopa acentúa un lugar débil y lo estira sobre el tiempo fuerte.",
+     "cap": "Acento en lo débil",
+     "rows": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "Se escribe corchea, negra, corchea, o con una ligadura.",
+     "cap": "Corchea-negra-corchea o ligadura",
+     "rows": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "El 6/8",
+   "segs": [
+    {
+     "say": "En otro minutito: el seis por ocho. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: el seis por ocho\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}
