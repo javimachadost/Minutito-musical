@@ -194,8 +194,10 @@
       "id": "el-puntillo",
       "tema": "El puntillo",
       "fecha": "2026-12-17",
-      "estado": "pendiente",
-      "duracion_s": 52.1
+      "estado": "publicado",
+      "duracion_s": 52.1,
+      "permalink": "https://www.instagram.com/reel/DhCzlePKO-u/",
+      "media_id": "18134759812869546"
     }
   ]
 }
