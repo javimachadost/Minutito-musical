@@ -257,8 +257,10 @@
       "id": "el-seis-por-ocho",
       "tema": "El seis por ocho",
       "fecha": "2026-12-24",
-      "estado": "pendiente",
-      "duracion_s": 52.6
+      "estado": "publicado",
+      "duracion_s": 52.6,
+      "permalink": "https://www.instagram.com/reel/DhUuREXsqiz/",
+      "media_id": "17975621736197779"
     }
   ]
 }
