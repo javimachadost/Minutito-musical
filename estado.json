@@ -266,8 +266,10 @@
       "id": "el-tresillo",
       "tema": "El tresillo",
       "fecha": "2026-12-25",
-      "estado": "pendiente",
-      "duracion_s": 50.0
+      "estado": "publicado",
+      "duracion_s": 50.0,
+      "permalink": "https://www.instagram.com/reel/DhX5Mwnq3yx/",
+      "media_id": "18115955546625669"
     }
   ]
 }
