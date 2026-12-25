@@ -1,0 +1,266 @@
+{
+ "id": "los-acordes-de-la-escala-mayor",
+ "topic": "Los acordes de la escala mayor",
+ "hashtags": [
+  "teoriamusical",
+  "armonia",
+  "acordes",
+  "cuatriadas",
+  "escalamayor",
+  "piano",
+  "guitarra",
+  "musicos"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [
+    "Cmaj7",
+    "Dm7",
+    "Em7"
+   ],
+   "headline": "7 acordes",
+   "segs": [
+    {
+     "say": "¿Sabías que cada escala mayor esconde siete acordes?",
+     "cap": "Cada escala esconde 7 acordes"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "octava": 4,
+   "items": [
+    {
+     "top": "Cmaj7",
+     "bottom": "Imaj7",
+     "chord": "Cmaj7"
+    },
+    {
+     "top": "Dm7",
+     "bottom": "iim7",
+     "chord": "Dm7"
+    },
+    {
+     "top": "Em7",
+     "bottom": "iiim7",
+     "chord": "Em7"
+    },
+    {
+     "top": "Fmaj7",
+     "bottom": "IVmaj7",
+     "chord": "Fmaj7"
+    },
+    {
+     "top": "G7",
+     "bottom": "V7",
+     "chord": "G7"
+    },
+    {
+     "top": "Am7",
+     "bottom": "vim7",
+     "chord": "Am7"
+    },
+    {
+     "top": "Bm7b5",
+     "bottom": "viiø7",
+     "chord": "Bm7b5"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Sobre cada grado de [Do] mayor armamos una cuatriada, usando solo notas de la escala.",
+     "cap": "Una cuatriada sobre cada grado",
+     "item": -1
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "dur": 1.0,
+     "cap": "Del I al VII"
+    },
+    {
+     "say": "@El primero y @el cuarto tienen séptima mayor: @{Cmaj7} y @{Fmaj7}.",
+     "cap": "I y IV: maj7",
+     "items": [
+      0,
+      3,
+      0,
+      3
+     ]
+    },
+    {
+     "say": "@El segundo, @el tercero y @el sexto son menores séptima: @{Dm7}, @{Em7} y @{Am7}.",
+     "cap": "ii, iii y vi: m7",
+     "items": [
+      1,
+      2,
+      5,
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "say": "@El quinto es el único séptima: {G7}.",
+     "cap": "V: 7",
+     "items": [
+      4
+     ]
+    },
+    {
+     "say": "@Y el séptimo es semidisminuido: {Bm7b5}.",
+     "cap": "vii: m7b5",
+     "items": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "octava": 3,
+   "items": [
+    {
+     "top": "Gmaj7",
+     "bottom": "Imaj7",
+     "chord": "Gmaj7"
+    },
+    {
+     "top": "Am7",
+     "bottom": "iim7",
+     "chord": "Am7"
+    },
+    {
+     "top": "Bm7",
+     "bottom": "iiim7",
+     "chord": "Bm7"
+    },
+    {
+     "top": "Cmaj7",
+     "bottom": "IVmaj7",
+     "chord": "Cmaj7"
+    },
+    {
+     "top": "D7",
+     "bottom": "V7",
+     "chord": "D7"
+    },
+    {
+     "top": "Em7",
+     "bottom": "vim7",
+     "chord": "Em7"
+    },
+    {
+     "top": "F#m7b5",
+     "bottom": "viiø7",
+     "chord": "F#m7b5"
+    }
+   ],
+   "segs": [
+    {
+     "say": "La receta es la misma en cualquier tonalidad. Por ejemplo, en [Sol] mayor:",
+     "cap": "En Sol mayor",
+     "item": -1
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "dur": 1.0,
+     "caps": [
+      "Gmaj7",
+      "Am7",
+      "Bm7",
+      "Cmaj7",
+      "D7",
+      "Em7",
+      "F#m7b5"
+     ]
+    },
+    {
+     "say": "Por eso los músicos piensan en grados: así es más fácil transportar una canción.",
+     "cap": "Pensar en grados: transportar fácil",
+     "item": -1
+    },
+    {
+     "say": "Y enfocarse en los cambios de acordes, más allá de la tonalidad.",
+     "cap": "Los cambios, más allá de la tonalidad",
+     "item": -1
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "I · IV",
+     "text": "maj7",
+     "texto": true
+    },
+    {
+     "symbol": "ii · iii · vi",
+     "text": "m7",
+     "texto": true
+    },
+    {
+     "symbol": "V",
+     "text": "7",
+     "texto": true
+    },
+    {
+     "symbol": "vii",
+     "text": "m7b5",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen: séptima mayor en el uno y el cuatro; menor séptima en el dos, el tres y el seis.",
+     "cap": "I · IV: maj7 · ii · iii · vi: m7",
+     "rows": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "Séptima en el cinco, y semidisminuido en el siete.",
+     "cap": "V: 7 · vii: m7b5",
+     "rows": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "La escala menor",
+   "segs": [
+    {
+     "say": "En otro minutito: la escala menor. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: la escala menor\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ],
+ "ig_caption": "Los acordes de la escala mayor 🎹\n\n• Sobre cada grado se arma una cuatriada con notas de la escala\n• En Do: Cmaj7 · Dm7 · Em7 · Fmaj7 · G7 · Am7 · Bm7b5\n• I y IV: maj7 · ii, iii y vi: m7 · V: 7 · vii: m7b5\n• Misma receta en cualquier tonalidad: en Sol, Gmaj7 · Am7 · Bm7 · Cmaj7 · D7 · Em7 · F#m7b5\n• Pensar en grados hace más fácil transportar y entender los cambios de acordes\n\nGuardalo: es la base para entender cualquier canción."
+}

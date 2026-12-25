@@ -1,0 +1,323 @@
+{
+ "id": "la-escala-mayor-y-sus-grados",
+ "topic": "La escala mayor y sus grados",
+ "hashtags": [
+  "teoriamusical",
+  "escalas",
+  "escalamayor",
+  "grados",
+  "piano",
+  "guitarra",
+  "aprendemusica",
+  "musicos"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [
+    "I II III IV V VI VII"
+   ],
+   "simbolos_texto": true,
+   "headline": "Los grados",
+   "segs": [
+    {
+     "say": "¿Por qué los músicos hablan del «cinco» o del «cuatro» de una escala?",
+     "cap": "¿El «cinco»? ¿El «cuatro»?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "Do",
+     "bottom": "I",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "II",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "III",
+     "note": "E4"
+    },
+    {
+     "top": "Fa",
+     "bottom": "IV",
+     "note": "F4"
+    },
+    {
+     "top": "Sol",
+     "bottom": "V",
+     "note": "G4"
+    },
+    {
+     "top": "La",
+     "bottom": "VI",
+     "note": "A4"
+    },
+    {
+     "top": "Si",
+     "bottom": "VII",
+     "note": "B4"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Cada nota de la escala mayor tiene un número: su grado.",
+     "cap": "Cada nota = un grado",
+     "item": -1
+    },
+    {
+     "say": "En [Do] mayor, [Do] es el primero, [Re] el segundo, y así hasta [Si], el séptimo.",
+     "cap": "Do = I … Si = VII",
+     "item": -1
+    },
+    {
+     "say": "Se escriben con números romanos.",
+     "cap": "I · II · III · IV · V · VI · VII",
+     "item": -1
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "dur": 0.55,
+     "cap": "Del I al VII"
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "I",
+     "text": "Tónica (Do)",
+     "texto": true
+    },
+    {
+     "symbol": "II",
+     "text": "Supertónica (Re)",
+     "texto": true
+    },
+    {
+     "symbol": "III",
+     "text": "Mediante (Mi)",
+     "texto": true
+    },
+    {
+     "symbol": "IV",
+     "text": "Subdominante (Fa)",
+     "texto": true
+    },
+    {
+     "symbol": "V",
+     "text": "Dominante (Sol)",
+     "texto": true
+    },
+    {
+     "symbol": "VI",
+     "text": "Superdominante (La)",
+     "texto": true
+    },
+    {
+     "symbol": "VII",
+     "text": "Sensible (Si)",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "Cada grado tiene un nombre. El primero es la tónica: la nota que le da nombre a la escala.",
+     "cap": "I: tónica",
+     "rows": [
+      0
+     ]
+    },
+    {
+     "say": "El segundo, supertónica; el tercero, mediante.",
+     "cap": "II supertónica · III mediante",
+     "rows": [
+      1,
+      2
+     ]
+    },
+    {
+     "say": "El cuarto, subdominante; el quinto, dominante.",
+     "cap": "IV subdominante · V dominante",
+     "rows": [
+      3,
+      4
+     ]
+    },
+    {
+     "say": "El sexto, superdominante; y el séptimo, sensible, porque quiere subir a la tónica.",
+     "cap": "VI superdominante · VII sensible",
+     "rows": [
+      5,
+      6
+     ]
+    }
+   ],
+   "titulo": "Los nombres"
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "items": [
+    {
+     "top": "Si",
+     "bottom": "VII",
+     "note": "B4"
+    },
+    {
+     "top": "Do",
+     "bottom": "I",
+     "note": "C5"
+    }
+   ],
+   "teclado_completo": true,
+   "segs": [
+    {
+     "say": "Escuchá la sensible: medio tono abajo de la tónica, pide resolver.",
+     "cap": "VII → I: la sensible resuelve",
+     "item": -1
+    },
+    {
+     "play_items": [
+      0,
+      1
+     ],
+     "dur": 0.9,
+     "cap": "Si → Do"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "items": [
+    {
+     "top": "Sol",
+     "bottom": "I",
+     "note": "G4"
+    },
+    {
+     "top": "La",
+     "bottom": "II",
+     "note": "A4"
+    },
+    {
+     "top": "Si",
+     "bottom": "III",
+     "note": "B4"
+    },
+    {
+     "top": "Do",
+     "bottom": "IV",
+     "note": "C5"
+    },
+    {
+     "top": "Re",
+     "bottom": "V",
+     "note": "D5"
+    },
+    {
+     "top": "Mi",
+     "bottom": "VI",
+     "note": "E5"
+    },
+    {
+     "top": "Fa♯",
+     "bottom": "VII",
+     "note": "F#5"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Los grados no dependen de la nota. En [Sol] mayor, la tónica es [Sol]…",
+     "cap": "En Sol mayor: I = Sol",
+     "item": 0
+    },
+    {
+     "say": "…y la dominante, el quinto grado, es [Re].",
+     "cap": "V = Re",
+     "item": 4
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "dur": 0.55,
+     "cap": "Sol mayor, del I al VII"
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "I",
+     "text": "tónica",
+     "texto": true
+    },
+    {
+     "symbol": "IV",
+     "text": "subdominante",
+     "texto": true
+    },
+    {
+     "symbol": "V",
+     "text": "dominante",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen: cada nota de la escala es un grado. Los más importantes son la tónica, la subdominante y la dominante.",
+     "cap": "I · IV · V",
+     "rows": [
+      0,
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "Cuatriadas",
+   "segs": [
+    {
+     "say": "En otro minutito: las cuatriadas. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: las cuatriadas\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ],
+ "ig_caption": "La escala mayor y sus grados 🎹\n\n• Cada nota de la escala es un grado: del I al VII, en números romanos\n• I tónica · II supertónica · III mediante · IV subdominante\n• V dominante · VI superdominante · VII sensible\n• La sensible (VII) quiere subir a la tónica\n• Los grados no dependen de la nota: en Sol mayor, I = Sol y V = Re\n\nGuardalo y buscá el V en tu escala favorita."
+}

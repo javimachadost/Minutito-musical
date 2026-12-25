@@ -392,7 +392,7 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False,
             # lugares_fijos: cada nota ya tiene su lugar desde el principio (las que se van sumando no corren a las otras)
             fila = notes if lugares_fijos else visibles
             extra = [g * 1.0 if lleva_signo(v) else 0 for v in fila]
-            esp = min(g * 4.6, (x1 - izq - g * 2.0 - sum(extra)) / (len(fila) - 1)); pos = fila.index(n)
+            esp = min(g * 4.6, (x1 - izq - g * 2.0 - sum(extra)) / (len(fila) - 1)); pos = fila.index(n); esp_l = esp
             ancho = esp * (len(fila) - 1) + sum(extra[1:])
             centro = max(cx, izq + g * 1.0 + ancho / 2) if not sig else cx  # nunca encima de la clave
             x = centro - ancho / 2 + esp * pos + sum(extra[1:pos + 1])
@@ -404,16 +404,19 @@ def staff(layer, d, box, notes, a, diff, dcol, t_scene, seed=21, melodico=False,
                 bx = x - esp * 0.5
                 line(d, (bx, bottom), (bx, bottom - 4 * g), TIZA, 5, seed + 90 + pos, al)
         else:
+            esp_l = None
             shift = (prev_step is not None and step - prev_step == 1 and not shift)
             x = cx + (g * 1.5 if shift else 0)
         prev_step = step
         # sonando: todas las notas quedan escritas en tiza y la que suena se pinta de color
         col = (dcol if n.midi in sonando else TIZA) if sonando is not None else (dcol if n.midi in diff else AMARILLA)
         if n.midi in azules: col = CELESTE
-        for ls in range(-2, rel - 1, -2) if rel <= -2 else []:  # líneas adicionales abajo
-            yy = bottom - ls * g / 2; line(d, (x - g * 1.1, yy), (x + g * 1.1, yy), TIZA, 5, seed + 50 + ls, al)
+        # líneas adicionales: un pedacito por nota; con notas juntas se acortan para que no se unan en una línea seguida
+        lw = max(g * 0.9, min(g * 1.1, esp_l * 0.42)) if esp_l else g * 1.1
+        for ls in range(-2, rel - 1, -2) if rel <= -2 else []:  # abajo
+            yy = bottom - ls * g / 2; line(d, (x - lw, yy), (x + lw, yy), TIZA, 5, seed + 50 + ls, al)
         for ls in range(10, rel + 1, 2) if rel >= 10 else []:  # arriba
-            yy = bottom - ls * g / 2; line(d, (x - g * 1.1, yy), (x + g * 1.1, yy), TIZA, 5, seed + 60 + ls, al)
+            yy = bottom - ls * g / 2; line(d, (x - lw, yy), (x + lw, yy), TIZA, 5, seed + 60 + ls, al)
         circle(d, x, y, g * 0.72, g * 0.5, col, 8, n.midi, ease(al))
         if lleva_signo(n):  # lo que ya dice la armadura no se repite; si la nota la contradice, va su signo (♮ incluido)
             ax = x - (g * 1.35 if melodico else g * 1.9) - col_acc.get(n.midi, 0) * g * 1.5  # pegado a su nota
@@ -554,9 +557,13 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
     keys, pkeys, diff = g.get("keys", []), pg.get("keys", []), g.get("diff", [])
     if g.get("items"):  # casillas que se iluminan una tras otra durante la frase
         paso_i = g.get("espaciar") or (segs_t[gi][1] - (0 if sc.get("repartir") else g.get("pausa", 0))) / len(g["items"]); j_i = min(len(g["items"]) - 1, int(seg_t / paso_i))
+        t0_i = j_i * paso_i
+        if g.get("momentos"):  # «@» en la frase: cada casilla se ilumina cuando se la nombra
+            hab = segs_t[gi][1] - 0.28 - g.get("pausa", 0)
+            j_i = max([q for q, m_ in enumerate(g["momentos"]) if seg_t >= 0.08 + m_ * hab] or [0]); t0_i = 0.08 + g["momentos"][j_i] * hab
         g = dict(g, item=g["items"][j_i]); keys = g["keys_seq"][j_i]
         if j_i > 0: pkeys = g["keys_seq"][j_i - 1]; pg = dict(pg, item=g["items"][j_i - 1])
-        k = ease((seg_t - j_i * paso_i) / 0.3)
+        k = ease((seg_t - t0_i) / 0.3)
     a = {}
     for m in set(keys) | set(pkeys):
         a[m] = 1 if (m in keys and m in pkeys) else (k if m in keys else 1 - k)
@@ -688,7 +695,7 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
             if it.get("note"):
                 notes.append(Note(*parse_note(it["note"])))
             elif it.get("chord"):
-                notes += Chord(it["chord"]).all_notes
+                notes += Chord(it["chord"], it.get("octava", 4)).all_notes
         visual = sc.get("visual") or ["pentagrama", "teclado"]
         if isinstance(visual, str): visual = [visual]
         for v, box in zip(visual, _regions(len(visual), guitarra=any(v in AFINACIONES for v in visual))):
@@ -841,7 +848,7 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
         if g.get("rows"):  # la fila iluminada avanza a lo largo de la frase
             paso = segs_t[gi][1] / len(g["rows"]); j = min(len(g["rows"]) - 1, int(seg_t / paso))
             r = g["rows"][j]; k = ease((seg_t - j * paso) / 0.3)
-        write(layer, "Resumen", TITLE, 80, AMARILLA, W / 2, y0, ease(scene_t / 0.5))
+        write(layer, sc.get("titulo", "Resumen"), TITLE, 80, AMARILLA, W / 2, y0, ease(scene_t / 0.5))
         for i, row in enumerate(rows):
             y = y0 + 110 + i * rh; vis = ease((scene_t - 0.25 * i) / 0.5); on = i == r
             ss = fit(row["symbol"], TITLE, rh * 0.46, 400)

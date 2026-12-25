@@ -155,6 +155,13 @@ def compile_spec(spec):
             allk = ch.midi + (cmp_.midi if cmp_ else [])
             out["range"] = kb_range(allk)
         elif t == "grid":
+            if sc.get("octava") is not None:  # acordes que suben: el primero en esa octava y cada uno arriba del anterior
+                o, prev = sc["octava"], None
+                for it in sc["items"]:
+                    if not it.get("chord"): continue
+                    rm = Chord(it["chord"], o).root.midi
+                    if prev is not None and rm <= prev: o += 1; rm += 12
+                    it["octava"] = o; prev = rm
             # "play_items": [0, 1, 2, 3] -> cada acorde suena en secuencia mientras se ilumina
             expanded = []
             for g in sc["segs"]:
@@ -168,10 +175,16 @@ def compile_spec(spec):
             for g in expanded:
                 if g.get("items"):  # una frase que recorre varias casillas: se iluminan una tras otra
                     r = dict(say=g.get("say"), cap=g.get("cap", ""), item=g["items"][0], items=list(g["items"]), pausa=g.get("pausa", 0))
+                    if r["say"] and "@" in r["say"]:
+                        # «@» marca dónde empieza cada casilla en la frase: el círculo aparece cuando se nombra
+                        # (momento estimado por la proporción de texto ya dicho, con los cifrados ya leídos en voz)
+                        partes_ = r["say"].split("@"); r["say"] = "".join(partes_)
+                        largo_ = len(expand_say(r["say"])) or 1
+                        r["momentos"] = [len(expand_say("".join(partes_[:k + 1]))) / largo_ for k in range(len(partes_) - 1)]
                     if g.get("espaciar"): r["espaciar"] = g["espaciar"]
                     r["keys_seq"] = [notes_midi(sc["items"][i]["notes"]) if sc["items"][i].get("notes")
                                      else ([parse_note(sc["items"][i]["note"])[2]]
-                                           if sc["items"][i].get("note") else Chord(sc["items"][i]["chord"]).midi if sc["items"][i].get("chord") else [])
+                                           if sc["items"][i].get("note") else Chord(sc["items"][i]["chord"], sc["items"][i].get("octava", 4)).midi if sc["items"][i].get("chord") else [])
                                      for i in g["items"]]
                     r["keys"] = sorted({m for ks in r["keys_seq"] for m in ks})
                     if r.get("say"): r["unders"] = [ks or None for ks in r["keys_seq"]]  # cada casilla suena al nombrarla
@@ -206,8 +219,8 @@ def compile_spec(spec):
                 elif r["item"] >= 0:
                     it = sc["items"][r["item"]]
                     if it.get("chord"):
-                        r["keys"] = Chord(it["chord"]).midi
-                        if g.get("play"): r["sound"] = Chord(it["chord"]).midi
+                        r["keys"] = Chord(it["chord"], it.get("octava", 4)).midi
+                        if g.get("play"): r["sound"] = Chord(it["chord"], it.get("octava", 4)).midi
                     elif it.get("note"):
                         r["keys"] = [parse_note(it["note"])[2]]
                         if g.get("play"):
@@ -538,7 +551,12 @@ def build(spec, out_path, workdir, preview_times=None):
             for i, m in enumerate(g.get("unders", [])):  # acordes de las filas, uno tras otro durante la frase
                 paso = g.get("espaciar") or (du - (0 if sc.get("repartir") else g.get("pausa", 0))) / len(g["unders"])
                 if not m: continue
-                c = sonar(m, paso + 0.3, sc.get("melodico"), vel=0.14); o = int((st + i * paso) * SR)
+                if g.get("momentos"):  # cada casilla suena cuando se la nombra
+                    hab = du - 0.28 - g.get("pausa", 0); ini = g["momentos"][i] * hab
+                    fin = g["momentos"][i + 1] * hab if i + 1 < len(g["momentos"]) else hab
+                    c = sonar(m, fin - ini + 0.3, sc.get("melodico"), vel=0.14); o = int((st + 0.08 + ini) * SR)
+                else:
+                    c = sonar(m, paso + 0.3, sc.get("melodico"), vel=0.14); o = int((st + i * paso) * SR)
                 n = min(len(c), len(aud) - o); aud[o:o + n] += c[:n]
     if jazz:
         voice_sp, chord_sp, soft_sp = [], [], []

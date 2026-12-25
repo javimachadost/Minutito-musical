@@ -1,0 +1,198 @@
+{
+ "id": "las-cuatriadas",
+ "topic": "Las cuatriadas",
+ "hashtags": [
+  "teoriamusical",
+  "armonia",
+  "acordes",
+  "cuatriadas",
+  "piano",
+  "guitarra",
+  "aprendemusica",
+  "musicos"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [
+    "Cmaj7",
+    "C7",
+    "Cm7"
+   ],
+   "headline": "Las cuatriadas",
+   "segs": [
+    {
+     "say": "¿Qué pasa si a un acorde le sumás una nota más?",
+     "cap": "¿Una nota más?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "acumular": true,
+   "pentagrama_completo": true,
+   "items": [
+    {
+     "top": "Do",
+     "bottom": "1",
+     "note": "C4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "3",
+     "note": "E4"
+    },
+    {
+     "top": "Sol",
+     "bottom": "5",
+     "note": "G4"
+    },
+    {
+     "top": "Si",
+     "bottom": "7",
+     "note": "B4"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Una tríada tiene tres notas: fundamental, tercera y quinta.",
+     "cap": "Tríada: 1 · 3 · 5",
+     "items": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "say": "Si le sumamos la séptima, tenemos una cuatriada: cuatro notas.",
+     "cap": "Cuatriada: 1 · 3 · 5 · 7",
+     "items": [
+      3
+     ],
+     "pausa": 0.8
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "items": [
+    {
+     "top": "Cmaj7",
+     "bottom": "maj7",
+     "chord": "Cmaj7"
+    },
+    {
+     "top": "C7",
+     "bottom": "7",
+     "chord": "C7"
+    },
+    {
+     "top": "Cm7",
+     "bottom": "m7",
+     "chord": "Cm7"
+    },
+    {
+     "top": "Cm7b5",
+     "bottom": "m7b5",
+     "chord": "Cm7b5"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Las cuatro más comunes: {Cmaj7}, mayor con séptima mayor.",
+     "cap": "maj7: mayor + 7ª mayor",
+     "item": 0
+    },
+    {
+     "item": 0,
+     "play": true,
+     "dur": 1.3
+    },
+    {
+     "say": "{C7}: mayor con séptima menor.",
+     "cap": "7: mayor + 7ª menor",
+     "item": 1
+    },
+    {
+     "item": 1,
+     "play": true,
+     "dur": 1.3
+    },
+    {
+     "say": "{Cm7}: menor con séptima menor.",
+     "cap": "m7: menor + 7ª menor",
+     "item": 2
+    },
+    {
+     "item": 2,
+     "play": true,
+     "dur": 1.3
+    },
+    {
+     "say": "Y {Cm7b5}: disminuido con séptima menor.",
+     "cap": "m7b5: disminuido + 7ª menor",
+     "item": 3
+    },
+    {
+     "item": 3,
+     "play": true,
+     "dur": 1.3
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "maj7",
+     "text": "mayor + 7ª mayor",
+     "texto": true
+    },
+    {
+     "symbol": "7",
+     "text": "mayor + 7ª menor",
+     "texto": true
+    },
+    {
+     "symbol": "m7",
+     "text": "menor + 7ª menor",
+     "texto": true
+    },
+    {
+     "symbol": "m7b5",
+     "text": "disminuido + 7ª menor",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen: una cuatriada es una tríada con séptima. Séptima mayor, séptima, menor séptima y semidisminuido.",
+     "cap": "Tríada + 7ª = cuatriada",
+     "rows": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "Los acordes",
+   "segs": [
+    {
+     "say": "En otro minutito: los acordes de la escala mayor. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: los acordes\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ],
+ "ig_caption": "Las cuatriadas 🎹\n\n• Una tríada tiene 3 notas: 1 · 3 · 5\n• Si le sumás la séptima, tenés una cuatriada: 1 · 3 · 5 · 7\n• Cmaj7: mayor + séptima mayor\n• C7: mayor + séptima menor\n• Cm7: menor + séptima menor\n• Cm7b5: disminuido + séptima menor (semidisminuido)\n\nGuardalo y probá las cuatro en tu instrumento."
+}
