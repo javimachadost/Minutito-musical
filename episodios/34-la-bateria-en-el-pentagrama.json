@@ -17,10 +17,7 @@
  "scenes": [
   {
    "type": "hook",
-   "symbols": [
-    "𝄥"
-   ],
-   "simbolos_texto": true,
+   "symbols": [],
    "headline": "La batería en la partitura",
    "segs": [
     {
@@ -31,7 +28,8 @@
      "say": "¡Te lo explico en un minutito!",
      "cap": "¡Te lo explico en un minutito!"
     }
-   ]
+   ],
+   "dibujo": "bateria"
   },
   {
    "type": "bateria",

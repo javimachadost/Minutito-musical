@@ -17,10 +17,7 @@
  "scenes": [
   {
    "type": "hook",
-   "symbols": [
-    "4/4"
-   ],
-   "simbolos_texto": true,
+   "symbols": [],
    "headline": "Tu primer ritmo",
    "segs": [
     {
@@ -31,7 +28,8 @@
      "say": "¡Te lo explico en un minutito!",
      "cap": "¡Te lo explico en un minutito!"
     }
-   ]
+   ],
+   "dibujo": "bateria"
   },
   {
    "type": "bateria",

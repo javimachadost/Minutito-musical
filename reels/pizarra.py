@@ -617,6 +617,14 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
         write(layer, sc["headline"], TITLE, hs, AMARILLA, W / 2, hy, ease((scene_t - 0.9) / 0.6))
         hw = tlen(sc["headline"], F(TITLE, hs))
         underline(d, W / 2 - hw / 2, W / 2 + hw / 2, hy + 80, AMARILLA, 7, 3, ease((scene_t - 1.4) / 0.5))
+    elif t == "hook" and sc.get("dibujo") == "bateria":  # portada de la serie de batería: una batería dibujada con tiza
+        from . import bateria
+        bateria.dibujar_kit(d, 230, 850, HOOK_Y0 + 330, 40, alpha=235, col=TIZA, prog=ease(scene_t / 1.2))
+        write(layer, "?", HAND, 110, ROJA, 920, HOOK_Y0 + 120, ease((scene_t - 1.4) / 0.3), alpha=220)
+        hs = fit(sc["headline"], TITLE, 120, 960); hy = HOOK_Y0 + 640
+        write(layer, sc["headline"], TITLE, hs, AMARILLA, W / 2, hy, ease((scene_t - 0.9) / 0.6))
+        hw = tlen(sc["headline"], F(TITLE, hs))
+        underline(d, W / 2 - hw / 2, W / 2 + hw / 2, hy + 80, AMARILLA, 7, 3, ease((scene_t - 1.4) / 0.5))
     elif t == "hook":
         if sc.get("dibujo") in ("pentagrama", "lineas_adicionales"):  # portada: un pentagrama vacío (y sus líneas adicionales)
             gp = 34; yc = HOOK_Y0 + 300

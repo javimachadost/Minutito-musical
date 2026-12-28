@@ -129,6 +129,62 @@ def golpes_seguidos(insts, paso=0.75):
 
 
 # ---------- dibujo ----------
+# Dónde está cada parte en la batería dibujada (fracción del ancho útil del pentagrama). Cada nota se escribe
+# justo encima de su tambor o platillo, así el pentagrama "se lee" sobre la batería.
+KIT_X = {"hp": 0.08, "hh": 0.08, "sn": 0.25, "t1": 0.42, "cr": 0.52, "bd": 0.55, "t2": 0.64, "ft": 0.80, "rd": 0.95}
+# dónde va el nombre de cada parte (en espacios del pentagrama, desde la 1.ª línea; positivo = abajo)
+ETIQ_Y = {"bd": 3.7, "sn": 2.1, "ft": 2.7, "hp": 2.1, "t1": -5.4, "t2": -5.4, "hh": -6.4, "rd": -5.7, "cr": -6.6}
+
+
+def kit_x(inst, xa, xb):
+    return xa + KIT_X[inst] * (xb - xa)
+
+
+def dibujar_kit(d, xa, xb, bottom, g, alpha=110, col=None, resaltar=(), prog=1.0, seed=900):
+    """Una batería dibujada con tiza, con cada parte a la altura de su lugar en el pentagrama."""
+    from .pizarra import line, circle, stroke, GRIS, AMARILLA
+    col = col or GRIS
+    piso = bottom + 4.6 * g
+
+    def c_(inst): return AMARILLA if inst in resaltar else col
+    def a_(inst): return 230 if inst in resaltar else alpha
+
+    def cilindro(inst, top_y, rx, alto, patas=True):
+        x = kit_x(inst, xa, xb); ry = rx * 0.28; cc = c_(inst); aa = a_(inst)
+        circle(d, x, top_y, rx, ry, cc, 4, seed + len(inst) * 7, prog, aa)
+        line(d, (x - rx, top_y), (x - rx, top_y + alto), cc, 4, seed + 1, prog, aa)
+        line(d, (x + rx, top_y), (x + rx, top_y + alto), cc, 4, seed + 2, prog, aa)
+        import math
+        pts = [(x + rx * math.cos(t), top_y + alto + ry * math.sin(t)) for t in [i * math.pi / 16 for i in range(17)]]
+        stroke(d, pts, cc, 4, seed + 3, prog, aa)
+        if patas:
+            line(d, (x - rx * 0.6, top_y + alto + ry), (x - rx * 0.9, piso), cc, 3, seed + 4, prog, aa)
+            line(d, (x + rx * 0.6, top_y + alto + ry), (x + rx * 0.9, piso), cc, 3, seed + 5, prog, aa)
+
+    def platillo(inst, y, rx, pie=True):
+        x = kit_x(inst, xa, xb); cc = c_(inst); aa = a_(inst)
+        circle(d, x, y, rx, rx * 0.2, cc, 4, seed + 40 + len(inst), prog, aa)
+        if pie:
+            line(d, (x, y + rx * 0.2), (x, piso), cc, 3, seed + 41, prog, aa)
+            line(d, (x, piso), (x - rx * 0.6, piso + g * 0.5), cc, 3, seed + 42, prog, aa)
+            line(d, (x, piso), (x + rx * 0.6, piso + g * 0.5), cc, 3, seed + 43, prog, aa)
+
+    def yp(paso): return bottom - paso * g / 2
+    # bombo: un círculo grande con la nota en el centro
+    xb_ = kit_x("bd", xa, xb); cc = c_("bd"); aa = a_("bd")
+    circle(d, xb_, yp(INST["bd"][1]), 2.9 * g, 2.9 * g, cc, 4, seed + 60, prog, aa)
+    circle(d, xb_, yp(INST["bd"][1]), 2.3 * g, 2.3 * g, cc, 3, seed + 61, prog, int(aa * 0.6))
+    cilindro("ft", yp(INST["ft"][1]), 1.25 * g, 3.4 * g)
+    cilindro("sn", yp(INST["sn"][1]), 1.2 * g, 1.3 * g)
+    cilindro("t2", yp(INST["t2"][1]), 1.05 * g, 1.6 * g, patas=False)
+    cilindro("t1", yp(INST["t1"][1]), 0.95 * g, 1.5 * g, patas=False)
+    platillo("hh", yp(INST["hh"][1]), 1.3 * g)
+    platillo("rd", yp(INST["rd"][1]), 1.7 * g)
+    platillo("cr", yp(INST["cr"][1]), 1.5 * g, pie=False)
+    # el pedal del hi-hat, abajo
+    xh = kit_x("hp", xa, xb); cc = c_("hp"); aa = a_("hp")
+    line(d, (xh - g * 0.5, piso + g * 0.3), (xh + g * 0.9, piso - g * 0.2), cc, 5, seed + 70, prog, aa)
+
 def _clave(d, x, bottom, g, col, vis, seed):
     """Clave de percusión: dos barras gruesas en el medio del pentagrama."""
     from .pizarra import line
@@ -167,21 +223,23 @@ def pentagrama(layer, d, box, t_scene, seed=70):
 
 
 def dibujar_partes(layer, d, box, partes, visibles, actuales, t_scene, seg_t, seed=90):
-    """Cada parte en su columna, con su nombre abajo. visibles: las que ya se mostraron; actuales: amarillas."""
-    from .pizarra import write, line, TIZA, AMARILLA, GRIS, HAND, ease, fit
+    """Cada parte encima de su tambor o platillo, con la batería dibujada detrás del pentagrama.
+    visibles: las que ya se mostraron; actuales: amarillas (y su tambor también)."""
+    from .pizarra import write, TIZA, AMARILLA, GRIS, HAND, ease, fit
+    x0, x1 = box[0], box[2]
+    g = min(48, (box[3] - box[1]) / 9); bottom = box[1] + (box[3] - box[1]) * 0.45 + 2 * g
+    xa, xb = x0 + 150, x1 - 40
+    dibujar_kit(d, xa, xb, bottom, g, alpha=95, resaltar=set(actuales), prog=ease((t_scene - 0.2) / 1.2))
     x0, x1, bottom, g = pentagrama(layer, d, box, t_scene, seed)
-    n = len(partes); xa = x0 + 140; paso = (x1 - 80 - xa) / max(1, n - 1) if n > 1 else 0
     for i, ins in enumerate(partes):
         if ins not in visibles: continue
-        x = xa + i * paso if n > 1 else (x0 + x1) / 2
+        x = kit_x(ins, xa, xb)
         nuevo = ins in actuales
         vis = ease(seg_t / 0.4) if nuevo else 1.0
         col = AMARILLA if nuevo else TIZA
         _cabeza_inst(d, ins, x, bottom, g, col, vis, seed + 20 + i * 3)
         nom = INST[ins][0]
-        yl = bottom + g * (2.2 + 1.1 * (i % 2))  # nombres alternados para que no se pisen
-        write(layer, nom, HAND, fit(nom, HAND, 44, paso * 1.9 if n > 1 else 400), col if nuevo else GRIS, x, yl, vis)
-        line(d, (x, bottom + g * 0.6), (x, yl - g * 0.55), GRIS, 2, seed + 60 + i, vis * 0.6)
+        write(layer, nom, HAND, fit(nom, HAND, 44, 230), col if nuevo else GRIS, x, bottom + ETIQ_Y[ins] * g, vis)
 
 
 def dibujar_patron(layer, d, box, manos, pies, comp, t_scene, tb=None, resaltar=None, seed=120, contar=True):
