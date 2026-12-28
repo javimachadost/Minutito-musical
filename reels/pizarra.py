@@ -147,7 +147,7 @@ def _hatch_mask(w, h, spacing, seed, solid):
     return m
 
 # ---------------- texto en tiza ----------------
-SPECIAL = {c: SYMF for c in "♭♯♪♩→←○●✓✗"}
+SPECIAL = {c: SYMF for c in "♭♯♮♪♩→←○●✓✗"}
 SPECIAL.update({c: MUS for c in "𝄫𝄪𝄞"})
 def _parts(s, font):
     out, buf = [], ""
@@ -566,7 +566,8 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
         k = ease((seg_t - t0_i) / 0.3)
     a = {}
     for m in set(keys) | set(pkeys):
-        a[m] = 1 if (m in keys and m in pkeys) else (k if m in keys else 1 - k)
+        # el acorde anterior se borra del todo antes de que aparezca el nuevo: nunca se ven dos a la vez
+        a[m] = 1 if (m in keys and m in pkeys) else (max(0.0, 2 * k - 1) if m in keys else max(0.0, 1 - 2 * k))
     dcol = DIFF_COLORS.get(sc.get("diff_color"), CELESTE)
     t = sc["type"]
 
@@ -768,6 +769,37 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
                       resaltar=g.get("resaltar", []), nombres=sc.get("nombres", False), escala=sc.get("escala", 1.0),
                       grupos=sc.get("grupos"), niveles=sc.get("niveles"),
                       ver_niveles=sc.get("ver_niveles", True))
+    elif t == "lectura":  # ejercicio de lectura (reels/lectura.py)
+        from . import lectura
+        if sc.get("titulo"):
+            write(layer, sc["titulo"], TITLE, fit(sc["titulo"], TITLE, 100, 960), TIZA, W / 2, 300, ease(scene_t / 0.5))
+        if g.get("lectura"):
+            nv = sc["niveles"][g["nivel"]]
+            write(layer, nv["etiqueta"], HAND, 58, AMARILLA, W / 2, 430, ease(seg_t / 0.4))
+        lectura.dibujar(layer, d, sc, g.get("lectura"), seg_t, scene_t)
+    elif t == "bateria":  # la batería en el pentagrama (reels/bateria.py)
+        from . import bateria
+        from .ritmo import compas as _compas
+        if sc.get("titulo"):
+            ts = fit(sc["titulo"], TITLE, 110, 960)
+            write(layer, sc["titulo"], TITLE, ts, TIZA, W / 2, 300, ease(scene_t / 0.5))
+        if sc.get("modo") == "patron":
+            tb = None
+            if g.get("bateria"):
+                tempo = sc.get("tempo", 90); n_, dd_, largo = _compas(sc.get("compas", "4/4"))
+                tot = max(1 + v.count("|") for v in (sc.get("manos"), sc.get("pies")) if v) * largo
+                x = (seg_t - 0.1) * tempo / 60.0
+                if 0 <= x < tot * g.get("vueltas", 1): tb = x % tot
+            bateria.dibujar_patron(layer, d, (40, 560, 1040, 1200), sc.get("manos"), sc.get("pies"),
+                                   sc.get("compas", "4/4"), scene_t, tb=tb, resaltar=g.get("resaltar"),
+                                   contar=sc.get("contar", True))
+        else:
+            vis = [i for gg in sc["segs"][:gi + 1] for i in gg.get("mostrar", [])]
+            act = list(g.get("mostrar", []))
+            if g.get("bateria") and g.get("tocar"):  # amarilla la parte que suena
+                k = int((seg_t - 0.1) // 0.75)
+                act = [g["tocar"][k]] if 0 <= k < len(g["tocar"]) else []
+            bateria.dibujar_partes(layer, d, (80, 600, 1000, 1150), sc["partes"], vis, act, scene_t, seg_t)
     elif t == "arbol":  # el árbol de las figuras: cada fila tiene el doble de figuras que la de arriba
         filas = sc.get("filas", ["r", "b", "n", "c", "s", "f", "x"])
         NOMS = {"r": "Redonda", "b": "Blancas", "n": "Negras", "c": "Corcheas", "s": "Semicorcheas", "f": "Fusas", "x": "Semifusas"}

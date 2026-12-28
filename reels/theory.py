@@ -102,7 +102,11 @@ class Chord:
             if not t: continue
             t = t.replace("♯", "#").replace("♭", "b")
             if t not in DEG: raise ValueError(f"Tensión no soportada: '{t}' en {symbol}")
-            self.tensions.append(t); self.degrees.append(t)
+            self.tensions.append(t)
+            if t in ("b5", "#5") and "5" in self.degrees:  # la quinta alterada reemplaza a la justa: m7(b5), maj7(#5)
+                self.degrees[self.degrees.index("5")] = t; continue
+            if t in self.degrees: continue
+            self.degrees.append(t)
         self.notes = [note_at(letter, root_midi, ra, d) for d in self.degrees]
         self.root = self.notes[0]
         self.bass = None

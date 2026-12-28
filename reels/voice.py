@@ -25,6 +25,7 @@ def _kokoro():
 
 
 def to_phonemes(text):
+    for a, b in BATERIA_VOZ: text = re.sub(a, b, text)
     k = _kokoro(); out = []
     for i, chunk in enumerate(re.split(r"\[(\w+)\]", text)):
         if i % 2:
@@ -74,6 +75,9 @@ VOZ_REEMPLAZOS = [(r"(?<![rR])([rR])r(?!r)", r"\1rr"),
                   (r"\bcellos?\b", lambda m: "chelo" + ("s" if m.group(0).endswith("s") else "")),  # se dice «chelo»
                   (r"\bCellos?\b", lambda m: "Chelo" + ("s" if m.group(0).endswith("s") else "")),
                   (r"\b([oO])tr([oa]s?)\b", r"\1trr\2")]  # «otro» sonaba «oto»: la erre de «tr» se marca
+# batería: palabras en inglés escritas como suenan en castellano (las usan las dos voces)
+BATERIA_VOZ = [(r"\b[hH]i-hat\b", "jai jat"), (r"\b[rR]ide\b", "raid"), (r"\brock\b", "rok")]
+VOZ_REEMPLAZOS += BATERIA_VOZ
 
 def to_text(text):
     t = re.sub(r"\[(\w+)\]", lambda m: NOTE_TXT[m.group(1)], text)
@@ -359,7 +363,9 @@ def speak(text, cache_dir=None):
 def _speak(text, cache_dir=None):
     tag = (f"cb|{os.path.basename(VOICE_REF)}|{os.environ.get('VOICE_EXAGGERATION', '0.9')}|{os.environ.get('VOICE_CFG', '0.4')}|{PULIR}"
            if ENGINE == "chatterbox" else f"{VOICE}|{SPEED}|{SESEO}")
-    key = hashlib.sha1(f"v11|{tag}|{text}".encode()).hexdigest()[:16]
+    dicho = to_text(text) if ENGINE == "chatterbox" else re.sub(BATERIA_VOZ[0][0], BATERIA_VOZ[0][1], text)
+    for a, b in BATERIA_VOZ[1:]: dicho = re.sub(a, b, dicho)
+    key = hashlib.sha1(f"v11|{tag}|{text}|{dicho}".encode()).hexdigest()[:16]
     if cache_dir:
         os.makedirs(cache_dir, exist_ok=True)
         fn = os.path.join(cache_dir, key + ".npy")

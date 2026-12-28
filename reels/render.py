@@ -239,6 +239,33 @@ def compile_spec(spec):
                     r["dur"] = ritmo.duracion(sc["figuras"], sc.get("compas", "4/4"), sc.get("tempo", 80)) + 0.6
                 if r["say"] is None: del r["say"]
                 segs.append(r)
+        elif t == "lectura":  # serie Lectura (reels/lectura.py): notas que pasan, cada nivel más rápido
+            from . import lectura
+            for k, g in enumerate(sc["segs"]):
+                r = {kk: v for kk, v in g.items()}
+                if g.get("nivel") is not None:
+                    nv = sc["niveles"][g["nivel"]]
+                    seq = lectura.secuencia(sc["notas"], nv["n"], sc.get("seed", 1) * 100 + g["nivel"])
+                    r["lectura"] = dict(seq=seq, per=nv["per"])
+                    r["dur"] = lectura.ENTRADA + nv["n"] * nv["per"] + 0.6
+                    r["bateria"] = True  # segmento con sonido propio (sin voz)
+                if r.get("say") is None: r.pop("say", None)
+                segs.append(r)
+        elif t == "bateria":  # serie Batería (reels/bateria.py)
+            from . import bateria
+            for g in sc["segs"]:
+                r = {k: v for k, v in g.items()}
+                if g.get("tocar"):
+                    r["bateria"] = True
+                    if sc.get("modo") == "patron":
+                        r["dur"] = bateria.duracion_voces([sc.get("manos"), sc.get("pies")], sc.get("compas", "4/4"),
+                                                          sc.get("tempo", 90)) * g.get("vueltas", 1) + 0.8
+                    else:
+                        r["dur"] = 0.75 * len(g["tocar"]) + 0.9
+                if g.get("golpe") and g.get("mostrar"):  # al terminar la frase suena la parte que se acaba de mostrar
+                    r["_golpe"] = 0.4 * len(g["mostrar"]) + 0.5; r["pausa"] = r.get("pausa", 0) + r["_golpe"]
+                if r.get("say") is None: r.pop("say", None)
+                segs.append(r)
         elif t in ("arbol", "pares", "cifra"):
             for g in sc["segs"]:
                 segs.append(dict(say=g["say"], cap=g.get("cap", ""), filas=list(g.get("filas", []))))
@@ -503,7 +530,7 @@ def build(spec, out_path, workdir, preview_times=None):
                 else:
                     clips[(si, gi)] = voice.speak(g["say"], cache)
                 dur = len(clips[(si, gi)]) / SR + 0.28
-            elif g.get("sound") or g.get("ritmo"): dur = g.get("dur", 1.5)
+            elif g.get("sound") or g.get("ritmo") or g.get("bateria"): dur = g.get("dur", 1.5)
             else: dur = 1.2
             dur += g.get("pausa", 0)  # «pausa»: segundos extra con la pizarra quieta al terminar la frase
             segs_t.append((t, dur)); t += dur
@@ -548,6 +575,25 @@ def build(spec, out_path, workdir, preview_times=None):
                 c = ritmo.audio(sc["figuras"], sc.get("compas", "4/4"), sc.get("tempo", 80), SR,
                                 fuertes=sc.get("fuertes"), grupos=sc.get("grupos"), niveles=sc.get("niveles"))
                 o = int((st + 0.1) * SR); n = min(len(c), len(aud) - o); aud[o:o + n] += c[:n]
+            if g.get("lectura"):
+                from . import lectura
+                for i, nn in enumerate(g["lectura"]["seq"]):
+                    c = sonido.rhodes(lectura.nota(nn).midi, d=1.4, vel=0.5) * sc.get("volumen", 0.6)
+                    o = int((st + lectura.ENTRADA + i * g["lectura"]["per"]) * SR); n = min(len(c), len(aud) - o)
+                    if n > 0: aud[o:o + n] += c[:n]
+            elif g.get("bateria"):
+                from . import bateria
+                if sc.get("modo") == "patron":
+                    c = bateria.audio([sc.get("manos"), sc.get("pies")], sc.get("compas", "4/4"), sc.get("tempo", 90),
+                                      vueltas=g.get("vueltas", 1))
+                else:
+                    c = bateria.golpes_seguidos(g["tocar"])
+                c = c * sc.get("volumen", 0.55)
+                o = int((st + 0.1) * SR); n = min(len(c), len(aud) - o); aud[o:o + n] += c[:n]
+            if g.get("_golpe"):
+                from . import bateria
+                c = bateria.golpes_seguidos(g["mostrar"], 0.4) * sc.get("volumen", 0.55)
+                o = int((st + du - g["_golpe"]) * SR); n = min(len(c), len(aud) - o); aud[o:o + n] += c[:n]
             for i, m in enumerate(g.get("unders", [])):  # acordes de las filas, uno tras otro durante la frase
                 paso = g.get("espaciar") or (du - (0 if sc.get("repartir") else g.get("pausa", 0))) / len(g["unders"])
                 if not m: continue
@@ -565,7 +611,7 @@ def build(spec, out_path, workdir, preview_times=None):
             for gi, g in enumerate(sc["segs"]):
                 st, du = tl[si]["segs"][gi]
                 if (si, gi) in clips: voice_sp.append((st + 0.08, st + 0.08 + len(clips[(si, gi)]) / SR))
-                if g.get("sound") or g.get("ritmo"): chord_sp.append((st, st + du + 0.3))
+                if g.get("sound") or g.get("ritmo") or g.get("bateria"): chord_sp.append((st, st + du + 0.3))
                 if g.get("under") or g.get("unders"): soft_sp.append((st, st + du + 0.4))
                 if g.get("cap") and g["cap"] != prev_cap:  # se escribe un subtítulo nuevo: tiza
                     sonido._add(aud, sonido.chalk(0.5, 0.05, si * 31 + gi), st); prev_cap = g["cap"]

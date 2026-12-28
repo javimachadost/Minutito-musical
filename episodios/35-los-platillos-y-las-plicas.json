@@ -1,0 +1,175 @@
+{
+ "id": "los-platillos-y-las-plicas",
+ "serie": "ritmo",
+ "topic": "Los platillos y las plicas",
+ "label": "Batería",
+ "ig_caption": "Los platillos y las plicas 🥁\n\n• Los platillos se escriben con una cruz\n• Hi-hat: espacio de arriba del pentagrama\n• Ride: quinta línea\n• Crash: línea adicional de arriba\n• Hi-hat con el pie: espacio de abajo del pentagrama\n• Plica para arriba: manos · plica para abajo: pies\n\nGuardalo y leé tu próxima partitura con este truco.",
+ "hashtags": [
+  "bateria",
+  "drums",
+  "partitura",
+  "lecturamusical",
+  "teoriamusical",
+  "aprendemusica",
+  "musicos",
+  "hihat"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [
+    "×"
+   ],
+   "simbolos_texto": true,
+   "headline": "Notas con cruz",
+   "segs": [
+    {
+     "say": "¿Por qué en la batería hay notas con forma de cruz?",
+     "cap": "¿Notas con forma de cruz?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "bateria",
+   "modo": "partes",
+   "titulo": "Los platillos",
+   "partes": [
+    "hp",
+    "rd",
+    "hh",
+    "cr"
+   ],
+   "segs": [
+    {
+     "say": "Los platillos no llevan cabeza redonda: se escriben con una cruz.",
+     "cap": "Platillos = cruz"
+    },
+    {
+     "say": "El hi-hat va arriba del pentagrama, en el espacio de arriba.",
+     "cap": "Hi-hat: espacio de arriba",
+     "mostrar": [
+      "hh"
+     ],
+     "golpe": true
+    },
+    {
+     "say": "El ride, el platillo grande para marcar el ritmo, va en la quinta línea.",
+     "cap": "Ride: 5.ª línea",
+     "mostrar": [
+      "rd"
+     ],
+     "golpe": true
+    },
+    {
+     "say": "Y el crash, el de los golpes fuertes, va más arriba, en una línea adicional.",
+     "cap": "Crash: línea adicional",
+     "mostrar": [
+      "cr"
+     ],
+     "golpe": true
+    },
+    {
+     "say": "El hi-hat también se toca con el pie: esa cruz va abajo del pentagrama.",
+     "cap": "Hi-hat con el pie: abajo",
+     "mostrar": [
+      "hp"
+     ],
+     "golpe": true
+    }
+   ]
+  },
+  {
+   "type": "bateria",
+   "modo": "patron",
+   "titulo": "Las plicas",
+   "compas": "4/4",
+   "tempo": 84,
+   "contar": false,
+   "manos": [
+    "hh:n",
+    "hh+sn:n",
+    "hh:n",
+    "hh+sn:n"
+   ],
+   "pies": [
+    "bd:n",
+    "hp:n",
+    "bd:n",
+    "hp:n"
+   ],
+   "segs": [
+    {
+     "say": "Ahora, un truco para leer: las plicas para arriba son las manos.",
+     "cap": "Plica arriba = manos",
+     "resaltar": "manos"
+    },
+    {
+     "say": "Y las plicas para abajo son los pies: el bombo y el hi-hat con el pie.",
+     "cap": "Plica abajo = pies",
+     "resaltar": "pies"
+    },
+    {
+     "say": "Así, en un mismo pentagrama, leés manos y pies a la vez.",
+     "cap": "Manos y pies a la vez"
+    },
+    {
+     "tocar": true,
+     "vueltas": 2,
+     "cap": "Manos arriba · pies abajo"
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "Platillos",
+     "text": "con cruz",
+     "texto": true
+    },
+    {
+     "symbol": "Plica arriba",
+     "text": "manos",
+     "texto": true
+    },
+    {
+     "symbol": "Plica abajo",
+     "text": "pies",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen, los platillos se escriben con una cruz.",
+     "cap": "Platillos = cruz",
+     "rows": [
+      0
+     ]
+    },
+    {
+     "say": "La plica para arriba son las manos, y para abajo, los pies.",
+     "cap": "Arriba manos · abajo pies",
+     "rows": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "Tu primer ritmo",
+   "segs": [
+    {
+     "say": "En otro minutito: tu primer ritmo de batería. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: tu primer ritmo\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}

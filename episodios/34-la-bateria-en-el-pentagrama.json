@@ -1,0 +1,154 @@
+{
+ "id": "la-bateria-en-el-pentagrama",
+ "serie": "ritmo",
+ "topic": "La batería en el pentagrama",
+ "label": "Batería",
+ "ig_caption": "La batería en el pentagrama 🥁\n\n• Se escribe en un pentagrama con clave de percusión\n• Cada línea y cada espacio es una parte de la batería, no una nota\n• Bombo: primer espacio\n• Tom de piso: segundo espacio\n• Redoblante: tercer espacio\n• Tom 2: cuarta línea · Tom 1: cuarto espacio\n• Cuanto más grave suena, más abajo se escribe\n\nGuardalo para tu próxima partitura de batería.",
+ "hashtags": [
+  "bateria",
+  "drums",
+  "partitura",
+  "lecturamusical",
+  "teoriamusical",
+  "aprendemusica",
+  "musicos",
+  "clavedepercusion"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [
+    "𝄥"
+   ],
+   "simbolos_texto": true,
+   "headline": "La batería en la partitura",
+   "segs": [
+    {
+     "say": "¿Cómo se escribe la batería en una partitura?",
+     "cap": "¿Cómo se escribe la batería?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "bateria",
+   "modo": "partes",
+   "titulo": "Los tambores",
+   "partes": [
+    "bd",
+    "ft",
+    "sn",
+    "t2",
+    "t1"
+   ],
+   "segs": [
+    {
+     "say": "La batería se escribe en un pentagrama, pero con la clave de percusión: dos barritas.",
+     "cap": "Clave de percusión"
+    },
+    {
+     "say": "Acá cada línea y cada espacio no es una nota: es una parte de la batería.",
+     "cap": "Cada lugar = una parte"
+    },
+    {
+     "say": "El bombo, el más grave, va abajo de todo, en el primer espacio.",
+     "cap": "Bombo: 1.er espacio",
+     "mostrar": [
+      "bd"
+     ],
+     "golpe": true
+    },
+    {
+     "say": "El redoblante va en el tercer espacio, justo en el medio.",
+     "cap": "Redoblante: 3.er espacio",
+     "mostrar": [
+      "sn"
+     ],
+     "golpe": true
+    },
+    {
+     "say": "Los toms van arriba: el tom uno en el cuarto espacio y el tom dos en la cuarta línea.",
+     "cap": "Tom 1 y tom 2: más arriba",
+     "mostrar": [
+      "t1",
+      "t2"
+     ],
+     "golpe": true
+    },
+    {
+     "say": "Y el tom de piso, el tom más grave, va en el segundo espacio.",
+     "cap": "Tom de piso: 2.º espacio",
+     "mostrar": [
+      "ft"
+     ],
+     "golpe": true
+    },
+    {
+     "say": "Escuchalos de abajo hacia arriba: cuanto más grave suena, más abajo se escribe.",
+     "cap": "Más grave = más abajo"
+    },
+    {
+     "tocar": [
+      "bd",
+      "ft",
+      "sn",
+      "t2",
+      "t1"
+     ],
+     "cap": "Del más grave al más agudo"
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "Clave",
+     "text": "de percusión",
+     "texto": true
+    },
+    {
+     "symbol": "Cada lugar",
+     "text": "una parte",
+     "texto": true
+    },
+    {
+     "symbol": "Más grave",
+     "text": "más abajo",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen, la batería usa la clave de percusión, y cada lugar del pentagrama es una parte.",
+     "cap": "Clave de percusión · cada lugar, una parte",
+     "rows": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "Y lo más grave se escribe más abajo.",
+     "cap": "Más grave = más abajo",
+     "rows": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "Los platillos",
+   "segs": [
+    {
+     "say": "En otro minutito: los platillos y las plicas. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: los platillos\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}

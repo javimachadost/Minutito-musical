@@ -1,0 +1,183 @@
+{
+ "id": "tu-primer-ritmo-de-bateria",
+ "serie": "ritmo",
+ "topic": "Tu primer ritmo de batería",
+ "label": "Batería",
+ "ig_caption": "Tu primer ritmo de batería 🥁\n\n• Hi-hat: corcheas (1 y 2 y 3 y 4 y)\n• Redoblante: en el 2 y en el 4\n• Bombo: en el 1 y en el 3\n• Todo junto: el ritmo básico de rock\n\nGuardalo y practicalo despacio, primero de a una parte.",
+ "hashtags": [
+  "bateria",
+  "drums",
+  "partitura",
+  "lecturamusical",
+  "teoriamusical",
+  "aprendemusica",
+  "musicos",
+  "ritmoderock"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [
+    "4/4"
+   ],
+   "simbolos_texto": true,
+   "headline": "Tu primer ritmo",
+   "segs": [
+    {
+     "say": "¿Querés leer tu primer ritmo de batería?",
+     "cap": "¿Tu primer ritmo de batería?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "bateria",
+   "modo": "patron",
+   "titulo": "1 · El hi-hat",
+   "compas": "4/4",
+   "tempo": 88,
+   "manos": [
+    "hh:c",
+    "hh:c",
+    "hh:c",
+    "hh:c",
+    "hh:c",
+    "hh:c",
+    "hh:c",
+    "hh:c"
+   ],
+   "pies": null,
+   "segs": [
+    {
+     "say": "Empezamos con el hi-hat, que toca corcheas: uno y dos y tres y cuatro y.",
+     "cap": "Hi-hat: corcheas"
+    },
+    {
+     "tocar": true,
+     "vueltas": 2,
+     "cap": "1 y 2 y 3 y 4 y"
+    }
+   ]
+  },
+  {
+   "type": "bateria",
+   "modo": "patron",
+   "titulo": "2 · El redoblante",
+   "compas": "4/4",
+   "tempo": 88,
+   "manos": [
+    "hh:c",
+    "hh:c",
+    "hh+sn:c",
+    "hh:c",
+    "hh:c",
+    "hh:c",
+    "hh+sn:c",
+    "hh:c"
+   ],
+   "pies": null,
+   "segs": [
+    {
+     "say": "Ahora sumamos el redoblante en el dos y en el cuatro, junto con el hi-hat.",
+     "cap": "Redoblante: 2 y 4",
+     "resaltar": "sn"
+    },
+    {
+     "tocar": true,
+     "vueltas": 2,
+     "cap": "Redoblante en el 2 y en el 4"
+    }
+   ]
+  },
+  {
+   "type": "bateria",
+   "modo": "patron",
+   "titulo": "3 · El bombo",
+   "compas": "4/4",
+   "tempo": 88,
+   "manos": [
+    "hh:c",
+    "hh:c",
+    "hh+sn:c",
+    "hh:c",
+    "hh:c",
+    "hh:c",
+    "hh+sn:c",
+    "hh:c"
+   ],
+   "pies": [
+    "bd:n",
+    "-n",
+    "bd:n",
+    "-n"
+   ],
+   "segs": [
+    {
+     "say": "Y el bombo, con el pie, en el uno y en el tres.",
+     "cap": "Bombo: 1 y 3",
+     "resaltar": "pies"
+    },
+    {
+     "say": "¡Todo junto! Este es el ritmo básico de rock.",
+     "cap": "¡Todo junto!"
+    },
+    {
+     "tocar": true,
+     "vueltas": 3,
+     "cap": "El ritmo básico de rock"
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "Hi-hat",
+     "text": "corcheas",
+     "texto": true
+    },
+    {
+     "symbol": "Redoblante",
+     "text": "2 y 4",
+     "texto": true
+    },
+    {
+     "symbol": "Bombo",
+     "text": "1 y 3",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen, el hi-hat toca corcheas, y el redoblante va en el dos y en el cuatro.",
+     "cap": "Hi-hat corcheas · redoblante 2 y 4",
+     "rows": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "Y el bombo va en el uno y en el tres.",
+     "cap": "Bombo 1 y 3",
+     "rows": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "Más ritmos",
+   "segs": [
+    {
+     "say": "Practicalo despacio. ¡Seguí a Minutito Musical para más ritmos de batería!",
+     "cap": "Practicalo despacio\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}
