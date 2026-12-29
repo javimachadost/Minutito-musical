@@ -1,0 +1,331 @@
+{
+ "id": "la-escala-menor",
+ "topic": "La escala menor relativa",
+ "ig_caption": "La escala menor relativa 🎹\n\n• Toda escala mayor tiene una menor escondida: empieza en su VI grado\n• Do mayor → La menor: mismas notas, misma armadura de clave (ninguna alteración)\n• Se llama menor relativa (o menor antigua)\n• Receta: T · St · T · T · St · T · T\n• Sol mayor → Mi menor (Fa♯)\n\nGuardalo y buscá la relativa menor de tu escala favorita.",
+ "hashtags": [
+  "teoriamusical",
+  "escalas",
+  "escalamenor",
+  "menorrelativa",
+  "armadura",
+  "piano",
+  "guitarra",
+  "musicos"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [
+    "Do mayor → La menor"
+   ],
+   "simbolos_texto": true,
+   "headline": "Menor relativa",
+   "segs": [
+    {
+     "say": "¿Sabías que cada escala mayor tiene una escala menor escondida?",
+     "cap": "Una menor escondida"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "Do",
+     "bottom": "I",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "II",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "III",
+     "note": "E4"
+    },
+    {
+     "top": "Fa",
+     "bottom": "IV",
+     "note": "F4"
+    },
+    {
+     "top": "Sol",
+     "bottom": "V",
+     "note": "G4"
+    },
+    {
+     "top": "La",
+     "bottom": "VI",
+     "note": "A4"
+    },
+    {
+     "top": "Si",
+     "bottom": "VII",
+     "note": "B4"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Tomamos la escala de [Do] mayor y buscamos su sexto grado: [La].",
+     "cap": "Do mayor: el VI es La",
+     "item": 5
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "La",
+     "bottom": "",
+     "note": "A3"
+    },
+    {
+     "top": "Si",
+     "bottom": "",
+     "note": "B3"
+    },
+    {
+     "top": "Do",
+     "bottom": "",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "",
+     "note": "E4"
+    },
+    {
+     "top": "Fa",
+     "bottom": "",
+     "note": "F4"
+    },
+    {
+     "top": "Sol",
+     "bottom": "",
+     "note": "G4"
+    },
+    {
+     "top": "La",
+     "bottom": "",
+     "note": "A4"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Si empezás la escala desde [La], tenés la misma armadura de clave: ninguna alteración.",
+     "cap": "Desde La, misma armadura",
+     "item": -1
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "La menor"
+    },
+    {
+     "say": "Esa es [La] menor, la menor relativa de [Do] mayor. También se la llama menor antigua.",
+     "cap": "Menor relativa (o antigua)",
+     "item": -1
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "items": [
+    {
+     "top": "T",
+     "bottom": ""
+    },
+    {
+     "top": "St",
+     "bottom": ""
+    },
+    {
+     "top": "T",
+     "bottom": ""
+    },
+    {
+     "top": "T",
+     "bottom": ""
+    },
+    {
+     "top": "St",
+     "bottom": ""
+    },
+    {
+     "top": "T",
+     "bottom": ""
+    },
+    {
+     "top": "T",
+     "bottom": ""
+    }
+   ],
+   "segs": [
+    {
+     "say": "Su receta es: tono, semitono, tono, tono, semitono, tono, tono.",
+     "cap": "T · St · T · T · St · T · T",
+     "items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "pausa": 1.0
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "Mi",
+     "bottom": "",
+     "note": "E4"
+    },
+    {
+     "top": "Fa♯",
+     "bottom": "",
+     "note": "F#4",
+     "azul": true
+    },
+    {
+     "top": "Sol",
+     "bottom": "",
+     "note": "G4"
+    },
+    {
+     "top": "La",
+     "bottom": "",
+     "note": "A4"
+    },
+    {
+     "top": "Si",
+     "bottom": "",
+     "note": "B4"
+    },
+    {
+     "top": "Do",
+     "bottom": "",
+     "note": "C5"
+    },
+    {
+     "top": "Re",
+     "bottom": "",
+     "note": "D5"
+    },
+    {
+     "top": "Mi",
+     "bottom": "",
+     "note": "E5"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Funciona en cualquier tonalidad: en [Sol] mayor, el sexto grado es [Mi].",
+     "cap": "Sol mayor → Mi menor (Fa♯)",
+     "item": 0
+    },
+    {
+     "say": "Y [Mi] menor tiene la misma armadura que [Sol] mayor: [Fa] sostenido.",
+     "cap": "Sol mayor → Mi menor (Fa♯)",
+     "item": 1
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "Mi menor"
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "VI",
+     "text": "tónica menor",
+     "texto": true
+    },
+    {
+     "symbol": "Relativas",
+     "text": "misma armadura",
+     "texto": true
+    },
+    {
+     "symbol": "Receta",
+     "text": "T·St·T·T·St·T·T",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen: la menor relativa empieza en el sexto grado y tiene la misma armadura.",
+     "cap": "Desde el VI, misma armadura",
+     "rows": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "Y su receta es tono, semitono, tono, tono, semitono, tono, tono.",
+     "cap": "T St T T St T T",
+     "rows": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "Los modos",
+   "segs": [
+    {
+     "say": "En otro minutito: los modos de la escala mayor. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: los modos\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}
