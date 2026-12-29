@@ -100,6 +100,35 @@ def expresividad(y, sr):
     except Exception:
         return 0.0
 
+# Preguntas: la voz tiende a decirlas como afirmaciones. Se generan varias tomas y se elige la que mejor suena
+# a pregunta: en las de sí o no («¿Podés…?»), la que más sube el tono al final; en las que empiezan con
+# qué, cómo, por qué… (que en castellano no suben al final), la más expresiva.
+PREGUNTA_RE = re.compile(r"¿\s*([^?]+)\?")
+INTERROGATIVAS = ("qué", "que", "cómo", "como", "cuál", "cuáles", "cuándo", "dónde", "adónde", "quién", "quiénes",
+                  "cuánto", "cuánta", "cuántos", "cuántas", "por qué", "para qué")
+
+
+def tipo_pregunta(text):
+    """None si no hay pregunta; "si_no" o "abierta"."""
+    m = PREGUNTA_RE.search(text)
+    if not m: return None
+    ini = m.group(1).strip().lower()
+    return "abierta" if any(ini == w or ini.startswith(w + " ") for w in INTERROGATIVAS) else "si_no"
+
+
+def subida_final(y, sr):
+    """Cuántos semitonos sube el tono en el último tramo de la frase respecto del medio (más = más pregunta)."""
+    try:
+        import librosa
+        f0, voiced, _ = librosa.pyin(y.astype(np.float32), fmin=120, fmax=500, sr=sr, frame_length=1024)
+        f = f0[voiced & ~np.isnan(f0)]
+        if len(f) < 12: return 0.0
+        n = len(f); fin = np.median(f[int(n * 0.8):]); medio = np.median(f[int(n * 0.35):int(n * 0.7)])
+        return float(12 * np.log2(fin / medio))
+    except Exception:
+        return 0.0
+
+
 def _speak_chatterbox(text, exag=None):
     if not os.path.exists(VOICE_REF):
         raise FileNotFoundError(f"No encuentro el audio de referencia VOICE_REF={VOICE_REF!r}")
@@ -365,7 +394,8 @@ def _speak(text, cache_dir=None):
            if ENGINE == "chatterbox" else f"{VOICE}|{SPEED}|{SESEO}")
     dicho = to_text(text) if ENGINE == "chatterbox" else re.sub(BATERIA_VOZ[0][0], BATERIA_VOZ[0][1], text)
     for a, b in BATERIA_VOZ[1:]: dicho = re.sub(a, b, dicho)
-    key = hashlib.sha1(f"v11|{tag}|{text}|{dicho}".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"v12|{tag}|{text}|{dicho}".encode()).hexdigest()[:16] if tipo_pregunta(text) else \
+        hashlib.sha1(f"v11|{tag}|{text}|{dicho}".encode()).hexdigest()[:16]
     if cache_dir:
         os.makedirs(cache_dir, exist_ok=True)
         fn = os.path.join(cache_dir, key + ".npy")
@@ -376,8 +406,10 @@ def _speak(text, cache_dir=None):
         palabras = len(to_text(text).split())
         esperado = 0.42 * palabras + 0.8
         mejor = None
-        slogan = bool(SLOGAN_RE.search(text))
-        tomas = []  # para el eslogan: varias tomas buenas y gana la más expresiva
+        pregunta = tipo_pregunta(text)
+        slogan = bool(SLOGAN_RE.search(text)) or pregunta is not None  # eslogan y preguntas: con más énfasis
+        medir = (lambda y_, sr_: subida_final(y_, sr_)) if pregunta == "si_no" else expresividad
+        tomas = []  # varias tomas buenas y gana la más expresiva (o la que más sube, si es pregunta de sí o no)
         for intento in range(6 if slogan else 4):
             s, sr = _speak_chatterbox(text, SLOGAN_EXAG if slogan else None)
             s = np.asarray(s, np.float32)
@@ -392,10 +424,10 @@ def _speak(text, cache_dir=None):
             if nota is None: mejor = (1.0, s, sr); break
             if mejor is None or nota > mejor[0]: mejor = (nota, s, sr)
             if slogan and nota >= UMBRAL:
-                tomas.append((expresividad(s, sr), s, sr))
+                tomas.append((medir(s, sr), s, sr))
                 if len(tomas) < 3: continue
                 e, s, sr = max(tomas, key=lambda x: x[0]); mejor = (nota, s, sr)
-                print(f"  ★ eslogan: elegida la toma más expresiva ({e:.1f} st)", flush=True); break
+                print(f"  ★ {'pregunta' if pregunta else 'eslogan'}: elegida la mejor toma ({e:.1f} st)", flush=True); break
             if nota >= UMBRAL: break
             print(f"  ↻ no se entiende bien (coincidencia {nota:.0%}): se regenera", flush=True)
         if slogan and tomas and len(tomas) < 3:

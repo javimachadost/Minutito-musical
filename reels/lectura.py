@@ -69,7 +69,7 @@ def audio(sc, escuchar):
     por_compas = int(round(cuenta / paso))
     for k in range(total_clics):
         fuerte = k % por_compas == 0
-        g_ = 0.9 if k < por_compas else (0.35 if escuchar else 0.75)
+        g_ = 1.0 if k < por_compas else (0.65 if escuchar else 0.95)  # que el metrónomo se oiga también con la melodía
         sonido._add(out, click(fuerte) * g_, k * paso)
     if escuchar:
         for e in parse(sc["melodia"], sc["compas"]):
@@ -125,11 +125,14 @@ def dibujar(layer, d, sc, seg, seg_t, t_scene):
             else:
                 line(d, (bx, bottom), (bx, bottom - 4 * g), TIZA, 4, 300 + c, al0)
         # la línea que avanza (amarilla) mientras se lee o se escucha
+        # recorrido continuo: pasa por cada figura en el momento en que empieza y sigue de largo por las barras
+        # de compás sin saltar; al final del renglón llega justo antes de la barra
         if tb is not None and 0 <= tb < nc * largo and int(tb // largo) in cs:
-            e_on = next(e for e in ev if e["inicio"] <= tb < e["inicio"] + e["dur"])
-            f0, f1 = pos_rel[e_on["idx"]]; fr = (tb - e_on["inicio"]) / e_on["dur"]
-            x = xf(e_on["compas"], f0 + (f1 - f0) * fr)
-            line(d, (x - g * 0.9, bottom - 5.6 * g), (x - g * 0.9, bottom + 1.6 * g), AMARILLA, 5, 7, 0.85)
+            es_r = [e for e in ev if e["compas"] in cs]
+            ts = [e["inicio"] for e in es_r] + [(cs[-1] + 1) * largo]
+            xs = [xe(e) - g * 0.9 for e in es_r] + [x_ini + len(cs) * M - g * 0.7]
+            x = float(np.interp(tb, ts, xs))
+            line(d, (x, bottom - 5.6 * g), (x, bottom + 1.6 * g), AMARILLA, 5, 7, 0.85)
         grupos = {}
         for e in ev:
             if e["compas"] not in cs: continue
@@ -154,7 +157,7 @@ def dibujar(layer, d, sc, seg, seg_t, t_scene):
                 circle(d, x, y, rx, ry, col, 8, 90 + e["idx"], 1.0, int(255 * al))
             if e["puntillo"]:
                 py = y - (g * 0.25 if rel % 2 == 0 else 0)  # en una línea, el puntillo sube al espacio
-                d.ellipse((x + rx + g * 0.3 - 5, py - 5, x + rx + g * 0.3 + 5, py + 5), fill=col + (int(240 * al),))
+                d.ellipse((x + rx + g * 0.6 - 5, py - 5, x + rx + g * 0.6 + 5, py + 5), fill=col + (int(240 * al),))
             if e["fig"] == "c":  # las corcheas se dibujan después: la plica depende de si van solas o de a dos
                 grupos.setdefault((e["compas"], int((e["inicio"] - e["compas"] * largo + 1e-6) // 1)), []).append(e)
             elif e["fig"] != "r":
