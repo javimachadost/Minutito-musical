@@ -156,7 +156,7 @@
    ],
    "segs": [
     {
-     "say": "El lidio es la mayor con la cuarta aumentada: [Fa] sostenido.",
+     "say": "El lidio es la escala mayor con la cuarta aumentada: [Fa] sostenido.",
      "cap": "Lidio = mayor con ♯4",
      "item": 3
     },
@@ -175,7 +175,7 @@
      "cap": "Do lidio"
     },
     {
-     "say": "También va sobre un acorde maj7, pero suena más luminoso.",
+     "say": "También va sobre un {Cmaj7}, pero suena más luminoso.",
      "cap": "Lidio · maj7",
      "item": -1
     }
@@ -231,7 +231,7 @@
    ],
    "segs": [
     {
-     "say": "El mixolidio es la mayor con la séptima menor: [Si] bemol.",
+     "say": "El mixolidio es la escala mayor con la séptima menor: [Si] bemol.",
      "cap": "Mixolidio = mayor con ♭7",
      "item": 6
     },
@@ -277,7 +277,7 @@
    ],
    "segs": [
     {
-     "say": "En resumen: el jónico es la mayor, y el lidio sube la cuarta.",
+     "say": "En resumen: el jónico es la escala mayor, y el lidio sube la cuarta.",
      "cap": "Jónico = mayor · Lidio ♯4",
      "rows": [
       0,

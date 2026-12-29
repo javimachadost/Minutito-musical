@@ -149,7 +149,7 @@
      "cap": "La menor"
     },
     {
-     "say": "Esa es [La] menor, la menor relativa de [Do] mayor. También se la llama menor antigua.",
+     "say": "Esa es la escala de [La] menor: la escala menor relativa de [Do] mayor. También se la llama menor antigua.",
      "cap": "Menor relativa (o antigua)",
      "item": -1
     }
@@ -189,8 +189,9 @@
    ],
    "segs": [
     {
-     "say": "Su receta es: tono, semitono, tono, tono, semitono, tono, tono.",
+     "say": "Su receta es: @tono, @semitono, @tono, @tono, @semitono, @tono, @tono.",
      "cap": "T · St · T · T · St · T · T",
+     "pausa": 1.0,
      "items": [
       0,
       1,
@@ -199,8 +200,7 @@
       4,
       5,
       6
-     ],
-     "pausa": 1.0
+     ]
     }
    ]
   },

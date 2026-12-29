@@ -2,7 +2,7 @@
  "id": "el-color-de-un-modo",
  "topic": "El color de un modo",
  "label": "Armonía",
- "ig_caption": "El color de un modo: lidio y dórico 🎨\n\n• Cada modo tiene una nota característica que le da su color\n• Lidio: el ♯4 (Fa♯ en Do) → suena luminoso, como flotando\n• Dórico: el ♮6 (La en Do menor) → suena menor, pero más claro\n• Truco: apoyá la nota característica en la melodía para que se escuche el modo\n\nGuardalo y probalo sobre el acorde.",
+ "ig_caption": "El color de un modo 🎨\n\n• Cada modo tiene una nota característica que le da su color\n• Jónico: la escala mayor · Lidio: ♯4 · Mixolidio: ♭7\n• Eólico: la escala menor · Dórico: 6.ª mayor · Frigio: ♭2 · Locrio: ♭2 y ♭5\n• Ejemplos: el lidio suena luminoso; el dórico, menor pero más claro\n• Truco: apoyá la nota característica en la melodía para que se escuche el modo\n\nGuardalo y probalo sobre el acorde.",
  "hashtags": [
   "teoriamusical",
   "armonia",
@@ -17,7 +17,7 @@
   {
    "type": "hook",
    "symbols": [
-    "Lidio · Dórico"
+    "♯4  ♭7  ♮6  ♭2"
    ],
    "simbolos_texto": true,
    "headline": "El color de un modo",
@@ -46,7 +46,7 @@
    ],
    "segs": [
     {
-     "say": "Cada modo tiene una nota característica: la que lo diferencia de la mayor o de la menor.",
+     "say": "Cada modo tiene una nota característica: la que lo diferencia de la escala mayor o de la escala menor.",
      "cap": "La nota característica",
      "items": [
       0,
@@ -339,11 +339,6 @@
      "dur": 0.5,
      "cap": "Do dórico sobre Cm7",
      "fondo": "Cm7"
-    },
-    {
-     "say": "Ese [La] es su color: la sexta mayor.",
-     "cap": "El color del dórico: La",
-     "item": 5
     }
    ]
   },
@@ -351,35 +346,59 @@
    "type": "summary",
    "rows": [
     {
+     "symbol": "Jónico",
+     "text": "la escala mayor",
+     "texto": true
+    },
+    {
      "symbol": "Lidio",
-     "text": "♯4 · luminoso",
+     "text": "♯4",
+     "texto": true
+    },
+    {
+     "symbol": "Mixolidio",
+     "text": "♭7",
+     "texto": true
+    },
+    {
+     "symbol": "Eólico",
+     "text": "la escala menor",
      "texto": true
     },
     {
      "symbol": "Dórico",
-     "text": "♮6 · menor más claro",
+     "text": "6.ª mayor",
      "texto": true
     },
     {
-     "symbol": "Truco",
-     "text": "apoyá la nota característica",
+     "symbol": "Frigio",
+     "text": "♭2",
+     "texto": true
+    },
+    {
+     "symbol": "Locrio",
+     "text": "♭2 y ♭5",
      "texto": true
     }
    ],
    "segs": [
     {
-     "say": "En resumen: el color del lidio es la cuarta aumentada, y el del dórico, la sexta mayor.",
-     "cap": "Lidio ♯4 · Dórico ♮6",
+     "say": "En resumen: el jónico es la escala mayor; el lidio, cuarta aumentada; y el mixolidio, séptima menor.",
+     "cap": "Jónico · Lidio ♯4 · Mixolidio ♭7",
      "rows": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
-     "say": "Apoyá esa nota en la melodía, y el modo aparece.",
-     "cap": "Apoyá la nota característica",
+     "say": "El eólico es la escala menor; el dórico, sexta mayor; el frigio, segunda menor; y el locrio, segunda menor y quinta disminuida.",
+     "cap": "Dórico 6.ª · Frigio ♭2 · Locrio ♭2 ♭5",
      "rows": [
-      2
+      3,
+      4,
+      5,
+      6
      ]
     }
    ]

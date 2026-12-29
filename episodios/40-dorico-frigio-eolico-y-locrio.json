@@ -81,7 +81,7 @@
    ],
    "segs": [
     {
-     "say": "Los otros cuatro tienen tercera menor: los comparamos con [La] menor natural.",
+     "say": "Los cuatro tienen tercera menor: los comparamos con la escala de [La] menor natural.",
      "cap": "Tercera menor: se comparan con la menor",
      "item": 2
     },
@@ -91,7 +91,7 @@
      "item": -1
     },
     {
-     "say": "El eólico es la menor natural tal cual.",
+     "say": "El eólico es la escala menor natural tal cual.",
      "cap": "Eólico = menor natural",
      "item": -1
     },
@@ -161,7 +161,7 @@
    ],
    "segs": [
     {
-     "say": "El dórico es la menor con la sexta mayor: [Fa] sostenido.",
+     "say": "El dórico es la escala menor con la sexta mayor: [Fa] sostenido.",
      "cap": "Dórico = menor con 6.ª mayor",
      "item": 5
     },
@@ -231,7 +231,7 @@
    ],
    "segs": [
     {
-     "say": "El frigio es la menor con la segunda menor: [Si] bemol.",
+     "say": "El frigio es la escala menor con la segunda menor: [Si] bemol.",
      "cap": "Frigio = menor con ♭2",
      "item": 1
     },
@@ -356,7 +356,7 @@
    ],
    "segs": [
     {
-     "say": "En resumen: el eólico es la menor, y el dórico sube la sexta.",
+     "say": "En resumen: el eólico es la escala menor natural, y el dórico sube la sexta.",
      "cap": "Eólico = menor · Dórico: 6.ª mayor",
      "rows": [
       0,
