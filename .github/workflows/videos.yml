@@ -26,7 +26,7 @@ jobs:
       - id: l
         run: |
           if [ -n "${{ inputs.guion }}" ]; then
-            echo "guiones=$(GUION='${{ inputs.guion }}' python3 -c 'import os,glob,json; print(json.dumps(sorted(f for x in os.environ["GUION"].split(",") for f in (glob.glob(f"episodios/{x.strip()}-*.json") if x.strip().isdigit() else [x.strip()]))))')" >> "$GITHUB_OUTPUT"
+            echo "guiones=$(GUION='${{ inputs.guion }}' python3 -c 'import os,glob,json; print(json.dumps(sorted(f for x in os.environ["GUION"].split(",") for f in (glob.glob(f"episodios/{x.strip()}-*.json") if x.strip().isdigit() else glob.glob(f"episodios/lectura/L{int(x.strip()[1:]):02d}-*.json") if x.strip()[:1] in "Ll" and x.strip()[1:].isdigit() else [x.strip()]))))')" >> "$GITHUB_OUTPUT"
           else
             echo "guiones=$(ls episodios/*.json | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin]))')" >> "$GITHUB_OUTPUT"
           fi

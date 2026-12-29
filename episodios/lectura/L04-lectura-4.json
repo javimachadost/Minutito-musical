@@ -1,0 +1,92 @@
+{
+ "id": "lectura-4",
+ "serie": "lectura",
+ "topic": "Lectura 4",
+ "label": "Lectura",
+ "ig_caption": "¿Podés leer esta melodía? 🎼\n\n• Primero leela vos con el metrónomo: notas y ritmo\n• Después escuchala y comprobá\n\nGuardala y repetila hasta leerla sin errores.",
+ "hashtags": [
+  "lecturamusical",
+  "leermusica",
+  "solfeo",
+  "primeravista",
+  "teoriamusical",
+  "aprendemusica",
+  "piano",
+  "musicos"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [],
+   "claves": [
+    "sol"
+   ],
+   "headline": "¿Podés leerlo?",
+   "segs": [
+    {
+     "say": "¿Podés leer esta melodía a primera vista?",
+     "cap": "¿Podés leerla a primera vista?"
+    },
+    {
+     "say": "¡Probalo ahora, en un minutito!",
+     "cap": "¡Probalo en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "lectura",
+   "clave": "sol",
+   "compas": "4/4",
+   "tempo": 60,
+   "melodia": [
+    "C4:c",
+    "D4:c",
+    "E4:c",
+    "F4:c",
+    "G4:b",
+    "|",
+    "A4:n",
+    "G4:n",
+    "E4:b",
+    "|",
+    "F4:c",
+    "E4:c",
+    "D4:c",
+    "E4:c",
+    "C4:n",
+    "D4:n",
+    "|",
+    "C4:r"
+   ],
+   "segs": [
+    {
+     "say": "Primero leela vos, con el metrónomo: notas y ritmo.",
+     "cap": "Leela vos: notas y ritmo"
+    },
+    {
+     "pasada": "leer",
+     "cap": "Leela vos"
+    },
+    {
+     "say": "Ahora escuchala: ¿la leíste bien?",
+     "cap": "Ahora escuchala"
+    },
+    {
+     "pasada": "escuchar",
+     "cap": "¿La leíste bien?"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "Más lectura",
+   "segs": [
+    {
+     "say": "Repetila hasta leerla sin errores. ¡Seguí a Minutito Musical para practicar más lectura!",
+     "cap": "Repetila hasta leerla sin errores\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}

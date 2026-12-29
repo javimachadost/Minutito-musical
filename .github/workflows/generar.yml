@@ -75,7 +75,8 @@ jobs:
           listo = aprobado or (not programado)  # lo programado solo publica vídeos aprobados
           import datetime
           hoy = datetime.date.today().isoformat()
-          if programado and any(e.get("fecha") == hoy for e in st["episodios"]):
+          # solo cuenta la serie principal: la de lectura tiene su propia cola y su propio horario (lectura.yml)
+          if programado and any(e.get("fecha") == hoy and e.get("serie", "principal") != "lectura" for e in st["episodios"]):
               listo = False; print(f"Hoy ({hoy}) ya se preparó o publicó un Reel: este intento no hace nada")
           print(f"Siguiente: {sig or '(nada en la cola)'} · aprobado: {aprobado} · {'sigo' if listo else 'no hay vídeo aprobado: no publico nada hoy'}")
           listos = [os.path.basename(g)[:-5] for g in cola if os.path.exists("aprobados/" + os.path.basename(g)[:-5] + ".mp4")]
@@ -203,7 +204,7 @@ jobs:
             python - "$ID" <<'PY'
           import json, sys
           import glob
-          f = next(g for g in glob.glob("episodios/*.json") if json.load(open(g, encoding="utf-8")).get("id") == sys.argv[1])
+          f = next(g for g in glob.glob("episodios/**/*.json", recursive=True) if json.load(open(g, encoding="utf-8")).get("id") == sys.argv[1])
           s = json.load(open(f, encoding="utf-8"))
           for sc in s["scenes"]:
               print(f"**{sc['type']}** {sc.get('symbol', '')}")

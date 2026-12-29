@@ -51,7 +51,10 @@ def cmd_generar(a):
     st = load_state(); fecha = a.fecha or datetime.date.today().isoformat()
     import glob
     hechos = {e["id"] for e in st["episodios"] if e.get("estado") in ("pendiente", "publicado")}
-    cola = [g for g in sorted(glob.glob(os.path.join(ROOT, "episodios", "*.json")))
+    # dos colas independientes: la principal (episodios/, aprobados/) y la de lectura (episodios/lectura/, aprobados/lectura/)
+    serie = getattr(a, "cola", None) or "principal"
+    sub_ = "lectura" if serie == "lectura" else ""
+    cola = [g for g in sorted(glob.glob(os.path.join(ROOT, "episodios", sub_, "*.json")))
             if json.load(open(g, encoding="utf-8")).get("id") not in hechos]
     if a.guion:
         spec = json.load(open(a.guion, encoding="utf-8")); spec["id"] = spec.get("id") or f"{fecha}-{slug(spec['topic'])}"
@@ -59,6 +62,8 @@ def cmd_generar(a):
         a.guion = cola[0]
         spec = json.load(open(a.guion, encoding="utf-8"))
         print(f"Siguiente guion de la cola: {os.path.basename(a.guion)}")
+    elif serie == "lectura":
+        sys.exit("No quedan guiones de lectura en la cola.")
     else:  # cola vacía: Claude escribe uno nuevo con el siguiente tema de temas.txt
         topics = load_topics(); i = st["siguiente_tema"]
         if i >= len(topics): sys.exit("No quedan temas en temas.txt: añade más.")
@@ -72,7 +77,7 @@ def cmd_generar(a):
         json.dump(spec, open(os.path.join(ROOT, "episodios", f"{n:02d}-{spec['id']}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     # si ya hay un vídeo revisado y aprobado para este guion (aprobados/NN-tema.mp4), se publica ese tal cual:
     # volver a generarlo daría otra toma de voz, distinta de la que se revisó
-    aprobado = os.path.join(ROOT, "aprobados", os.path.basename(a.guion or "")[:-5] + ".mp4") if a.guion else ""
+    aprobado = os.path.join(ROOT, "aprobados", sub_, os.path.basename(a.guion or "")[:-5] + ".mp4") if a.guion else ""
     if aprobado and os.path.exists(aprobado):
         import shutil, subprocess
         dst = os.path.join(out, "reel.mp4"); shutil.copy(aprobado, dst)
@@ -89,7 +94,7 @@ def cmd_generar(a):
     open(os.path.join(out, "caption.txt"), "w", encoding="utf-8").write(caption_of(spec))
     st["episodios"] = [e for e in st["episodios"] if e["id"] != spec["id"]]
     st["episodios"].append({"id": spec["id"], "tema": spec["topic"], "fecha": fecha, "estado": "pendiente",
-                            "duracion_s": round(r["total"], 1)})
+                            "duracion_s": round(r["total"], 1), "serie": serie})
     save_state(st)
     print(f"Vídeo listo: {r['path']} ({r['total']:.1f} s)")
     gh_output(id=spec["id"], topic=spec["topic"], video=r["path"])
@@ -178,7 +183,8 @@ def cmd_renovar(a):
 
 def main():
     p = argparse.ArgumentParser(prog="reels"); sub = p.add_subparsers(dest="cmd", required=True)
-    g = sub.add_parser("generar"); g.add_argument("--fecha"); g.add_argument("--guion"); g.set_defaults(f=cmd_generar)
+    g = sub.add_parser("generar"); g.add_argument("--fecha"); g.add_argument("--guion")
+    g.add_argument("--cola", choices=["principal", "lectura"], default="principal"); g.set_defaults(f=cmd_generar)
     v = sub.add_parser("previsualizar"); v.add_argument("guion"); v.add_argument("--tiempos", default="3,12,20,30,40"); v.set_defaults(f=cmd_previsualizar)
     vd = sub.add_parser("video"); vd.add_argument("guion"); vd.add_argument("salida"); vd.set_defaults(f=cmd_video)
     td = sub.add_parser("todos"); td.add_argument("carpeta"); td.add_argument("--voz", choices=["chatterbox", "kokoro"])

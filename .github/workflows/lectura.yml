@@ -1,0 +1,225 @@
+name: Preparar siguiente lectura
+
+# Genera el vídeo del siguiente guion de episodios/ (o, si no quedan, uno nuevo con Claude),
+# lo deja en una URL pública y abre un issue para aprobarlo. Con /publicar se sube a Instagram.
+# Para que corra solo, descomenta el bloque schedule y elige la frecuencia.
+on:
+  # Publicación automática en Instagram, a las 7 de la mañana de Madrid. GitHub atrasa o descarta las ejecuciones
+  # programadas cuando sus servidores están cargados (sobre todo en punto y a las y media), así que hay varios
+  # intentos en minutos poco usados: 7:07, 7:23, 7:43, 8:13 y 8:37 de Madrid (UTC+1 en invierno).
+  # Cada intento publica solo si hoy todavía no se preparó ni publicó ningún Reel, y solo si el próximo vídeo
+  # de la lista ya está aprobado (aprobados/NN-tema.mp4); si no, no hace nada.
+  schedule:  # serie de lectura: 13:07 de Madrid, con reintentos (13:23, 13:43, 14:13) por si GitHub atrasa
+    - cron: "7 12 * * *"
+    - cron: "23 12 * * *"
+    - cron: "43 12 * * *"
+    - cron: "13 13 * * *"
+  workflow_dispatch:
+    inputs:
+      guion:
+        description: "Opcional: guion de lectura (p. ej. L05) o su ruta. Vacío = el siguiente de la cola de lectura"
+        required: false
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: reels-main
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    timeout-minutes: 90
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      REEL_LABEL: ${{ vars.REEL_LABEL || 'Música' }}
+      VOICE: ${{ vars.VOICE || 'ef_dora' }}
+      VOICE_ENGINE: ${{ vars.VOICE_ENGINE || 'chatterbox' }}
+      DIALECTO: ${{ vars.DIALECTO || 'rioplatense' }}
+      ACENTO: ${{ vars.ACENTO || 'rioplatense' }}
+      VOICE_EXAGGERATION: ${{ vars.VOICE_EXAGGERATION || '0.9' }}
+      VOICE_CFG: ${{ vars.VOICE_CFG || '0.4' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: ¿Qué toca publicar?
+        id: check
+        run: |
+          python - <<'PY'
+          import glob, json, os
+          st = json.load(open("estado.json", encoding="utf-8"))
+          hechos = {e["id"] for e in st["episodios"] if e.get("estado") in ("pendiente", "publicado")}
+          cola = [g for g in sorted(glob.glob("episodios/lectura/*.json")) if json.load(open(g, encoding="utf-8")).get("id") not in hechos]
+          sig = os.environ.get("GUION", "").strip() or (cola[0] if cola else "")
+          if sig.upper().startswith("L") and sig[1:].isdigit():  # «L05» → episodios/lectura/L05-....json
+              m = sorted(glob.glob(f"episodios/lectura/L{int(sig[1:]):02d}-*.json")); sig = m[0] if m else sig
+          aprobado = bool(sig) and os.path.exists("aprobados/lectura/" + os.path.basename(sig)[:-5] + ".mp4")
+          programado = os.environ["EVENTO"] == "schedule"
+          listo = aprobado or (not programado)  # lo programado solo publica vídeos aprobados
+          import datetime
+          hoy = datetime.date.today().isoformat()
+          # solo cuenta la serie de lectura: la principal tiene su propia cola y su propio horario (generar.yml)
+          if programado and any(e.get("fecha") == hoy and e.get("serie") == "lectura" for e in st["episodios"]):
+              listo = False; print(f"Hoy ({hoy}) ya se preparó o publicó un Reel: este intento no hace nada")
+          print(f"Siguiente: {sig or '(nada en la cola)'} · aprobado: {aprobado} · {'sigo' if listo else 'no hay vídeo aprobado: no publico nada hoy'}")
+          listos = [os.path.basename(g)[:-5] for g in cola if os.path.exists("aprobados/lectura/" + os.path.basename(g)[:-5] + ".mp4")]
+          print(f"Vídeos aprobados esperando en la cola: {len(listos)} → {', '.join(listos) or 'ninguno'}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(f"### Cola de lectura (Instagram)\n- Siguiente: `{os.path.basename(sig) or '—'}` ({'aprobado' if aprobado else 'sin aprobar'})\n"
+                      f"- Aprobados esperando: **{len(listos)}** (≈ {len(listos)} días de publicaciones)\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"listo={'1' if listo else '0'}\nrender={'0' if aprobado else '1'}\nguion={os.environ.get('GUION') and sig or ''}\n")
+          PY
+        env:
+          EVENTO: ${{ github.event_name }}
+          GUION: ${{ inputs.guion }}
+
+      - name: Instalar ffmpeg y dependencias
+        if: ${{ steps.check.outputs.listo == '1' }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fluidsynth fluid-soundfont-gm timgm6mb-soundfont
+          pip install -q -r requirements.txt
+
+      - name: Voz de respaldo (Kokoro) — instalar
+        if: ${{ steps.check.outputs.listo == '1' && steps.check.outputs.render == '1' && (vars.VOICE_ENGINE == 'kokoro') }}
+        run: pip install -q kokoro-onnx==0.6.1
+
+      - name: Voz de respaldo (Kokoro) — caché del modelo
+        if: ${{ steps.check.outputs.listo == '1' && steps.check.outputs.render == '1' && (vars.VOICE_ENGINE == 'kokoro') }}
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: kokoro-v1.0
+
+      - name: Voz de respaldo (Kokoro) — descargar modelo (solo la primera vez)
+        if: ${{ steps.check.outputs.listo == '1' && steps.check.outputs.render == '1' && (vars.VOICE_ENGINE == 'kokoro') }}
+        run: |
+          mkdir -p models
+          [ -f models/kokoro.onnx ] || curl -sSL -o models/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          [ -f models/voices.bin ] || curl -sSL -o models/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+
+      - name: Voz (Chatterbox) — instalar modelo
+        if: ${{ steps.check.outputs.listo == '1' && steps.check.outputs.render == '1' && (vars.VOICE_ENGINE != 'kokoro') }}
+        run: pip install -q chatterbox-tts "setuptools<81" faster-whisper noisereduce
+
+      - name: Voz — caché del modelo
+        if: ${{ steps.check.outputs.listo == '1' && steps.check.outputs.render == '1' && (vars.VOICE_ENGINE != 'kokoro') }}
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: voz-b-y-whisper-v2
+
+      - name: Guion + vídeo
+        if: ${{ steps.check.outputs.listo == '1' }}
+        id: gen
+        run: |
+          if [ -n "${{ steps.check.outputs.guion }}" ]; then
+            python -m reels generar --cola lectura --guion "${{ steps.check.outputs.guion }}"
+          else
+            python -m reels generar --cola lectura
+          fi
+
+      - name: Guardar guion y estado en el repositorio
+        if: ${{ steps.check.outputs.listo == '1' }}
+        run: |
+          git config user.name "reels-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add episodios estado.json
+          git commit -m "Reel preparado: ${{ steps.gen.outputs.id }}" || true
+          git pull --rebase -q && git push -q
+
+      - name: Guardar el vídeo en la rama media (últimos 15)
+        if: ${{ steps.check.outputs.listo == '1' }}
+        run: |
+          set -e
+          if git ls-remote --exit-code --heads origin media >/dev/null; then
+            git fetch -q origin media && git worktree add -q /tmp/media origin/media
+          else
+            git worktree add -q --detach /tmp/media && (cd /tmp/media && git rm -rq . >/dev/null 2>&1 || true)
+          fi
+          cd /tmp/media
+          mkdir -p videos && cp "${{ steps.gen.outputs.video }}" "videos/${{ steps.gen.outputs.id }}.mp4"
+          ls -t videos/*.mp4 | tail -n +16 | xargs -r rm -f
+          touch .nojekyll
+          echo '<meta charset="utf-8"><p>Vídeos de los Reels.</p>' > index.html
+          git checkout -q --orphan media-new && git add -A && git commit -qm "media" && git push -qf origin media-new:media
+          rm -rf .git
+
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ steps.check.outputs.listo == '1' }}
+        with:
+          path: /tmp/media
+
+      - name: Publicar en GitHub Pages
+        if: ${{ steps.check.outputs.listo == '1' }}
+        id: pages
+        uses: actions/deploy-pages@v4
+
+      - name: Esperar a que el vídeo esté en línea
+        if: ${{ steps.check.outputs.listo == '1' }}
+        id: url
+        run: |
+          BASE="${{ vars.VIDEO_BASE_URL || steps.pages.outputs.page_url }}"
+          URL="${BASE%/}/videos/${{ steps.gen.outputs.id }}.mp4"
+          for i in $(seq 1 30); do curl -sfI "$URL" >/dev/null && break; sleep 10; done
+          curl -sfI "$URL" >/dev/null
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+
+      - name: Crear issue de aprobación
+        if: ${{ steps.check.outputs.listo == '1' }}
+        id: issue
+        run: |
+          gh label create reel-pendiente --color F5C542 --description "Reel esperando aprobación" 2>/dev/null || true
+          ID="${{ steps.gen.outputs.id }}"
+          {
+            echo "<!-- reel-id: $ID -->"
+            echo "## ▶️ [Ver el vídeo](${{ steps.url.outputs.url }})"
+            echo
+            echo "**Para publicarlo en Instagram**, comenta: \`/publicar\`"
+            echo "**Para descartarlo**, comenta: \`/descartar\`"
+            echo
+            echo "### Texto del post"
+            echo '```'
+            cat "build/$ID/caption.txt"
+            echo '```'
+            echo
+            echo "### Guion"
+            python - "$ID" <<'PY'
+          import json, sys
+          import glob
+          f = next(g for g in glob.glob("episodios/**/*.json", recursive=True) if json.load(open(g, encoding="utf-8")).get("id") == sys.argv[1])
+          s = json.load(open(f, encoding="utf-8"))
+          for sc in s["scenes"]:
+              print(f"**{sc['type']}** {sc.get('symbol', '')}")
+              for g in sc["segs"]:
+                  if g.get("say"): print(f"- 🗣️ {g['say']}")
+                  elif g.get("notes"): print("- 🎹 (notas del acorde)")
+                  elif g.get("play"): print("- 🔊 (suena el acorde)")
+          PY
+          } > /tmp/body.md
+          URL=$(gh issue create --title "Reel: ${{ steps.gen.outputs.topic }}" --label reel-pendiente --body-file /tmp/body.md)
+          echo "number=${URL##*/}" >> "$GITHUB_OUTPUT"
+
+      - name: Publicación automática (programada, o si AUTO_PUBLISH = true)
+        if: ${{ steps.check.outputs.listo == '1' && (github.event_name == 'schedule' || vars.AUTO_PUBLISH == 'true') }}
+        run: |
+          python -m reels publicar --id "${{ steps.gen.outputs.id }}" --url "${{ steps.url.outputs.url }}" | tee /tmp/pub.txt
+          git add estado.json && git commit -qm "Publicado ${{ steps.gen.outputs.id }}" && git pull --rebase -q && git push -q
+          gh issue comment "${{ steps.issue.outputs.number }}" --body "✅ Publicado automáticamente: $(tail -1 /tmp/pub.txt)"
+          gh issue close "${{ steps.issue.outputs.number }}"
