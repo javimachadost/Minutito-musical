@@ -1,0 +1,342 @@
+{
+ "id": "los-modos-de-la-escala-mayor",
+ "topic": "Los modos de la escala mayor",
+ "label": "Armonía",
+ "ig_caption": "Los modos de la escala mayor 🎹\n\n• Si tocás la escala mayor empezando desde cada grado, tenés siete modos\n• I jónico → maj7\n• II dórico → m7\n• III frigio → m7\n• IV lidio → maj7\n• V mixolidio → 7\n• VI eólico → m7\n• VII locrio → m7(♭5)\n• Cada modo suena sobre el acorde de su grado\n\nGuardalo: en los próximos videos vemos el color de cada uno.",
+ "hashtags": [
+  "teoriamusical",
+  "armonia",
+  "escalas",
+  "modos",
+  "modosgriegos",
+  "aprendemusica",
+  "musicos",
+  "guitarra"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [
+    "7 modos"
+   ],
+   "simbolos_texto": true,
+   "headline": "Los modos",
+   "segs": [
+    {
+     "say": "¿Sabías que la escala mayor esconde siete escalas?",
+     "cap": "¿Siete escalas en una?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "Do",
+     "bottom": "I",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "II",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "III",
+     "note": "E4"
+    },
+    {
+     "top": "Fa",
+     "bottom": "IV",
+     "note": "F4"
+    },
+    {
+     "top": "Sol",
+     "bottom": "V",
+     "note": "G4"
+    },
+    {
+     "top": "La",
+     "bottom": "VI",
+     "note": "A4"
+    },
+    {
+     "top": "Si",
+     "bottom": "VII",
+     "note": "B4"
+    },
+    {
+     "top": "Do",
+     "bottom": "",
+     "note": "C5"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Tomamos las notas de [Do] mayor, sin ninguna alteración.",
+     "cap": "Do mayor",
+     "item": -1
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "Do mayor"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "Re",
+     "bottom": "",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "",
+     "note": "E4"
+    },
+    {
+     "top": "Fa",
+     "bottom": "",
+     "note": "F4"
+    },
+    {
+     "top": "Sol",
+     "bottom": "",
+     "note": "G4"
+    },
+    {
+     "top": "La",
+     "bottom": "",
+     "note": "A4"
+    },
+    {
+     "top": "Si",
+     "bottom": "",
+     "note": "B4"
+    },
+    {
+     "top": "Do",
+     "bottom": "",
+     "note": "C5"
+    },
+    {
+     "top": "Re",
+     "bottom": "",
+     "note": "D5"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Si empezás desde [Re], con las mismas notas, el centro cambia y suena distinto.",
+     "cap": "Mismas notas, desde Re",
+     "item": 0
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "El modo dórico"
+    },
+    {
+     "say": "Eso es un modo: la misma escala, pero desde otro grado.",
+     "cap": "Un modo = otro punto de partida",
+     "item": -1
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "I",
+     "text": "jónico · maj7",
+     "texto": true
+    },
+    {
+     "symbol": "II",
+     "text": "dórico · m7",
+     "texto": true
+    },
+    {
+     "symbol": "III",
+     "text": "frigio · m7",
+     "texto": true
+    },
+    {
+     "symbol": "IV",
+     "text": "lidio · maj7",
+     "texto": true
+    },
+    {
+     "symbol": "V",
+     "text": "mixolidio · 7",
+     "texto": true
+    },
+    {
+     "symbol": "VI",
+     "text": "eólico · m7",
+     "texto": true
+    },
+    {
+     "symbol": "VII",
+     "text": "locrio · m7(♭5)",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "Primer grado: jónico, sobre un acorde séptima mayor.",
+     "cap": "I jónico · maj7",
+     "rows": [
+      0
+     ]
+    },
+    {
+     "say": "Segundo grado: dórico, sobre un acorde menor séptima.",
+     "cap": "II dórico · m7",
+     "rows": [
+      1
+     ]
+    },
+    {
+     "say": "Tercer grado: frigio, sobre un acorde menor séptima.",
+     "cap": "III frigio · m7",
+     "rows": [
+      2
+     ]
+    },
+    {
+     "say": "Cuarto grado: lidio, sobre un acorde séptima mayor.",
+     "cap": "IV lidio · maj7",
+     "rows": [
+      3
+     ]
+    },
+    {
+     "say": "Quinto grado: mixolidio, sobre un acorde de séptima.",
+     "cap": "V mixolidio · 7",
+     "rows": [
+      4
+     ]
+    },
+    {
+     "say": "Sexto grado: eólico, sobre un acorde menor séptima.",
+     "cap": "VI eólico · m7",
+     "rows": [
+      5
+     ]
+    },
+    {
+     "say": "Séptimo grado: locrio, sobre un acorde semidisminuido.",
+     "cap": "VII locrio · m7(♭5)",
+     "rows": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "items": [
+    {
+     "top": "I",
+     "bottom": "Cmaj7",
+     "chord": "Cmaj7"
+    },
+    {
+     "top": "II",
+     "bottom": "Dm7",
+     "chord": "Dm7"
+    },
+    {
+     "top": "III",
+     "bottom": "Em7",
+     "chord": "Em7"
+    },
+    {
+     "top": "IV",
+     "bottom": "Fmaj7",
+     "chord": "Fmaj7"
+    },
+    {
+     "top": "V",
+     "bottom": "G7",
+     "chord": "G7"
+    },
+    {
+     "top": "VI",
+     "bottom": "Am7",
+     "chord": "Am7"
+    },
+    {
+     "top": "VII",
+     "bottom": "Bm7(♭5)",
+     "chord": "Bm7(b5)"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Escuchá los siete acordes, uno sobre cada grado.",
+     "cap": "Cada modo, sobre su cuatríada",
+     "item": -1
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "dur": 1.0,
+     "cap": "Las siete cuatríadas"
+    }
+   ],
+   "octava": 4
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "Modos mayores",
+   "segs": [
+    {
+     "say": "En otro minutito: los modos mayores: jónico, lidio y mixolidio. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: jónico, lidio y mixolidio\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}
