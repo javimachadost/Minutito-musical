@@ -1,0 +1,388 @@
+{
+ "id": "dorico-frigio-eolico-y-locrio",
+ "topic": "Dórico, frigio, eólico y locrio",
+ "label": "Armonía",
+ "ig_caption": "Dórico, frigio, eólico y locrio: los modos menores 🎹\n\n• Los cuatro tienen tercera menor: los comparamos con la escala menor natural\n• En La: la menor natural tiene las mismas notas que Do mayor, sin alteraciones\n• Eólico: la menor natural tal cual → m7\n• Dórico: la menor con la 6.ª mayor (Fa♯) → m7\n• Frigio: la menor con la 2.ª menor (Si♭) → m7\n• Locrio: la menor con ♭2 (Si♭) y 5.ª disminuida (Mi♭) → m7(♭5)\n\nGuardalo y tocalos desde La.",
+ "hashtags": [
+  "teoriamusical",
+  "armonia",
+  "escalas",
+  "modos",
+  "dorico",
+  "aprendemusica",
+  "musicos",
+  "guitarra"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [
+    "Dórico · Frigio · Eólico · Locrio"
+   ],
+   "simbolos_texto": true,
+   "headline": "Modos menores",
+   "segs": [
+    {
+     "say": "¿Cómo se diferencian los modos menores?",
+     "cap": "¿Cómo se diferencian?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "La",
+     "bottom": "1",
+     "note": "A3"
+    },
+    {
+     "top": "Si",
+     "bottom": "2",
+     "note": "B3"
+    },
+    {
+     "top": "Do",
+     "bottom": "♭3",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "4",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "5",
+     "note": "E4"
+    },
+    {
+     "top": "Fa",
+     "bottom": "♭6",
+     "note": "F4"
+    },
+    {
+     "top": "Sol",
+     "bottom": "♭7",
+     "note": "G4"
+    },
+    {
+     "top": "La",
+     "bottom": "1",
+     "note": "A4"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Los otros cuatro tienen tercera menor: los comparamos con [La] menor natural.",
+     "cap": "Tercera menor: se comparan con la menor",
+     "item": 2
+    },
+    {
+     "say": "Tiene las mismas notas que [Do] mayor, sin ninguna alteración.",
+     "cap": "La menor: sin alteraciones",
+     "item": -1
+    },
+    {
+     "say": "El eólico es la menor natural tal cual.",
+     "cap": "Eólico = menor natural",
+     "item": -1
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "La eólico"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "La",
+     "bottom": "1",
+     "note": "A3"
+    },
+    {
+     "top": "Si",
+     "bottom": "2",
+     "note": "B3"
+    },
+    {
+     "top": "Do",
+     "bottom": "♭3",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "4",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "5",
+     "note": "E4"
+    },
+    {
+     "top": "Fa♯",
+     "bottom": "6",
+     "note": "F#4",
+     "azul": true
+    },
+    {
+     "top": "Sol",
+     "bottom": "♭7",
+     "note": "G4"
+    },
+    {
+     "top": "La",
+     "bottom": "1",
+     "note": "A4"
+    }
+   ],
+   "segs": [
+    {
+     "say": "El dórico es la menor con la sexta mayor: [Fa] sostenido.",
+     "cap": "Dórico = menor con 6.ª mayor",
+     "item": 5
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "La dórico"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "La",
+     "bottom": "1",
+     "note": "A3"
+    },
+    {
+     "top": "Si♭",
+     "bottom": "♭2",
+     "note": "Bb3",
+     "azul": true
+    },
+    {
+     "top": "Do",
+     "bottom": "♭3",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "4",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "5",
+     "note": "E4"
+    },
+    {
+     "top": "Fa",
+     "bottom": "♭6",
+     "note": "F4"
+    },
+    {
+     "top": "Sol",
+     "bottom": "♭7",
+     "note": "G4"
+    },
+    {
+     "top": "La",
+     "bottom": "1",
+     "note": "A4"
+    }
+   ],
+   "segs": [
+    {
+     "say": "El frigio es la menor con la segunda menor: [Si] bemol.",
+     "cap": "Frigio = menor con ♭2",
+     "item": 1
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "La frigio"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "La",
+     "bottom": "1",
+     "note": "A3"
+    },
+    {
+     "top": "Si♭",
+     "bottom": "♭2",
+     "note": "Bb3",
+     "azul": true
+    },
+    {
+     "top": "Do",
+     "bottom": "♭3",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "4",
+     "note": "D4"
+    },
+    {
+     "top": "Mi♭",
+     "bottom": "♭5",
+     "note": "Eb4",
+     "azul": true
+    },
+    {
+     "top": "Fa",
+     "bottom": "♭6",
+     "note": "F4"
+    },
+    {
+     "top": "Sol",
+     "bottom": "♭7",
+     "note": "G4"
+    },
+    {
+     "top": "La",
+     "bottom": "1",
+     "note": "A4"
+    }
+   ],
+   "segs": [
+    {
+     "say": "El locrio tiene la segunda menor y también la quinta disminuida: [Mi] bemol.",
+     "cap": "Locrio = menor con ♭2 y ♭5",
+     "items": [
+      1,
+      4
+     ]
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "La locrio"
+    },
+    {
+     "say": "Por eso va sobre un acorde semidisminuido.",
+     "cap": "Locrio · m7(♭5)",
+     "item": -1
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "Eólico",
+     "text": "menor tal cual",
+     "texto": true
+    },
+    {
+     "symbol": "Dórico",
+     "text": "6.ª mayor",
+     "texto": true
+    },
+    {
+     "symbol": "Frigio",
+     "text": "♭2",
+     "texto": true
+    },
+    {
+     "symbol": "Locrio",
+     "text": "♭2 y ♭5",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen: el eólico es la menor, y el dórico sube la sexta.",
+     "cap": "Eólico = menor · Dórico: 6.ª mayor",
+     "rows": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "El frigio baja la segunda, y el locrio baja la segunda y la quinta.",
+     "cap": "Frigio ♭2 · Locrio ♭2 y ♭5",
+     "rows": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "El color de un modo",
+   "segs": [
+    {
+     "say": "En otro minutito: el color de un modo. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: el color de un modo\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}

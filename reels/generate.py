@@ -79,6 +79,9 @@ def validate(spec):
             from .ritmo import validar as validar_ritmo
             for e in validar_ritmo(s.get("figuras", []), s.get("compas", "4/4")): errs.append(f"{w}: {e}.")
             if not any(g.get("tocar") for g in s["segs"]): errs.append(f"{w}: falta un seg con \"tocar\": true (que se escuche el ritmo).")
+        if t == "lectura":
+            from .lectura import validar as validar_lec
+            for e in validar_lec(s.get("melodia", []), s.get("compas", "4/4")): errs.append(f"{w}: {e}.")
         if t == "bateria" and s.get("modo") == "patron":
             from .bateria import validar as validar_bat
             for voz in ("manos", "pies"):
@@ -142,7 +145,7 @@ def validate(spec):
                 except Exception: n_pal = len(g["say"].split())
                 if n_pal < 5: errs.append(f"{w}: frase demasiado corta ({g['say']!r}); la voz falla con menos de 5 palabras.")
             if max(map(len, g.get("cap", "").split("\n"))) > 45: errs.append(f"{w}: subtítulo de más de 45 caracteres ({g['cap']!r}).")
-            if not ("say" in g or g.get("notes") or g.get("play") or g.get("play_items") or g.get("tocar") or g.get("nivel") is not None): errs.append(f"{w}: seg vacío.")
+            if not ("say" in g or g.get("notes") or g.get("play") or g.get("play_items") or g.get("tocar") or g.get("pasada")): errs.append(f"{w}: seg vacío.")
     textos = " ".join([spec.get("ig_caption", "")] + [g.get("say", "") + " " + g.get("cap", "") for s_ in sc for g in s_.get("segs", [])]
                       + [s_.get("headline", "") + " " + s_.get("sub", "") for s_ in sc])
     if re.search(r"por d[ií]a|cada d[ií]a|todos los d[ií]as|diari[oa]|semanal|cada semana", textos, re.I):
@@ -152,7 +155,7 @@ def validate(spec):
     if re.search(r"\bmañana\b", cuerpo, re.I): errs.append("«Mañana» va solo en el cierre.")
     last = sc[-1]["segs"][-1] if sc and sc[-1].get("segs") else {}
     if "Minutito Musical" not in last.get("say", ""): errs.append("El cierre (cta) debe terminar con «¡Seguí a Minutito Musical para no perdértelo!».")
-    minimo = 40 if spec.get("serie") == "lectura" else 85  # los ejercicios de lectura casi no tienen voz: las notas son el contenido
+    minimo = 30 if spec.get("serie") == "lectura" else 85  # los ejercicios de lectura casi no tienen voz: las notas son el contenido
     if not minimo <= words <= 185: errs.append(f"El texto hablado tiene {words} palabras (contando acordes y notas); debe tener 90–180 para no pasarse del minuto.")
     try:  # la misma nota tiene que estar en el mismo lugar en piano, guitarra y pentagrama
         from .render import compile_spec

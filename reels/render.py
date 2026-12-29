@@ -168,7 +168,10 @@ def compile_spec(spec):
                 if g.get("play_items") is not None:
                     for k, it in enumerate(g["play_items"]):
                         cap_ = g["caps"][k] if g.get("caps") else (g.get("cap", "") if k == 0 else "")
-                        expanded.append(dict(item=it, play=True, dur=g.get("dur", 1.1), cap=cap_))
+                        e_ = dict(item=it, play=True, dur=g.get("dur", 1.1), cap=cap_)
+                        fondo_ = g.get("fondo", sc.get("fondo"))  # acorde sostenido debajo de la escala (el color del modo)
+                        if fondo_ and k == 0: e_["fondo"] = fondo_; e_["fondo_dur"] = len(g["play_items"]) * g.get("dur", 1.1)
+                        expanded.append(e_)
                 else:
                     expanded.append(g)
             acc_escena = []  # con «acumular», lo escrito en frases anteriores de la misma escena queda en la pizarra
@@ -196,6 +199,7 @@ def compile_spec(spec):
                     segs.append(r); continue
                 r = dict(say=g.get("say"), cap=g.get("cap", ""), item=g.get("item", -1))
                 if g.get("play"): r["dur"] = g.get("dur", 1.5)
+                if g.get("fondo"): r["fondo"] = Chord(g["fondo"], 3).midi; r["fondo_dur"] = g["fondo_dur"]
                 if r["item"] >= 0 and sc["items"][r["item"]].get("notes"):  # casilla con sus notas (intervalos)
                     r["keys"] = notes_midi(sc["items"][r["item"]]["notes"])
                     if g.get("play"):
@@ -239,15 +243,13 @@ def compile_spec(spec):
                     r["dur"] = ritmo.duracion(sc["figuras"], sc.get("compas", "4/4"), sc.get("tempo", 80)) + 0.6
                 if r["say"] is None: del r["say"]
                 segs.append(r)
-        elif t == "lectura":  # serie Lectura (reels/lectura.py): notas que pasan, cada nivel más rápido
+        elif t == "lectura":  # serie Lectura (reels/lectura.py): leer una melodía a tempo, después escucharla
             from . import lectura
-            for k, g in enumerate(sc["segs"]):
+            for g in sc["segs"]:
                 r = {kk: v for kk, v in g.items()}
-                if g.get("nivel") is not None:
-                    nv = sc["niveles"][g["nivel"]]
-                    seq = lectura.secuencia(sc["notas"], nv["n"], sc.get("seed", 1) * 100 + g["nivel"])
-                    r["lectura"] = dict(seq=seq, per=nv["per"])
-                    r["dur"] = lectura.ENTRADA + nv["n"] * nv["per"] + 0.6
+                if g.get("pasada"):
+                    beat, nc, cuenta, pasada = lectura.tiempos(sc)
+                    r["lectura"] = dict(modo=g["pasada"]); r["dur"] = cuenta + pasada + 0.8
                     r["bateria"] = True  # segmento con sonido propio (sin voz)
                 if r.get("say") is None: r.pop("say", None)
                 segs.append(r)
@@ -575,12 +577,16 @@ def build(spec, out_path, workdir, preview_times=None):
                 c = ritmo.audio(sc["figuras"], sc.get("compas", "4/4"), sc.get("tempo", 80), SR,
                                 fuertes=sc.get("fuertes"), grupos=sc.get("grupos"), niveles=sc.get("niveles"))
                 o = int((st + 0.1) * SR); n = min(len(c), len(aud) - o); aud[o:o + n] += c[:n]
+            if g.get("fondo"):  # el acorde queda sonando debajo de la escala
+                c = sonido.pad(g["fondo"], d=g["fondo_dur"] + 1.0)
+                gp = sonido.rhodes_chord(g["fondo"], d=2.0, vel=0.12); n0 = min(len(gp), len(c)); c[:n0] += gp[:n0]
+                o = int(st * SR); n = min(len(c), len(aud) - o)
+                if n > 0: aud[o:o + n] += c[:n]
             if g.get("lectura"):
                 from . import lectura
-                for i, nn in enumerate(g["lectura"]["seq"]):
-                    c = sonido.rhodes(lectura.nota(nn).midi, d=1.4, vel=0.5) * sc.get("volumen", 0.6)
-                    o = int((st + lectura.ENTRADA + i * g["lectura"]["per"]) * SR); n = min(len(c), len(aud) - o)
-                    if n > 0: aud[o:o + n] += c[:n]
+                c = lectura.audio(sc, g["lectura"]["modo"] == "escuchar") * sc.get("volumen", 0.7)
+                o = int(st * SR); n = min(len(c), len(aud) - o)
+                if n > 0: aud[o:o + n] += c[:n]
             elif g.get("bateria"):
                 from . import bateria
                 if sc.get("modo") == "patron":

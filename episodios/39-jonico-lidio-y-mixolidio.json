@@ -1,0 +1,308 @@
+{
+ "id": "jonico-lidio-y-mixolidio",
+ "topic": "Jónico, lidio y mixolidio",
+ "label": "Armonía",
+ "ig_caption": "Jónico, lidio y mixolidio: los modos mayores 🎹\n\n• Los tres tienen tercera mayor: los comparamos con la escala mayor\n• Jónico: la escala mayor tal cual → maj7\n• Lidio: la mayor con la 4.ª aumentada (♯4) → maj7\n• Mixolidio: la mayor con la 7.ª menor (♭7) → 7\n\nGuardalo y tocalos desde Do.",
+ "hashtags": [
+  "teoriamusical",
+  "armonia",
+  "escalas",
+  "modos",
+  "lidio",
+  "aprendemusica",
+  "musicos",
+  "guitarra"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [
+    "Jónico · Lidio · Mixolidio"
+   ],
+   "simbolos_texto": true,
+   "headline": "Modos mayores",
+   "segs": [
+    {
+     "say": "¿Qué diferencia hay entre el jónico, el lidio y el mixolidio?",
+     "cap": "¿Jónico, lidio o mixolidio?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "Do",
+     "bottom": "1",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "2",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "3",
+     "note": "E4"
+    },
+    {
+     "top": "Fa",
+     "bottom": "4",
+     "note": "F4"
+    },
+    {
+     "top": "Sol",
+     "bottom": "5",
+     "note": "G4"
+    },
+    {
+     "top": "La",
+     "bottom": "6",
+     "note": "A4"
+    },
+    {
+     "top": "Si",
+     "bottom": "7",
+     "note": "B4"
+    },
+    {
+     "top": "Do",
+     "bottom": "1",
+     "note": "C5"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Los tres tienen tercera mayor, así que los comparamos con la escala mayor.",
+     "cap": "Tercera mayor: se comparan con la mayor",
+     "item": 2
+    },
+    {
+     "say": "El jónico es la escala mayor tal cual, y va sobre un {Cmaj7}.",
+     "cap": "Jónico = escala mayor · maj7",
+     "item": -1
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "Do jónico"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "Do",
+     "bottom": "1",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "2",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "3",
+     "note": "E4"
+    },
+    {
+     "top": "Fa♯",
+     "bottom": "♯4",
+     "note": "F#4",
+     "azul": true
+    },
+    {
+     "top": "Sol",
+     "bottom": "5",
+     "note": "G4"
+    },
+    {
+     "top": "La",
+     "bottom": "6",
+     "note": "A4"
+    },
+    {
+     "top": "Si",
+     "bottom": "7",
+     "note": "B4"
+    },
+    {
+     "top": "Do",
+     "bottom": "1",
+     "note": "C5"
+    }
+   ],
+   "segs": [
+    {
+     "say": "El lidio es la mayor con la cuarta aumentada: [Fa] sostenido.",
+     "cap": "Lidio = mayor con ♯4",
+     "item": 3
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "Do lidio"
+    },
+    {
+     "say": "También va sobre un acorde maj7, pero suena más luminoso.",
+     "cap": "Lidio · maj7",
+     "item": -1
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "Do",
+     "bottom": "1",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "2",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "3",
+     "note": "E4"
+    },
+    {
+     "top": "Fa",
+     "bottom": "4",
+     "note": "F4"
+    },
+    {
+     "top": "Sol",
+     "bottom": "5",
+     "note": "G4"
+    },
+    {
+     "top": "La",
+     "bottom": "6",
+     "note": "A4"
+    },
+    {
+     "top": "Si♭",
+     "bottom": "♭7",
+     "note": "Bb4",
+     "azul": true
+    },
+    {
+     "top": "Do",
+     "bottom": "1",
+     "note": "C5"
+    }
+   ],
+   "segs": [
+    {
+     "say": "El mixolidio es la mayor con la séptima menor: [Si] bemol.",
+     "cap": "Mixolidio = mayor con ♭7",
+     "item": 6
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "Do mixolidio"
+    },
+    {
+     "say": "Por eso va sobre un acorde de séptima, como {C7}.",
+     "cap": "Mixolidio · 7",
+     "item": -1
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "Jónico",
+     "text": "mayor tal cual",
+     "texto": true
+    },
+    {
+     "symbol": "Lidio",
+     "text": "♯4",
+     "texto": true
+    },
+    {
+     "symbol": "Mixolidio",
+     "text": "♭7",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen: el jónico es la mayor, y el lidio sube la cuarta.",
+     "cap": "Jónico = mayor · Lidio ♯4",
+     "rows": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "Y el mixolidio baja la séptima.",
+     "cap": "Mixolidio ♭7",
+     "rows": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "Modos menores",
+   "segs": [
+    {
+     "say": "En otro minutito: los modos menores: dórico, frigio, eólico y locrio. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: los modos menores\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}

@@ -777,13 +777,10 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
                       resaltar=g.get("resaltar", []), nombres=sc.get("nombres", False), escala=sc.get("escala", 1.0),
                       grupos=sc.get("grupos"), niveles=sc.get("niveles"),
                       ver_niveles=sc.get("ver_niveles", True))
-    elif t == "lectura":  # ejercicio de lectura (reels/lectura.py)
+    elif t == "lectura":  # leer una melodía a tempo (reels/lectura.py)
         from . import lectura
         if sc.get("titulo"):
             write(layer, sc["titulo"], TITLE, fit(sc["titulo"], TITLE, 100, 960), TIZA, W / 2, 300, ease(scene_t / 0.5))
-        if g.get("lectura"):
-            nv = sc["niveles"][g["nivel"]]
-            write(layer, nv["etiqueta"], HAND, 58, AMARILLA, W / 2, 430, ease(seg_t / 0.4))
         lectura.dibujar(layer, d, sc, g.get("lectura"), seg_t, scene_t)
     elif t == "bateria":  # la batería en el pentagrama (reels/bateria.py)
         from . import bateria

@@ -268,3 +268,14 @@ def guitarra_distorsion(ms, d=1.8, vel=0.5):
     env = np.ones_like(y); r = int(0.15 * SR); env[-r:] = np.linspace(1, 0, r)
     y = y * env; y = y / (np.max(np.abs(y)) + 1e-9) * vel
     return y.astype(np.float32)
+
+
+def pad(ms, d=4.0, vel=0.06):
+    """Acorde sostenido y suave (de fondo, para escuchar el color de un modo sobre su acorde)."""
+    t = _t(d); out = np.zeros(len(t), np.float32)
+    env = np.minimum(t / 0.25, 1) * np.clip((d - t) / 0.6, 0, 1)
+    for m in ms:
+        f = _hz(m)
+        y = np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * 2 * f * t) + 0.12 * np.sin(2 * np.pi * 3 * f * t)
+        out += (y * (1 + 0.04 * np.sin(2 * np.pi * 0.7 * t))).astype(np.float32)
+    return (out * env * vel).astype(np.float32)

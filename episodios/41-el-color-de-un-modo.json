@@ -1,0 +1,399 @@
+{
+ "id": "el-color-de-un-modo",
+ "topic": "El color de un modo",
+ "label": "Armonía",
+ "ig_caption": "El color de un modo: lidio y dórico 🎨\n\n• Cada modo tiene una nota característica que le da su color\n• Lidio: el ♯4 (Fa♯ en Do) → suena luminoso, como flotando\n• Dórico: el ♮6 (La en Do menor) → suena menor, pero más claro\n• Truco: apoyá la nota característica en la melodía para que se escuche el modo\n\nGuardalo y probalo sobre el acorde.",
+ "hashtags": [
+  "teoriamusical",
+  "armonia",
+  "escalas",
+  "modos",
+  "lidio",
+  "aprendemusica",
+  "musicos",
+  "guitarra"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [
+    "Lidio · Dórico"
+   ],
+   "simbolos_texto": true,
+   "headline": "El color de un modo",
+   "segs": [
+    {
+     "say": "¿Por qué cada modo tiene su propio color?",
+     "cap": "¿Por qué cada modo suena distinto?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "items": [
+    {
+     "top": "Lidio",
+     "bottom": "♯4"
+    },
+    {
+     "top": "Dórico",
+     "bottom": "♮6"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Cada modo tiene una nota característica: la que lo diferencia de la mayor o de la menor.",
+     "cap": "La nota característica",
+     "items": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "Do",
+     "bottom": "1",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "2",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "3",
+     "note": "E4"
+    },
+    {
+     "top": "Fa",
+     "bottom": "4",
+     "note": "F4"
+    },
+    {
+     "top": "Sol",
+     "bottom": "5",
+     "note": "G4"
+    },
+    {
+     "top": "La",
+     "bottom": "6",
+     "note": "A4"
+    },
+    {
+     "top": "Si",
+     "bottom": "7",
+     "note": "B4"
+    },
+    {
+     "top": "Do",
+     "bottom": "1",
+     "note": "C5"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Escuchá primero [Do] mayor sobre un {Cmaj7}.",
+     "cap": "Do mayor sobre Cmaj7",
+     "item": -1
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "Do mayor sobre Cmaj7",
+     "fondo": "Cmaj7"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "Do",
+     "bottom": "1",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "2",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "3",
+     "note": "E4"
+    },
+    {
+     "top": "Fa♯",
+     "bottom": "♯4",
+     "note": "F#4",
+     "azul": true
+    },
+    {
+     "top": "Sol",
+     "bottom": "5",
+     "note": "G4"
+    },
+    {
+     "top": "La",
+     "bottom": "6",
+     "note": "A4"
+    },
+    {
+     "top": "Si",
+     "bottom": "7",
+     "note": "B4"
+    },
+    {
+     "top": "Do",
+     "bottom": "1",
+     "note": "C5"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Ahora con [Fa] sostenido: el lidio suena luminoso, como flotando.",
+     "cap": "Lidio: luminoso",
+     "item": 3
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "Do lidio sobre Cmaj7",
+     "fondo": "Cmaj7"
+    },
+    {
+     "say": "Ese [Fa] sostenido es su color: apoyalo en la melodía y se escucha el modo.",
+     "cap": "El color del lidio: Fa♯",
+     "item": 3
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "Do",
+     "bottom": "1",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "2",
+     "note": "D4"
+    },
+    {
+     "top": "Mi♭",
+     "bottom": "♭3",
+     "note": "Eb4"
+    },
+    {
+     "top": "Fa",
+     "bottom": "4",
+     "note": "F4"
+    },
+    {
+     "top": "Sol",
+     "bottom": "5",
+     "note": "G4"
+    },
+    {
+     "top": "La♭",
+     "bottom": "♭6",
+     "note": "Ab4"
+    },
+    {
+     "top": "Si♭",
+     "bottom": "♭7",
+     "note": "Bb4"
+    },
+    {
+     "top": "Do",
+     "bottom": "1",
+     "note": "C5"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Ahora [Do] menor natural sobre un {Cm7}.",
+     "cap": "Do menor sobre Cm7",
+     "item": -1
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "Do menor sobre Cm7",
+     "fondo": "Cm7"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "Do",
+     "bottom": "1",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "2",
+     "note": "D4"
+    },
+    {
+     "top": "Mi♭",
+     "bottom": "♭3",
+     "note": "Eb4"
+    },
+    {
+     "top": "Fa",
+     "bottom": "4",
+     "note": "F4"
+    },
+    {
+     "top": "Sol",
+     "bottom": "5",
+     "note": "G4"
+    },
+    {
+     "top": "La",
+     "bottom": "♮6",
+     "note": "A4",
+     "azul": true
+    },
+    {
+     "top": "Si♭",
+     "bottom": "♭7",
+     "note": "Bb4"
+    },
+    {
+     "top": "Do",
+     "bottom": "1",
+     "note": "C5"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Con [La] natural, el dórico sigue siendo menor, pero suena más claro.",
+     "cap": "Dórico: menor, pero más claro",
+     "item": 5
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "Do dórico sobre Cm7",
+     "fondo": "Cm7"
+    },
+    {
+     "say": "Ese [La] es su color: la sexta mayor.",
+     "cap": "El color del dórico: La",
+     "item": 5
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "Lidio",
+     "text": "♯4 · luminoso",
+     "texto": true
+    },
+    {
+     "symbol": "Dórico",
+     "text": "♮6 · menor más claro",
+     "texto": true
+    },
+    {
+     "symbol": "Truco",
+     "text": "apoyá la nota característica",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen: el color del lidio es la cuarta aumentada, y el del dórico, la sexta mayor.",
+     "cap": "Lidio ♯4 · Dórico ♮6",
+     "rows": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "Apoyá esa nota en la melodía, y el modo aparece.",
+     "cap": "Apoyá la nota característica",
+     "rows": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "Grados en menor",
+   "segs": [
+    {
+     "say": "En otro minutito: los grados en modo menor. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: los grados en modo menor\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}
