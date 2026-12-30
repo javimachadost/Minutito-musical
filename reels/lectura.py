@@ -15,11 +15,46 @@ from .theory import Note, parse_note, LETTERS
 from .ritmo import FIG, compas, click
 
 TOKEN = re.compile(r"^(-)?(?:([A-G][#b]?\d):)?([rbnc])(\.)?$")
-POR_RENGLON = 2   # compases por renglón (en 2/4, que son la mitad de largos, van 4)
+POR_RENGLON = 2   # compases por renglón (en 2/4, que son la mitad de largos, van 3: con 4 las corcheas no entran)
+
+
+def peso(e):
+    # lugar que ocupa cada figura, como en una partitura grabada: crece con la duración, pero poco
+    # (corchea 1, negra 1.45, blanca 1.9, redonda 2.35); la corchea suelta y los silencios de corchea
+    # llevan un poco más, por el corchete
+    import math
+    w = 1 + 0.45 * math.log2(max(0.5, e["dur"]) / 0.5)
+    if e.get("fig") == "c": w += 0.3
+    if e.get("puntillo"): w += 0.2
+    return w
 
 
 def por_renglon(comp):
-    return 4 if compas(comp)[2] <= 2 else POR_RENGLON
+    return 3 if compas(comp)[2] <= 2 else POR_RENGLON
+
+
+# medidas de la partitura, en múltiplos del espacio entre líneas (g)
+UNIDAD = 2.2      # lugar mínimo de una corchea (peso 1): casi dos cabezas de nota, para que nada se pise
+PI_G, PF_G = 1.5, 1.3   # aire después y antes de cada barra
+
+
+def renglones_de(ev, nc, comp, ancho, ancho_1):
+    """Reparte los compases en renglones: en cada renglón entran los compases que caben sin apretar las figuras
+    (máximo los de por_renglon, para que se siga leyendo de a frases). ancho/ancho_1 en unidades de g
+    (el primer renglón tiene menos lugar por la cifra de compás)."""
+    pr = por_renglon(comp)
+    necesita = {c: PI_G + PF_G + UNIDAD * sum(peso(e) for e in ev if e["compas"] == c) for c in range(nc)}
+    filas, actual, usado = [], [], 0
+    for c in range(nc):
+        lim = ancho_1 if not filas else ancho
+        if actual and (usado + necesita[c] > lim or len(actual) >= pr):
+            filas.append(actual); actual, usado = [], 0
+        actual.append(c); usado += necesita[c]
+    filas.append(actual)
+    # si quedó un compás solo al final y el anterior tenía varios, se equilibra
+    if len(filas) >= 2 and len(filas[-1]) == 1 and len(filas[-2]) >= 3:
+        filas[-1].insert(0, filas[-2].pop())
+    return filas
 
 
 def parse(tokens, comp):
@@ -81,6 +116,16 @@ def audio(sc, escuchar):
 
 
 def dibujar(layer, d, sc, seg, seg_t, t_scene):
+    # para leer de corrido, el pentagrama y las figuras van con trazo casi recto (sin perder la tiza)
+    from . import pizarra
+    k0 = pizarra.WOBBLE_K; pizarra.WOBBLE_K = 0.3
+    try:
+        return _dibujar(layer, d, sc, seg, seg_t, t_scene)
+    finally:
+        pizarra.WOBBLE_K = k0
+
+
+def _dibujar(layer, d, sc, seg, seg_t, t_scene):
     """seg: None (solo la partitura) o dict(modo='leer'|'escuchar')."""
     from .pizarra import staff, write, line, circle, TIZA, AMARILLA, GRIS, TITLE, HAND, ease, BASE_CLAVE, W
     from .ritmo import _silencio, BANDERAS
@@ -92,19 +137,30 @@ def dibujar(layer, d, sc, seg, seg_t, t_scene):
     if seg and seg_t >= cuenta: tb = (seg_t - cuenta) / beat
     contando = seg and seg_t < cuenta
     PR = por_renglon(sc["compas"])
-    renglones = (nc + PR - 1) // PR
-    alto = 250  # pentagrama un poco más chico que el de las explicaciones, para leer de corrido
+    # pentagrama un poco más chico que el de las explicaciones, para leer de corrido; si la melodía es densa y pide
+    # más renglones, un poco más chico todavía para que entren
+    from .pizarra import _izq_clave
+    # se busca el pentagrama más grande que deje la melodía en 2 renglones; si no se puede, en 3, y si no, en 4
+    opciones = []
+    for alto, sep in ((250, 70), (225, 55), (205, 45)):
+        g_ = alto / 8.2  # el espacio entre líneas que dibuja staff() con ese alto
+        ancho = ((1030 - g_ * 0.2) - (50 + _izq_clave(g_, sc.get("clave", "sol")) + g_ * 0.3)) / g_
+        opciones.append((alto, sep, renglones_de(ev, nc, sc["compas"], ancho, ancho - 1.8)))
+    for n_max in (2, 3, 4, 99):
+        ok = [o for o in opciones if len(o[2]) <= min(n_max, {250: 3, 225: 4}.get(o[0], 99))]  # que entre en la pantalla
+        if ok: alto, sep, filas = ok[0]; break
+    renglones = len(filas)
     # espaciado como en una partitura: cada figura ocupa más lugar cuanto más dura, pero no en proporción exacta
     # (las corcheas necesitan aire para no pisarse); todos los compases miden lo mismo
     pos_rel = {}
     for c in range(nc):
         es = [e for e in ev if e["compas"] == c]
-        ws = [max(0.5, e["dur"]) ** 0.6 for e in es]; tot = sum(ws); acc = 0
+        ws = [peso(e) for e in es]; tot = sum(ws); acc = 0
         for e, w_ in zip(es, ws): pos_rel[e["idx"]] = (acc / tot, (acc + w_) / tot); acc += w_
     global ULTIMO
     ULTIMO = dict(g=None, notas=[], barras=[])
     for rg in range(renglones):
-        y0 = 600 + rg * (alto + 70)
+        y0 = {1: 700, 2: 600, 3: 470}.get(renglones, 300) + rg * (alto + sep)
         izq, bottom, g, _ = staff(layer, d, (50, y0, 1030, y0 + alto), None, {}, [], AMARILLA, t_scene - 0.15 * rg,
                                   seed=21 + rg * 9, clave=sc.get("clave", "sol"))
         al0 = ease((t_scene - 0.5 - 0.15 * rg) / 0.4)
@@ -114,14 +170,22 @@ def dibujar(layer, d, sc, seg, seg_t, t_scene):
             write(layer, str(den), TITLE, g * 2.3, TIZA, x_ini + g * 0.6, bottom - 1 * g, alpha=int(255 * al0))
             x_ini += g * 1.8
         fin = 1030 - g * 0.2
-        cs = list(range(rg * PR, min(nc, (rg + 1) * PR)))
+        cs = filas[rg]
+        # cada compás mide según lo que tiene adentro (como en una partitura grabada: cuatro corcheas piden más lugar
+        # que una redonda), y lleva un margen fijo antes y después de la barra para que ninguna figura la toque
+        PI, PF = g * PI_G, g * PF_G
+        pesos = {c: sum(peso(e) for e in ev if e["compas"] == c) for c in cs}
+        # una barra suavizada: los compases no pueden ser muy desparejos, se sigue leyendo el pulso
+        media = sum(pesos.values()) / len(cs); pesos = {c: 0.8 * w_ + 0.2 * media for c, w_ in pesos.items()}
+        util = (fin - x_ini) - len(cs) * (PI + PF)  # un renglón más corto (el último) igual ocupa todo el ancho
+        x_c = {}; acc_x = x_ini
+        for c in cs:
+            ancho = PI + PF + util * pesos[c] / sum(pesos.values()); x_c[c] = (acc_x, ancho); acc_x += ancho
         M = (fin - x_ini) / PR
-        # aire antes y después de cada barra, en proporción a la figura (cabeza + línea adicional): nada toca la barra
-        PAD_I, PAD_F = max(0.10, g * 1.8 / M), max(0.06, g * 1.5 / M)
-        def xf(c, f): return x_ini + (c - rg * PR) * M + M * PAD_I + f * M * (1 - PAD_I - PAD_F)
+        def xf(c, f): a, w_ = x_c[c]; return a + PI + f * (w_ - PI - PF)
         def xe(e): return xf(e["compas"], pos_rel[e["idx"]][0])
         for j, c in enumerate(cs):  # barras
-            bx = x_ini + (j + 1) * M; ULTIMO['barras'].append((rg, bx)); ULTIMO['g'] = g
+            bx = x_c[c][0] + x_c[c][1]; ULTIMO['barras'].append((rg, bx)); ULTIMO['g'] = g
             if c == nc - 1:  # doble barra final
                 line(d, (bx - g * 0.55, bottom), (bx - g * 0.55, bottom - 4 * g), TIZA, 4, 300 + c, al0)
                 d.rectangle((bx - g * 0.3, bottom - 4 * g, bx, bottom), fill=TIZA + (int(235 * al0),))
@@ -133,7 +197,7 @@ def dibujar(layer, d, sc, seg, seg_t, t_scene):
         if tb is not None and 0 <= tb < nc * largo and int(tb // largo) in cs:
             es_r = [e for e in ev if e["compas"] in cs]
             ts = [e["inicio"] for e in es_r] + [(cs[-1] + 1) * largo]
-            xs = [xe(e) - g * 0.9 for e in es_r] + [x_ini + len(cs) * M - g * 0.7]
+            xs = [xe(e) - g * 0.9 for e in es_r] + [x_c[cs[-1]][0] + x_c[cs[-1]][1] - g * 0.7]
             x = float(np.interp(tb, ts, xs))
             line(d, (x, bottom - 5.6 * g), (x, bottom + 1.6 * g), AMARILLA, 5, 7, 0.85)
         grupos = {}
@@ -172,7 +236,7 @@ def dibujar(layer, d, sc, seg, seg_t, t_scene):
                 e["stem"] = (sx, sy)
             # el nombre de la nota, cuando se escucha (y queda)
             if seg and seg.get("modo") == "escuchar" and tb is not None and tb >= e["inicio"]:
-                write(layer, n.es, HAND, g * 0.95, AMARILLA if on else GRIS, x, bottom + g * 2.6 + (g * 0.9 if rel <= -2 else 0),
+                write(layer, n.es, HAND, g * 0.95, AMARILLA if on else GRIS, x, bottom + max(g * 2.6, -rel * g / 2 + g * 1.9),
                       ease((tb - e["inicio"]) * beat / 0.15))
         for es in grupos.values():  # corcheas: dos del mismo tiempo se unen con una barra; sola, plica con banderita
             rx = g * 0.66

@@ -78,8 +78,10 @@ def grain():
     return im
 
 # ---------------- trazos a mano ----------------
+WOBBLE_K = 1.0  # cuánto tiemblan los trazos a mano (la lectura lo baja: tiene que leerse limpio)
+
 def _wobble(pts, seed, amp=1.6):
-    rng = np.random.default_rng(seed); out = []
+    rng = np.random.default_rng(seed); out = []; amp *= WOBBLE_K
     for i, (x, y) in enumerate(pts):
         out.append((x + rng.normal(0, amp), y + rng.normal(0, amp)))
     return out
