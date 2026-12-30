@@ -143,7 +143,7 @@ def cmd_todos(a):
 def cmd_publicar(a):
     from .instagram import publish_reel
     import glob
-    spec = next(json.load(open(g, encoding="utf-8")) for g in sorted(glob.glob(os.path.join(ROOT, "episodios", "*.json")))
+    spec = next(json.load(open(g, encoding="utf-8")) for g in sorted(glob.glob(os.path.join(ROOT, "episodios", "**", "*.json"), recursive=True))
                 if json.load(open(g, encoding="utf-8")).get("id") == a.id)
     res = publish_reel(a.url, caption_of(spec), ai_label=os.environ.get("IG_AI_LABEL", "true") == "true")
     st = load_state()
