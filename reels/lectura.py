@@ -69,7 +69,7 @@ def audio(sc, escuchar):
     por_compas = int(round(cuenta / paso))
     for k in range(total_clics):
         fuerte = k % por_compas == 0
-        g_ = 1.0 if k < por_compas else (0.65 if escuchar else 0.95)  # que el metrónomo se oiga también con la melodía
+        g_ = 1.5 if k < por_compas else (1.1 if escuchar else 1.4)  # que el metrónomo se oiga bien, también con la melodía
         sonido._add(out, click(fuerte) * g_, k * paso)
     if escuchar:
         for e in parse(sc["melodia"], sc["compas"]):
@@ -101,6 +101,8 @@ def dibujar(layer, d, sc, seg, seg_t, t_scene):
         es = [e for e in ev if e["compas"] == c]
         ws = [max(0.5, e["dur"]) ** 0.6 for e in es]; tot = sum(ws); acc = 0
         for e, w_ in zip(es, ws): pos_rel[e["idx"]] = (acc / tot, (acc + w_) / tot); acc += w_
+    global ULTIMO
+    ULTIMO = dict(g=None, notas=[], barras=[])
     for rg in range(renglones):
         y0 = 600 + rg * (alto + 70)
         izq, bottom, g, _ = staff(layer, d, (50, y0, 1030, y0 + alto), None, {}, [], AMARILLA, t_scene - 0.15 * rg,
@@ -114,11 +116,12 @@ def dibujar(layer, d, sc, seg, seg_t, t_scene):
         fin = 1030 - g * 0.2
         cs = list(range(rg * PR, min(nc, (rg + 1) * PR)))
         M = (fin - x_ini) / PR
-        PAD_I, PAD_F = 0.10, 0.06
+        # aire antes y después de cada barra, en proporción a la figura (cabeza + línea adicional): nada toca la barra
+        PAD_I, PAD_F = max(0.10, g * 1.8 / M), max(0.06, g * 1.5 / M)
         def xf(c, f): return x_ini + (c - rg * PR) * M + M * PAD_I + f * M * (1 - PAD_I - PAD_F)
         def xe(e): return xf(e["compas"], pos_rel[e["idx"]][0])
         for j, c in enumerate(cs):  # barras
-            bx = x_ini + (j + 1) * M
+            bx = x_ini + (j + 1) * M; ULTIMO['barras'].append((rg, bx)); ULTIMO['g'] = g
             if c == nc - 1:  # doble barra final
                 line(d, (bx - g * 0.55, bottom), (bx - g * 0.55, bottom - 4 * g), TIZA, 4, 300 + c, al0)
                 d.rectangle((bx - g * 0.3, bottom - 4 * g, bx, bottom), fill=TIZA + (int(235 * al0),))
@@ -136,7 +139,7 @@ def dibujar(layer, d, sc, seg, seg_t, t_scene):
         grupos = {}
         for e in ev:
             if e["compas"] not in cs: continue
-            x = xe(e); e["x"] = x
+            x = xe(e); e["x"] = x; ULTIMO["notas"].append((rg, x, e))
             on = tb is not None and e["inicio"] <= tb < e["inicio"] + e["dur"]
             col = AMARILLA if on else TIZA
             al = al0
