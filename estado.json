@@ -336,6 +336,14 @@
       "serie": "principal",
       "permalink": "https://www.instagram.com/reel/DhmxM-eTJib/",
       "media_id": "18141744772763976"
+    },
+    {
+      "id": "lectura-2",
+      "tema": "Lectura 2",
+      "fecha": "2026-12-31",
+      "estado": "pendiente",
+      "duracion_s": 59.3,
+      "serie": "lectura"
     }
   ]
 }
