@@ -331,9 +331,11 @@
       "id": "tu-primer-ritmo-de-bateria",
       "tema": "Tu primer ritmo de batería",
       "fecha": "2026-12-31",
-      "estado": "pendiente",
+      "estado": "publicado",
       "duracion_s": 59.4,
-      "serie": "principal"
+      "serie": "principal",
+      "permalink": "https://www.instagram.com/reel/DhmxM-eTJib/",
+      "media_id": "18141744772763976"
     }
   ]
 }
