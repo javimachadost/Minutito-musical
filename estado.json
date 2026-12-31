@@ -341,9 +341,11 @@
       "id": "lectura-2",
       "tema": "Lectura 2",
       "fecha": "2026-12-31",
-      "estado": "pendiente",
+      "estado": "publicado",
       "duracion_s": 59.3,
-      "serie": "lectura"
+      "serie": "lectura",
+      "permalink": "https://www.instagram.com/reel/DhmyM-mh6Ed/",
+      "media_id": "17877358419660441"
     }
   ]
 }
