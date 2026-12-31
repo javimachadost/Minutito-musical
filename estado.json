@@ -326,6 +326,14 @@
       "serie": "lectura",
       "permalink": "https://www.instagram.com/reel/Dhkx0K4x2hE/",
       "media_id": "18424230169080845"
+    },
+    {
+      "id": "tu-primer-ritmo-de-bateria",
+      "tema": "Tu primer ritmo de batería",
+      "fecha": "2026-12-31",
+      "estado": "pendiente",
+      "duracion_s": 59.4,
+      "serie": "principal"
     }
   ]
 }
