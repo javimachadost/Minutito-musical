@@ -688,8 +688,17 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
             col_on = CELESTE if it.get("azul") else AMARILLA  # "azul": lo que el relato destaca (la tonalidad, el becuadro…)
             write(layer, it["top"], TITLE, ts, col_on if on else TIZA, cx, 330, vis)
             arrow(d, (cx, 400), (cx, 470), GRIS, 4, 40 + i, vis)
-            write(layer, it.get("bottom", ""), HAND, bs, col_on if on else TIZA, cx, 520, ease((scene_t - 0.12 * i - 0.3) / 0.4))
+            abajo = it.get("respuesta") if g.get("marcar") is not None and it.get("respuesta") else it.get("bottom", "")
+            write(layer, abajo, HAND, bs, (VERDE if i == g.get("marcar") else TIZA) if abajo is not it.get("bottom", "") else (col_on if on else TIZA),
+                  cx, 520, ease((scene_t - 0.12 * i - 0.3) / 0.4))
             if on: circle(d, cx, 420, min(cw * 0.48, 150), 150, col_on, 5, 70 + i, k)
+            if g.get("marcar") is not None:  # desafío resuelto: círculo en la correcta, cruz en las otras
+                if i == g["marcar"]:
+                    circle(d, cx, 420, min(cw * 0.42, 130), 130, VERDE, 7, 90 + i, ease(seg_t / 0.5))
+                else:
+                    pr = ease((seg_t - 0.15) / 0.45); r_ = min(cw * 0.3, 80)
+                    line(d, (cx - r_, 340), (cx + r_, 500), ROJA, 8, 95 + i, min(1, pr * 2))
+                    line(d, (cx + r_, 340), (cx - r_, 500), ROJA, 8, 97 + i, max(0, pr * 2 - 1))
         # base: pentagrama + teclado también aquí
         from .theory import Note
         notes = []

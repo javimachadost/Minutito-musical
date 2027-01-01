@@ -76,7 +76,12 @@ VOZ_REEMPLAZOS = [(r"(?<![rR])([rR])r(?!r)", r"\1rr"),
                   (r"\bCellos?\b", lambda m: "Chelo" + ("s" if m.group(0).endswith("s") else "")),
                   (r"\b([oO])tr([oa]s?)\b", r"\1trr\2")]  # «otro» sonaba «oto»: la erre de «tr» se marca
 # batería: palabras en inglés escritas como suenan en castellano (las usan las dos voces)
-BATERIA_VOZ = [(r"\b[hH]i-hat\b", "jai jat"), (r"\b[rR]ide\b", "raid"), (r"\brock\b", "rok")]
+BATERIA_VOZ = [(r"\b[hH]i-hat\b", "jai jat"), (r"\b[rR]ide\b", "raid"), (r"\brock\b", "rok"),
+               # títulos de canciones en inglés: que se escuchen en inglés
+               (r"\bOver the Rainbow\b", "óuver de réinbou"), (r"\bStar Wars\b", "estar guórs"),
+               (r"\bOh,? [wW]hen the Saints\b", "ou guén de séints"), (r"\b[wW]hen the Saints\b", "guén de séints"),
+               (r"\bGreensleeves\b", "grínslivs"), (r"\bHey Jude\b", "jéi yud"),
+               (r"\bpower chords\b", "páuer cords")]
 VOZ_REEMPLAZOS += BATERIA_VOZ
 
 def to_text(text):

@@ -200,6 +200,12 @@ def compile_spec(spec):
                     segs.append(r); continue
                 r = dict(say=g.get("say"), cap=g.get("cap", ""), item=g.get("item", -1))
                 if g.get("play"): r["dur"] = g.get("dur", 1.5)
+                if g.get("marcar") is not None: r["marcar"] = g["marcar"]  # desafío: círculo en la correcta, cruces en las otras
+                it_ = sc["items"][r["item"]] if 0 <= r["item"] < len(sc["items"]) else {}
+                if g.get("play") and it_.get("duraciones"):  # el comienzo de una canción, con su ritmo (en tiempos)
+                    seg_ = 60 / it_.get("tempo", 100)
+                    r["melodia"] = [(m, d_ * seg_) for m, d_ in zip(notes_midi(it_["notes"]), it_["duraciones"])]
+                    r["dur"] = max(r["dur"], sum(d_ for _, d_ in r["melodia"]) + 0.5)
                 if g.get("fondo"): r["fondo"] = Chord(g["fondo"], 3).midi; r["fondo_dur"] = g["fondo_dur"]
                 if r["item"] >= 0 and sc["items"][r["item"]].get("notes"):  # casilla con sus notas (intervalos)
                     r["keys"] = notes_midi(sc["items"][r["item"]]["notes"])
@@ -567,6 +573,11 @@ def build(spec, out_path, workdir, preview_times=None):
                     paso = 0.55; c = np.zeros(int((paso * len(g["sound"]) + 1.2) * SR), np.float32)
                     for i, m in enumerate(g["sound"]):
                         s_ = sonido.guitarra_distorsion([m], 1.0, vel=0.45); o_ = int(i * paso * SR); c[o_:o_ + len(s_)] += s_[:len(c) - o_]
+                elif g.get("melodia"):  # nota por nota, con el ritmo de la canción
+                    c = np.zeros(int((sum(d_ for _, d_ in g["melodia"]) + 1.5) * SR), np.float32); t_ = 0.0
+                    for m, d_ in g["melodia"]:
+                        s_ = chord_audio([m], max(0.35, d_ * 1.15), vel=0.5); o_ = int(t_ * SR)
+                        n_ = min(len(s_), len(c) - o_); c[o_:o_ + n_] += s_[:n_]; t_ += d_
                 else:
                     c = sonar(g["sound"], max(1.0, du + 0.3), sc.get("melodico"))
                 o = int(st * SR); n = min(len(c), len(aud) - o); aud[o:o + n] += c[:n]

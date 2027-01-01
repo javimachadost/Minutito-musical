@@ -49,7 +49,8 @@
     {
      "say": "La quinta justa tiene siete semitonos: de [Do] a [Sol].",
      "cap": "5ª justa = 7 semitonos",
-     "item": 0
+     "item": 0,
+     "mudo": true
     },
     {
      "item": 0,
@@ -58,8 +59,8 @@
      "cap": "Escuchala: separadas y juntas"
     },
     {
-     "say": "Suena abierta y firme, sin ninguna tensión.",
-     "cap": "Abierta, firme, sin tensión",
+     "say": "Suena abierta y firme, sin ninguna tensión: es el intervalo de los power chords del rock.",
+     "cap": "Abierta, firme: la de los power chords",
      "item": -1
     }
    ]
@@ -75,16 +76,40 @@
       "C4",
       "C4",
       "G4",
+      "G4",
+      "A4",
+      "A4",
       "G4"
-     ]
+     ],
+     "duraciones": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2
+     ],
+     "tempo": 120
     },
     {
      "top": "Sube",
      "bottom": "Star Wars",
      "notes": [
+      "G3",
+      "G3",
+      "G3",
       "C4",
       "G4"
-     ]
+     ],
+     "duraciones": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      2,
+      2
+     ],
+     "tempo": 100
     },
     {
      "top": "Baja",
@@ -92,41 +117,46 @@
      "notes": [
       "G4",
       "C4"
-     ]
+     ],
+     "duraciones": [
+      1,
+      2
+     ],
+     "tempo": 110
     }
    ],
    "segs": [
     {
      "say": "Subiendo, es el comienzo de Estrellita, ¿dónde estás?",
      "cap": "Subiendo: «Estrellita»",
-     "item": 0
+     "item": 0,
+     "mudo": true
     },
     {
      "item": 0,
      "play": true,
-     "dur": 2.4,
      "cap": "«Estre-lli-ta, ¿dón-de…»"
     },
     {
      "say": "Y el salto del tema de Star Wars.",
      "cap": "Subiendo: «Star Wars»",
-     "item": 1
+     "item": 1,
+     "mudo": true
     },
     {
      "item": 1,
      "play": true,
-     "dur": 1.8,
      "cap": "Star Wars"
     },
     {
      "say": "Bajando, es el «Picapiedras» de Los Picapiedras.",
      "cap": "Bajando: «Los Picapiedras»",
-     "item": 2
+     "item": 2,
+     "mudo": true
     },
     {
      "item": 2,
      "play": true,
-     "dur": 1.8,
      "cap": "«Pica… piedras»"
     }
    ]
@@ -134,22 +164,27 @@
   {
    "type": "grid",
    "melodico": "ambos",
+   "visual": [
+    "ninguno"
+   ],
    "items": [
     {
      "top": "1",
      "bottom": "?",
      "notes": [
-      "C4",
-      "G4"
-     ]
+      "D4",
+      "D5"
+     ],
+     "respuesta": "Octava"
     },
     {
      "top": "2",
      "bottom": "?",
      "notes": [
-      "D4",
-      "D5"
-     ]
+      "C4",
+      "F4"
+     ],
+     "respuesta": "4ª justa"
     },
     {
      "top": "3",
@@ -157,44 +192,44 @@
      "notes": [
       "F4",
       "C5"
-     ]
+     ],
+     "respuesta": "Quinta"
     }
    ],
    "segs": [
     {
-     "say": "Ahora vos: ¿cuál es cuál? Escuchá los tres.",
-     "cap": "¿Cuál es cuál?",
+     "say": "Ahora vos: ¿cuál de las tres es una quinta?",
+     "cap": "¿Cuál es la quinta?",
      "item": -1
     },
     {
      "item": 0,
      "play": true,
      "dur": 2.6,
-     "pausa": 1.6,
+     "pausa": 1.4,
      "cap": "1…"
     },
     {
      "item": 1,
      "play": true,
      "dur": 2.6,
-     "pausa": 1.6,
+     "pausa": 1.4,
      "cap": "2…"
     },
     {
      "item": 2,
      "play": true,
      "dur": 2.6,
-     "pausa": 1.6,
+     "pausa": 1.4,
      "cap": "3…"
     },
     {
-     "say": "La uno y la tres son quintas. La dos es una octava.",
-     "cap": "1 y 3: quinta · 2: octava",
-     "item": -1
+     "say": "La correcta era la tres: una quinta. ¿Acertaste?",
+     "cap": "¡La 3! ¿Acertaste?",
+     "item": -1,
+     "marcar": 2,
+     "pausa": 1.2
     }
-   ],
-   "visual": [
-    "ninguno"
    ]
   },
   {

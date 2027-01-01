@@ -49,7 +49,8 @@
     {
      "say": "La octava justa: la misma nota, doce semitonos más arriba.",
      "cap": "8ª justa = 12 semitonos",
-     "item": 0
+     "item": 0,
+     "mudo": true
     },
     {
      "item": 0,
@@ -73,8 +74,23 @@
      "bottom": "Over the Rainbow",
      "notes": [
       "C4",
+      "C5",
+      "B4",
+      "G4",
+      "A4",
+      "B4",
       "C5"
-     ]
+     ],
+     "duraciones": [
+      2,
+      2,
+      1,
+      0.5,
+      0.5,
+      1,
+      1.5
+     ],
+     "tempo": 110
     },
     {
      "top": "Baja",
@@ -89,18 +105,19 @@
     {
      "say": "Para recordarla, pensá en el comienzo de Over the Rainbow.",
      "cap": "Como «Over the Rainbow»",
-     "item": 0
+     "item": 0,
+     "mudo": true
     },
     {
      "item": 0,
      "play": true,
-     "dur": 1.8,
      "cap": "«Some… where»"
     },
     {
      "say": "Bajando suena igual de claro: es el mismo color, pero cayendo.",
      "cap": "Bajando: el mismo color, cayendo",
-     "item": 1
+     "item": 1,
+     "mudo": true
     },
     {
      "item": 1,
@@ -113,67 +130,72 @@
   {
    "type": "grid",
    "melodico": "ambos",
+   "visual": [
+    "ninguno"
+   ],
    "items": [
     {
      "top": "1",
      "bottom": "?",
      "notes": [
       "C4",
-      "C5"
-     ]
+      "B4"
+     ],
+     "respuesta": "7ª mayor"
     },
     {
      "top": "2",
      "bottom": "?",
      "notes": [
-      "C4",
-      "B4"
-     ]
+      "D4",
+      "D5"
+     ],
+     "respuesta": "Octava"
     },
     {
      "top": "3",
      "bottom": "?",
      "notes": [
       "E4",
-      "E5"
-     ]
+      "C#5"
+     ],
+     "respuesta": "6ª mayor"
     }
    ],
    "segs": [
     {
-     "say": "Ahora vos: ¿cuál es cuál? Escuchá los tres.",
-     "cap": "¿Cuál es cuál?",
+     "say": "Ahora vos: ¿cuál de las tres es una octava?",
+     "cap": "¿Cuál es la octava?",
      "item": -1
     },
     {
      "item": 0,
      "play": true,
      "dur": 2.6,
-     "pausa": 1.6,
+     "pausa": 1.4,
      "cap": "1…"
     },
     {
      "item": 1,
      "play": true,
      "dur": 2.6,
-     "pausa": 1.6,
+     "pausa": 1.4,
      "cap": "2…"
     },
     {
      "item": 2,
      "play": true,
      "dur": 2.6,
-     "pausa": 1.6,
+     "pausa": 1.4,
      "cap": "3…"
     },
     {
-     "say": "La uno y la tres son octavas. La dos no: le falta un semitono.",
-     "cap": "1 y 3: octava · 2: no (le falta ½ tono)",
-     "item": -1
+     "say": "La correcta era la dos: una octava. ¿Acertaste?",
+     "cap": "¡La 2! ¿Acertaste?",
+     "item": -1,
+     "marcar": 1,
+     "pausa": 1.2
     }
-   ],
-   "visual": [
-    "ninguno"
    ]
   },
   {
