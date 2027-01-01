@@ -1,0 +1,224 @@
+{
+ "id": "intervalos-3",
+ "serie": "intervalos",
+ "topic": "La tercera mayor",
+ "label": "Oído musical",
+ "ig_caption": "Entrená el oído: la tercera mayor 👂\n\n• 4 semitonos: de Do a Mi\n• Suena luminosa: es la que le da el color a los acordes mayores\n• Subiendo: «Oh When the Saints»\n• Bajando: la 5ª sinfonía de Beethoven\n\nGuardalo y probá el desafío del final.",
+ "hashtags": [
+  "oidomusical",
+  "intervalos",
+  "entrenamientoauditivo",
+  "teoriamusical",
+  "aprendemusica",
+  "musicos",
+  "piano"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [
+    "3ª M"
+   ],
+   "simbolos_texto": true,
+   "headline": "La tercera mayor",
+   "segs": [
+    {
+     "say": "¿Podés reconocer una tercera mayor solo de oído?",
+     "cap": "¿Reconocés una tercera mayor?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": "ambos",
+   "items": [
+    {
+     "top": "3ª mayor",
+     "bottom": "Do → Mi",
+     "notes": [
+      "C4",
+      "E4"
+     ]
+    }
+   ],
+   "segs": [
+    {
+     "say": "La tercera mayor tiene cuatro semitonos: de [Do] a [Mi].",
+     "cap": "3ª mayor = 4 semitonos",
+     "item": 0,
+     "mudo": true
+    },
+    {
+     "item": 0,
+     "play": true,
+     "dur": 2.6,
+     "cap": "Escuchala: separadas y juntas"
+    },
+    {
+     "say": "Suena luminosa y alegre: es la que le da el color a los acordes mayores.",
+     "cap": "Luminosa: el color de los acordes mayores",
+     "item": -1
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": "orden",
+   "items": [
+    {
+     "top": "Sube",
+     "bottom": "When the Saints",
+     "notes": [
+      "C4",
+      "E4",
+      "F4",
+      "G4"
+     ],
+     "duraciones": [
+      1,
+      1,
+      1,
+      3
+     ],
+     "tempo": 130,
+     "intervalo": [
+      "C4",
+      "E4"
+     ]
+    },
+    {
+     "top": "Baja",
+     "bottom": "Beethoven",
+     "notes": [
+      "G4",
+      "G4",
+      "G4",
+      "Eb4"
+     ],
+     "duraciones": [
+      0.5,
+      0.5,
+      0.5,
+      3
+     ],
+     "tempo": 110,
+     "intervalo": [
+      "G4",
+      "Eb4"
+     ]
+    }
+   ],
+   "segs": [
+    {
+     "say": "Subiendo, es el comienzo de Oh When the Saints.",
+     "cap": "Sube: «Oh When the Saints»",
+     "item": 0,
+     "mudo": true
+    },
+    {
+     "item": 0,
+     "play": true,
+     "cap": "«Oh when…»"
+    },
+    {
+     "say": "Y bajando, el famoso comienzo de la quinta sinfonía de Beethoven.",
+     "cap": "Baja: la 5ª de Beethoven",
+     "item": 1,
+     "mudo": true
+    },
+    {
+     "item": 1,
+     "play": true,
+     "cap": "Ta-ta-ta-tán"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": "ambos",
+   "visual": [
+    "ninguno"
+   ],
+   "lista": true,
+   "items": [
+    {
+     "top": "1",
+     "bottom": "?",
+     "notes": [
+      "C4",
+      "G4"
+     ],
+     "respuesta": "Quinta"
+    },
+    {
+     "top": "2",
+     "bottom": "?",
+     "notes": [
+      "F4",
+      "A4"
+     ],
+     "respuesta": "3ª mayor"
+    },
+    {
+     "top": "3",
+     "bottom": "?",
+     "notes": [
+      "D4",
+      "D5"
+     ],
+     "respuesta": "Octava"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Ahora vos: ¿cuál de las tres es una tercera mayor?",
+     "cap": "¿Cuál es la tercera mayor?",
+     "item": -1
+    },
+    {
+     "item": 0,
+     "play": true,
+     "dur": 2.6,
+     "pausa": 1.4,
+     "cap": "1…"
+    },
+    {
+     "item": 1,
+     "play": true,
+     "dur": 2.6,
+     "pausa": 1.4,
+     "cap": "2…"
+    },
+    {
+     "item": 2,
+     "play": true,
+     "dur": 2.6,
+     "pausa": 1.4,
+     "cap": "3…"
+    },
+    {
+     "say": "La correcta era la dos: una tercera mayor. ¿Acertaste?",
+     "cap": "¡La 2! ¿Acertaste?",
+     "item": -1,
+     "marcar": 1,
+     "pausa": 1.2
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "La tercera menor",
+   "segs": [
+    {
+     "say": "En otro minutito: la tercera menor. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: la tercera menor\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}

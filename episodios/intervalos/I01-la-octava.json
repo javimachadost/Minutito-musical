@@ -59,8 +59,8 @@
      "cap": "Escuchala: primero separadas, después juntas"
     },
     {
-     "say": "Suena tan parecida que casi se funde en una sola nota. Por eso las dos se llaman igual: [Do] y [Do].",
-     "cap": "Casi una sola nota: por eso se llaman igual",
+     "say": "Por ejemplo: cuando un hombre y una mujer cantan juntos la misma melodía, suelen cantarla a una octava de distancia.",
+     "cap": "Hombre y mujer cantan a una octava",
      "item": -1
     }
    ]
@@ -90,7 +90,11 @@
       1,
       1.5
      ],
-     "tempo": 110
+     "tempo": 110,
+     "intervalo": [
+      "C4",
+      "C5"
+     ]
     },
     {
      "top": "Baja",
@@ -196,7 +200,8 @@
      "marcar": 1,
      "pausa": 1.2
     }
-   ]
+   ],
+   "lista": true
   },
   {
    "type": "cta",

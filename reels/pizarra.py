@@ -683,22 +683,40 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
         items = sc["items"]; li = g.get("item", -1); n = len(items); cw = min(320, 960 / n); x0 = W / 2 - cw * n / 2
         ts = fit(max((it["top"] for it in items), key=len), TITLE, 96, cw - 10)
         bs = min(fit(it.get("bottom", "") or "x", HAND, 46 if cw > 120 else 36, cw - 16) for it in items)
-        for i, it in enumerate(items):
-            cx = x0 + cw * (i + 0.5); vis = ease((scene_t - 0.12 * i) / 0.4); on = i == li
-            col_on = CELESTE if it.get("azul") else AMARILLA  # "azul": lo que el relato destaca (la tonalidad, el becuadro…)
-            write(layer, it["top"], TITLE, ts, col_on if on else TIZA, cx, 330, vis)
-            arrow(d, (cx, 400), (cx, 470), GRIS, 4, 40 + i, vis)
-            abajo = it.get("respuesta") if g.get("marcar") is not None and it.get("respuesta") else it.get("bottom", "")
-            write(layer, abajo, HAND, bs, (VERDE if i == g.get("marcar") else TIZA) if abajo is not it.get("bottom", "") else (col_on if on else TIZA),
-                  cx, 520, ease((scene_t - 0.12 * i - 0.3) / 0.4))
-            if on: circle(d, cx, 420, min(cw * 0.48, 150), 150, col_on, 5, 70 + i, k)
-            if g.get("marcar") is not None:  # desafío resuelto: círculo en la correcta, cruz en las otras
-                if i == g["marcar"]:
-                    circle(d, cx, 420, min(cw * 0.42, 130), 130, VERDE, 7, 90 + i, ease(seg_t / 0.5))
-                else:
-                    pr = ease((seg_t - 0.15) / 0.45); r_ = min(cw * 0.3, 80)
-                    line(d, (cx - r_, 340), (cx + r_, 500), ROJA, 8, 95 + i, min(1, pr * 2))
-                    line(d, (cx + r_, 340), (cx - r_, 500), ROJA, 8, 97 + i, max(0, pr * 2 - 1))
+        if sc.get("lista"):  # desafío: las opciones una debajo de la otra, centradas en la pizarra
+            fila = 250; y0_ = 960 - fila * (n - 1) / 2
+            for i, it in enumerate(items):
+                y_ = y0_ + fila * i; vis = ease((scene_t - 0.12 * i) / 0.4); on = i == li
+                write(layer, it["top"], TITLE, 120, AMARILLA if on else TIZA, 330, y_, vis)
+                arrow(d, (410, y_ + 5), (520, y_ + 5), GRIS, 4, 40 + i, vis)
+                abajo = it.get("respuesta") if g.get("marcar") is not None and it.get("respuesta") else it.get("bottom", "")
+                col_ = VERDE if g.get("marcar") == i else (AMARILLA if on else TIZA)
+                write(layer, abajo, HAND, 64, col_, 540, y_ + 5, ease((scene_t - 0.12 * i - 0.3) / 0.4), anchor="l")
+                if on: circle(d, 330, y_ + 5, 90, 90, AMARILLA, 5, 70 + i, k)
+                if g.get("marcar") is not None:
+                    if i == g["marcar"]:
+                        circle(d, 330, y_ + 5, 95, 95, VERDE, 7, 90 + i, ease(seg_t / 0.5))
+                    else:
+                        pr = ease((seg_t - 0.15) / 0.45)
+                        line(d, (270, y_ - 60), (390, y_ + 70), ROJA, 8, 95 + i, min(1, pr * 2))
+                        line(d, (390, y_ - 60), (270, y_ + 70), ROJA, 8, 97 + i, max(0, pr * 2 - 1))
+        else:
+            for i, it in enumerate(items):
+                cx = x0 + cw * (i + 0.5); vis = ease((scene_t - 0.12 * i) / 0.4); on = i == li
+                col_on = CELESTE if it.get("azul") else AMARILLA  # "azul": lo que el relato destaca (la tonalidad, el becuadro…)
+                write(layer, it["top"], TITLE, ts, col_on if on else TIZA, cx, 330, vis)
+                arrow(d, (cx, 400), (cx, 470), GRIS, 4, 40 + i, vis)
+                abajo = it.get("respuesta") if g.get("marcar") is not None and it.get("respuesta") else it.get("bottom", "")
+                write(layer, abajo, HAND, bs, (VERDE if i == g.get("marcar") else TIZA) if abajo is not it.get("bottom", "") else (col_on if on else TIZA),
+                      cx, 520, ease((scene_t - 0.12 * i - 0.3) / 0.4))
+                if on: circle(d, cx, 420, min(cw * 0.48, 150), 150, col_on, 5, 70 + i, k)
+                if g.get("marcar") is not None:  # desafío resuelto: círculo en la correcta, cruz en las otras
+                    if i == g["marcar"]:
+                        circle(d, cx, 420, min(cw * 0.42, 130), 130, VERDE, 7, 90 + i, ease(seg_t / 0.5))
+                    else:
+                        pr = ease((seg_t - 0.15) / 0.45); r_ = min(cw * 0.3, 80)
+                        line(d, (cx - r_, 340), (cx + r_, 500), ROJA, 8, 95 + i, min(1, pr * 2))
+                        line(d, (cx + r_, 340), (cx - r_, 500), ROJA, 8, 97 + i, max(0, pr * 2 - 1))
         # base: pentagrama + teclado también aquí
         from .theory import Note
         notes = []
@@ -750,6 +768,7 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
                 arm = cur.get("armadura", sc.get("armadura", 0))
                 sig_nuevo = (abs(arm) - 1, k) if "armadura" in cur and arm else ((cur["sig"], 1) if "sig" in cur else None)
                 azules = {Note(*parse_note(it["note"])).midi + k_ for it in items if it.get("azul") and it.get("note")}
+                azules |= {m + k_ for m in g.get("azules", [])}  # la melodía de referencia, en celeste
                 barras = {Note(*parse_note(it["note"])).midi + k_ for it in items if it.get("barra") and it.get("note")}
                 staff(layer, d, box, list(vistas.values()),
                       {m: ease((scene_t - 0.6) / 0.5) for m in vistas} if completo else a_st, [], AMARILLA if completo else CELESTE, scene_t, melodico=bool(sc.get("melodico")),
@@ -762,7 +781,8 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
                 nombres = {}
                 for n in notes: nombres.setdefault(n.midi, n.es)  # la tecla se llama como en la casilla (Re♭, no Do♯)
                 keyboard(layer, d, sc["range"], box, a, g.get("diff", []), CELESTE, nombres, scene_t,
-                         azules={Note(*parse_note(it["note"])).midi for it in items if it.get("azul") and it.get("note")})
+                         azules={Note(*parse_note(it["note"])).midi for it in items if it.get("azul") and it.get("note")}
+                                | set(g.get("azules", [])))
                 if sc.get("teclado_completo"):
                     teclado_completo(layer, d, (70, box[3] + 98, 1010, box[3] + 142), a, sc["range"], scene_t)
             elif v in AFINACIONES:

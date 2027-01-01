@@ -3,7 +3,7 @@
  "serie": "intervalos",
  "topic": "La quinta",
  "label": "Oído musical",
- "ig_caption": "Entrená el oído: la quinta justa 👂\n\n• 7 semitonos: de Do a Sol\n• Suena abierta, firme, sin tensión\n• Subiendo: «Estrellita, ¿dónde estás?» y «Star Wars»\n• Bajando: «Los Picapiedras»\n\nGuardalo y probá el desafío del final.",
+ "ig_caption": "Entrená el oído: la quinta justa 👂\n\n• 7 semitonos: de Do a Sol\n• Suena abierta, firme, sin tensión\n• Subiendo: «Estrellita, ¿dónde estás?»\n• Bajando: «Los Picapiedras»\n\nGuardalo y probá el desafío del final.",
  "hashtags": [
   "oidomusical",
   "intervalos",
@@ -90,26 +90,11 @@
       1,
       2
      ],
-     "tempo": 120
-    },
-    {
-     "top": "Sube",
-     "bottom": "Star Wars",
-     "notes": [
-      "G3",
-      "G3",
-      "G3",
+     "tempo": 120,
+     "intervalo": [
       "C4",
       "G4"
-     ],
-     "duraciones": [
-      0.3333333333333333,
-      0.3333333333333333,
-      0.3333333333333333,
-      2,
-      2
-     ],
-     "tempo": 100
+     ]
     },
     {
      "top": "Baja",
@@ -122,7 +107,11 @@
       1,
       2
      ],
-     "tempo": 110
+     "tempo": 110,
+     "intervalo": [
+      "G4",
+      "C4"
+     ]
     }
    ],
    "segs": [
@@ -138,26 +127,15 @@
      "cap": "«Estre-lli-ta, ¿dón-de…»"
     },
     {
-     "say": "Y el salto del tema de Star Wars.",
-     "cap": "Subiendo: «Star Wars»",
-     "item": 1,
-     "mudo": true
-    },
-    {
-     "item": 1,
-     "play": true,
-     "cap": "Star Wars"
-    },
-    {
-     "say": "Bajando, es el «Picapiedras» de Los Picapiedras.",
+     "say": "Y bajando, es el comienzo del tema de Los Picapiedras.",
      "cap": "Bajando: «Los Picapiedras»",
-     "item": 2,
+     "item": 1,
      "mudo": true
     },
     {
-     "item": 2,
+     "item": 1,
      "play": true,
-     "cap": "«Pica… piedras»"
+     "cap": "Los Picapiedras"
     }
    ]
   },
@@ -230,7 +208,8 @@
      "marcar": 2,
      "pausa": 1.2
     }
-   ]
+   ],
+   "lista": true
   },
   {
    "type": "cta",

@@ -201,11 +201,7 @@ def compile_spec(spec):
                 r = dict(say=g.get("say"), cap=g.get("cap", ""), item=g.get("item", -1))
                 if g.get("play"): r["dur"] = g.get("dur", 1.5)
                 if g.get("marcar") is not None: r["marcar"] = g["marcar"]  # desafío: círculo en la correcta, cruces en las otras
-                it_ = sc["items"][r["item"]] if 0 <= r["item"] < len(sc["items"]) else {}
-                if g.get("play") and it_.get("duraciones"):  # el comienzo de una canción, con su ritmo (en tiempos)
-                    seg_ = 60 / it_.get("tempo", 100)
-                    r["melodia"] = [(m, d_ * seg_) for m, d_ in zip(notes_midi(it_["notes"]), it_["duraciones"])]
-                    r["dur"] = max(r["dur"], sum(d_ for _, d_ in r["melodia"]) + 0.5)
+
                 if g.get("fondo"): r["fondo"] = Chord(g["fondo"], 3).midi; r["fondo_dur"] = g["fondo_dur"]
                 if r["item"] >= 0 and sc["items"][r["item"]].get("notes"):  # casilla con sus notas (intervalos)
                     r["keys"] = notes_midi(sc["items"][r["item"]]["notes"])
@@ -237,7 +233,23 @@ def compile_spec(spec):
                         if g.get("play"):
                             r["sound"] = r["keys"]
                             if sc.get("timbre"): r["timbre"] = sc["timbre"]
-                if r["say"] is None: del r["say"]
+                it_ = sc["items"][r["item"]] if 0 <= r["item"] < len(sc["items"]) else {}
+                if g.get("play") and it_.get("duraciones"):
+                    # el comienzo de una canción: primero la melodía con su ritmo (notas en celeste) y después,
+                    # en amarillo, el intervalo que hay que recordar, dos veces
+                    seg_ = 60 / it_.get("tempo", 100)
+                    mel = [(m, d_ * seg_) for m, d_ in zip(notes_midi(it_["notes"]), it_["duraciones"])]
+                    r["melodia"] = mel; r["azules"] = sorted({m for m, _ in mel}); r["keys"] = r["azules"]
+                    r["dur"] = sum(d_ for _, d_ in mel) + 0.6
+                    segs.append(r)
+                    if it_.get("intervalo"):
+                        a_, b_ = notes_midi(it_["intervalo"])
+                        r = dict(cap=g.get("cap_intervalo", "El intervalo, dos veces"), item=r["item"], keys=sorted([a_, b_]),
+                                 sound=[a_, b_], melodia=[(a_, 0.6), (b_, 1.0), (a_, 0.6), (b_, 1.2)])
+                        r["dur"] = 3.6
+                    else:
+                        continue
+                if r.get("say") is None: r.pop("say", None)
                 segs.append(r)
             ks = [k for g in segs for k in g.get("keys", [])]
             out["range"] = kb_range(ks or [60])
