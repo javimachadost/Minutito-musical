@@ -722,7 +722,9 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
                 if completo: vistas = dict(sorted(vistas.items()))
                 else:  # en el orden de las casillas (sin la actual adelante)
                     orden_m = []
-                    for n in notes[k_pref or 0:]:
+                    # «orden»: las notas se escriben como suenan (un intervalo bajando, la nota alta primero)
+                    primero = notes[:k_pref] if sc.get("melodico") == "orden" and 0 <= li < len(items) else []
+                    for n in primero + notes[k_pref or 0:]:
                         if n.midi not in orden_m: orden_m.append(n.midi)
                     vistas = {m: vistas[m] for m in orden_m if m in vistas} | {m: v_ for m, v_ in vistas.items() if m not in orden_m}
                 # armadura que se arma de a una: solo la nota de la casilla actual, siempre en la misma vertical

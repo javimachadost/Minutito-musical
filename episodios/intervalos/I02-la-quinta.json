@@ -1,0 +1,212 @@
+{
+ "id": "intervalos-2",
+ "serie": "intervalos",
+ "topic": "La quinta",
+ "label": "Oído musical",
+ "ig_caption": "Entrená el oído: la quinta justa 👂\n\n• 7 semitonos: de Do a Sol\n• Suena abierta, firme, sin tensión\n• Subiendo: «Estrellita, ¿dónde estás?» y «Star Wars»\n• Bajando: «Los Picapiedras»\n\nGuardalo y probá el desafío del final.",
+ "hashtags": [
+  "oidomusical",
+  "intervalos",
+  "entrenamientoauditivo",
+  "teoriamusical",
+  "aprendemusica",
+  "musicos",
+  "piano"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [
+    "5ª"
+   ],
+   "headline": "La quinta",
+   "segs": [
+    {
+     "say": "¿Cómo suena una quinta justa, y cómo la reconocés?",
+     "cap": "¿Cómo reconocés una quinta?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ],
+   "simbolos_texto": true
+  },
+  {
+   "type": "grid",
+   "melodico": "ambos",
+   "items": [
+    {
+     "top": "5ª justa",
+     "bottom": "Do → Sol",
+     "notes": [
+      "C4",
+      "G4"
+     ]
+    }
+   ],
+   "segs": [
+    {
+     "say": "La quinta justa tiene siete semitonos: de [Do] a [Sol].",
+     "cap": "5ª justa = 7 semitonos",
+     "item": 0
+    },
+    {
+     "item": 0,
+     "play": true,
+     "dur": 2.6,
+     "cap": "Escuchala: separadas y juntas"
+    },
+    {
+     "say": "Suena abierta y firme, sin ninguna tensión.",
+     "cap": "Abierta, firme, sin tensión",
+     "item": -1
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": "orden",
+   "items": [
+    {
+     "top": "Sube",
+     "bottom": "Estrellita",
+     "notes": [
+      "C4",
+      "C4",
+      "G4",
+      "G4"
+     ]
+    },
+    {
+     "top": "Sube",
+     "bottom": "Star Wars",
+     "notes": [
+      "C4",
+      "G4"
+     ]
+    },
+    {
+     "top": "Baja",
+     "bottom": "Los Picapiedras",
+     "notes": [
+      "G4",
+      "C4"
+     ]
+    }
+   ],
+   "segs": [
+    {
+     "say": "Subiendo, es el comienzo de Estrellita, ¿dónde estás?",
+     "cap": "Subiendo: «Estrellita»",
+     "item": 0
+    },
+    {
+     "item": 0,
+     "play": true,
+     "dur": 2.4,
+     "cap": "«Estre-lli-ta, ¿dón-de…»"
+    },
+    {
+     "say": "Y el salto del tema de Star Wars.",
+     "cap": "Subiendo: «Star Wars»",
+     "item": 1
+    },
+    {
+     "item": 1,
+     "play": true,
+     "dur": 1.8,
+     "cap": "Star Wars"
+    },
+    {
+     "say": "Bajando, es el «Picapiedras» de Los Picapiedras.",
+     "cap": "Bajando: «Los Picapiedras»",
+     "item": 2
+    },
+    {
+     "item": 2,
+     "play": true,
+     "dur": 1.8,
+     "cap": "«Pica… piedras»"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": "ambos",
+   "items": [
+    {
+     "top": "1",
+     "bottom": "?",
+     "notes": [
+      "C4",
+      "G4"
+     ]
+    },
+    {
+     "top": "2",
+     "bottom": "?",
+     "notes": [
+      "D4",
+      "D5"
+     ]
+    },
+    {
+     "top": "3",
+     "bottom": "?",
+     "notes": [
+      "F4",
+      "C5"
+     ]
+    }
+   ],
+   "segs": [
+    {
+     "say": "Ahora vos: ¿cuál es cuál? Escuchá los tres.",
+     "cap": "¿Cuál es cuál?",
+     "item": -1
+    },
+    {
+     "item": 0,
+     "play": true,
+     "dur": 2.6,
+     "pausa": 1.6,
+     "cap": "1…"
+    },
+    {
+     "item": 1,
+     "play": true,
+     "dur": 2.6,
+     "pausa": 1.6,
+     "cap": "2…"
+    },
+    {
+     "item": 2,
+     "play": true,
+     "dur": 2.6,
+     "pausa": 1.6,
+     "cap": "3…"
+    },
+    {
+     "say": "La uno y la tres son quintas. La dos es una octava.",
+     "cap": "1 y 3: quinta · 2: octava",
+     "item": -1
+    }
+   ],
+   "visual": [
+    "ninguno"
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "La cuarta justa",
+   "segs": [
+    {
+     "say": "En otro minutito: la cuarta justa. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: la cuarta justa\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}

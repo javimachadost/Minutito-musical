@@ -94,7 +94,8 @@ def sonar(ms, dur, melodico=False, vel=0.32):
     ambos = melodico == "ambos"  # primero una tras otra y después juntas
     tramo = dur * 0.55 if ambos else dur
     paso = min(0.55, tramo / (len(ms) + 0.6))
-    for i, m in enumerate(sorted(ms)):
+    # en el orden escrito: así un intervalo bajando (Sol → Do) suena bajando
+    for i, m in enumerate(ms if melodico == "orden" else sorted(ms)):
         c = chord_audio([m], paso * 1.8, vel=vel * 1.6); o = int(i * paso * SR)
         n = min(len(c), len(out) - o); out[o:o + n] += c[:n]
     if ambos:

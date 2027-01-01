@@ -1,0 +1,259 @@
+{
+ "id": "intervalos-3",
+ "serie": "intervalos",
+ "topic": "Tercera mayor y tercera menor",
+ "label": "Oído musical",
+ "ig_caption": "Entrená el oído: tercera mayor y tercera menor 👂\n\n• 3ª mayor: 4 semitonos (Do–Mi), suena luminosa\n• 3ª menor: 3 semitonos (Do–Mi♭), suena más triste\n• 3ª mayor: «Oh When the Saints» subiendo, la 5ª de Beethoven bajando\n• 3ª menor: «Greensleeves» subiendo, «Hey Jude» bajando\n\nGuardalo y probá el desafío del final.",
+ "hashtags": [
+  "oidomusical",
+  "intervalos",
+  "entrenamientoauditivo",
+  "teoriamusical",
+  "aprendemusica",
+  "musicos",
+  "piano"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [
+    "3ª M",
+    "3ª m"
+   ],
+   "headline": "Mayor o menor",
+   "segs": [
+    {
+     "say": "¿Tercera mayor o tercera menor? ¿Las distinguís de oído?",
+     "cap": "¿3ª mayor o 3ª menor?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ],
+   "simbolos_texto": true
+  },
+  {
+   "type": "grid",
+   "melodico": "ambos",
+   "items": [
+    {
+     "top": "Mayor",
+     "bottom": "Do → Mi",
+     "notes": [
+      "C4",
+      "E4"
+     ]
+    },
+    {
+     "top": "Menor",
+     "bottom": "Do → Mi♭",
+     "notes": [
+      "C4",
+      "Eb4"
+     ]
+    }
+   ],
+   "segs": [
+    {
+     "say": "La tercera mayor tiene cuatro semitonos: de [Do] a [Mi].",
+     "cap": "3ª mayor = 4 semitonos",
+     "item": 0
+    },
+    {
+     "item": 0,
+     "play": true,
+     "dur": 2.6,
+     "cap": "Luminosa"
+    },
+    {
+     "say": "La tercera menor, uno menos: de [Do] a [Mi] bemol.",
+     "cap": "3ª menor = 3 semitonos",
+     "item": 1
+    },
+    {
+     "item": 1,
+     "play": true,
+     "dur": 2.6,
+     "cap": "Más triste"
+    },
+    {
+     "say": "La mayor suena luminosa; la menor, más triste.",
+     "cap": "Mayor: luminosa · Menor: triste",
+     "item": -1
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": "orden",
+   "items": [
+    {
+     "top": "Sube",
+     "bottom": "When the Saints",
+     "notes": [
+      "C4",
+      "E4"
+     ]
+    },
+    {
+     "top": "Baja",
+     "bottom": "Beethoven",
+     "notes": [
+      "G4",
+      "G4",
+      "G4",
+      "Eb4"
+     ]
+    }
+   ],
+   "segs": [
+    {
+     "say": "Tercera mayor subiendo: Oh When the Saints.",
+     "cap": "3ª mayor sube: «When the Saints»",
+     "item": 0
+    },
+    {
+     "item": 0,
+     "play": true,
+     "dur": 1.8,
+     "cap": "«Oh when…»"
+    },
+    {
+     "say": "Bajando: la quinta sinfonía de Beethoven.",
+     "cap": "3ª mayor baja: la 5ª de Beethoven",
+     "item": 1
+    },
+    {
+     "item": 1,
+     "play": true,
+     "dur": 2.4,
+     "cap": "Ta-ta-ta-tán"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": "orden",
+   "items": [
+    {
+     "top": "Sube",
+     "bottom": "Greensleeves",
+     "notes": [
+      "C4",
+      "Eb4"
+     ]
+    },
+    {
+     "top": "Baja",
+     "bottom": "Hey Jude",
+     "notes": [
+      "Eb4",
+      "C4"
+     ]
+    }
+   ],
+   "segs": [
+    {
+     "say": "Tercera menor subiendo: el comienzo de Greensleeves.",
+     "cap": "3ª menor sube: «Greensleeves»",
+     "item": 0
+    },
+    {
+     "item": 0,
+     "play": true,
+     "dur": 1.8,
+     "cap": "Greensleeves"
+    },
+    {
+     "say": "Y bajando, el comienzo de Hey Jude.",
+     "cap": "3ª menor baja: «Hey Jude»",
+     "item": 1
+    },
+    {
+     "item": 1,
+     "play": true,
+     "dur": 1.8,
+     "cap": "«Hey… Jude»"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": "ambos",
+   "items": [
+    {
+     "top": "1",
+     "bottom": "?",
+     "notes": [
+      "D4",
+      "F#4"
+     ]
+    },
+    {
+     "top": "2",
+     "bottom": "?",
+     "notes": [
+      "A4",
+      "C5"
+     ]
+    },
+    {
+     "top": "3",
+     "bottom": "?",
+     "notes": [
+      "F4",
+      "Ab4"
+     ]
+    }
+   ],
+   "segs": [
+    {
+     "say": "Ahora vos: ¿cuál es cuál? Escuchá los tres.",
+     "cap": "¿Cuál es cuál?",
+     "item": -1
+    },
+    {
+     "item": 0,
+     "play": true,
+     "dur": 2.6,
+     "pausa": 1.6,
+     "cap": "1…"
+    },
+    {
+     "item": 1,
+     "play": true,
+     "dur": 2.6,
+     "pausa": 1.6,
+     "cap": "2…"
+    },
+    {
+     "item": 2,
+     "play": true,
+     "dur": 2.6,
+     "pausa": 1.6,
+     "cap": "3…"
+    },
+    {
+     "say": "La uno es mayor; la dos y la tres son menores.",
+     "cap": "1: mayor · 2 y 3: menores",
+     "item": -1
+    }
+   ],
+   "visual": [
+    "ninguno"
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "Las segundas",
+   "segs": [
+    {
+     "say": "En otro minutito: la segunda mayor y la segunda menor. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: las segundas\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}

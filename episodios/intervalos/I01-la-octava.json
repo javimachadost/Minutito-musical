@@ -1,0 +1,191 @@
+{
+ "id": "intervalos-1",
+ "serie": "intervalos",
+ "topic": "La octava",
+ "label": "Oído musical",
+ "ig_caption": "Entrená el oído: la octava justa 👂\n\n• La misma nota, 12 semitonos más arriba\n• Suena tan parecida que casi se funde en una sola\n• Para recordarla: el comienzo de «Over the Rainbow»\n\nGuardalo y probá el desafío del final.",
+ "hashtags": [
+  "oidomusical",
+  "intervalos",
+  "entrenamientoauditivo",
+  "teoriamusical",
+  "aprendemusica",
+  "musicos",
+  "piano"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [
+    "8ª"
+   ],
+   "headline": "La octava",
+   "segs": [
+    {
+     "say": "¿Podés reconocer una octava solo de oído?",
+     "cap": "¿Reconocés una octava de oído?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ],
+   "simbolos_texto": true
+  },
+  {
+   "type": "grid",
+   "melodico": "ambos",
+   "items": [
+    {
+     "top": "8ª justa",
+     "bottom": "Do → Do",
+     "notes": [
+      "C4",
+      "C5"
+     ]
+    }
+   ],
+   "segs": [
+    {
+     "say": "La octava justa: la misma nota, doce semitonos más arriba.",
+     "cap": "8ª justa = 12 semitonos",
+     "item": 0
+    },
+    {
+     "item": 0,
+     "play": true,
+     "dur": 2.6,
+     "cap": "Escuchala: primero separadas, después juntas"
+    },
+    {
+     "say": "Suena tan parecida que casi se funde en una sola nota. Por eso las dos se llaman igual: [Do] y [Do].",
+     "cap": "Casi una sola nota: por eso se llaman igual",
+     "item": -1
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": "orden",
+   "items": [
+    {
+     "top": "Sube",
+     "bottom": "Over the Rainbow",
+     "notes": [
+      "C4",
+      "C5"
+     ]
+    },
+    {
+     "top": "Baja",
+     "bottom": "Do → Do",
+     "notes": [
+      "C5",
+      "C4"
+     ]
+    }
+   ],
+   "segs": [
+    {
+     "say": "Para recordarla, pensá en el comienzo de Over the Rainbow.",
+     "cap": "Como «Over the Rainbow»",
+     "item": 0
+    },
+    {
+     "item": 0,
+     "play": true,
+     "dur": 1.8,
+     "cap": "«Some… where»"
+    },
+    {
+     "say": "Bajando suena igual de claro: es el mismo color, pero cayendo.",
+     "cap": "Bajando: el mismo color, cayendo",
+     "item": 1
+    },
+    {
+     "item": 1,
+     "play": true,
+     "dur": 1.8,
+     "cap": "Do → Do, bajando"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": "ambos",
+   "items": [
+    {
+     "top": "1",
+     "bottom": "?",
+     "notes": [
+      "C4",
+      "C5"
+     ]
+    },
+    {
+     "top": "2",
+     "bottom": "?",
+     "notes": [
+      "C4",
+      "B4"
+     ]
+    },
+    {
+     "top": "3",
+     "bottom": "?",
+     "notes": [
+      "E4",
+      "E5"
+     ]
+    }
+   ],
+   "segs": [
+    {
+     "say": "Ahora vos: ¿cuál es cuál? Escuchá los tres.",
+     "cap": "¿Cuál es cuál?",
+     "item": -1
+    },
+    {
+     "item": 0,
+     "play": true,
+     "dur": 2.6,
+     "pausa": 1.6,
+     "cap": "1…"
+    },
+    {
+     "item": 1,
+     "play": true,
+     "dur": 2.6,
+     "pausa": 1.6,
+     "cap": "2…"
+    },
+    {
+     "item": 2,
+     "play": true,
+     "dur": 2.6,
+     "pausa": 1.6,
+     "cap": "3…"
+    },
+    {
+     "say": "La uno y la tres son octavas. La dos no: le falta un semitono.",
+     "cap": "1 y 3: octava · 2: no (le falta ½ tono)",
+     "item": -1
+    }
+   ],
+   "visual": [
+    "ninguno"
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "La quinta justa",
+   "segs": [
+    {
+     "say": "En otro minutito: la quinta justa. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: la quinta justa\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}
