@@ -346,6 +346,14 @@
       "serie": "lectura",
       "permalink": "https://www.instagram.com/reel/DhmyM-mh6Ed/",
       "media_id": "17877358419660441"
+    },
+    {
+      "id": "la-escala-menor",
+      "tema": "La escala menor relativa",
+      "fecha": "2027-01-01",
+      "estado": "pendiente",
+      "duracion_s": 63.1,
+      "serie": "principal"
     }
   ]
 }
