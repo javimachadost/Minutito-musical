@@ -361,9 +361,11 @@
       "id": "lectura-3",
       "tema": "Lectura 3",
       "fecha": "2027-01-01",
-      "estado": "pendiente",
+      "estado": "publicado",
       "duracion_s": 51.1,
-      "serie": "lectura"
+      "serie": "lectura",
+      "permalink": "https://www.instagram.com/reel/DhqKglVvrfp/",
+      "media_id": "18159976528561663"
     }
   ]
 }
