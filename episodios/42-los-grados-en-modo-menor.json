@@ -1,0 +1,288 @@
+{
+ "id": "los-grados-en-modo-menor",
+ "topic": "Los grados en modo menor",
+ "label": "Armonía",
+ "ig_caption": "Los grados en modo menor 🎹\n\n• En menor, los grados se cuentan desde la tónica menor (en La menor, desde La)\n• Comparada con la escala mayor, la escala menor tiene ♭3, ♭6 y ♭7\n• Por eso sus acordes son ♭IIImaj7, ♭VImaj7 y ♭VII7: el bemol dice que están medio tono abajo\n• El sufijo dice el tipo de acorde: Im7, IIm7(♭5), IVm7, Vm7\n• Se usa mucho escribir en minúscula los acordes menores: i · iv · v\n\nGuardalo y escribí los grados de tu escala menor favorita.",
+ "hashtags": [
+  "teoriamusical",
+  "armonia",
+  "grados",
+  "escalamenor",
+  "cifrado",
+  "aprendemusica",
+  "musicos",
+  "piano"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [
+    "♭III · ♭VI · ♭VII"
+   ],
+   "simbolos_texto": true,
+   "headline": "Grados en menor",
+   "segs": [
+    {
+     "say": "¿Por qué en menor algunos grados llevan bemoles?",
+     "cap": "¿Por qué llevan bemoles?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "La",
+     "bottom": "1",
+     "note": "A3"
+    },
+    {
+     "top": "Si",
+     "bottom": "2",
+     "note": "B3"
+    },
+    {
+     "top": "Do",
+     "bottom": "♭3",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "4",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "5",
+     "note": "E4"
+    },
+    {
+     "top": "Fa",
+     "bottom": "♭6",
+     "note": "F4"
+    },
+    {
+     "top": "Sol",
+     "bottom": "♭7",
+     "note": "G4"
+    },
+    {
+     "top": "La",
+     "bottom": "1",
+     "note": "A4"
+    }
+   ],
+   "segs": [
+    {
+     "say": "En menor, los grados se cuentan desde la tónica: en [La] menor, desde [La].",
+     "cap": "Se cuenta desde La",
+     "item": 0
+    },
+    {
+     "say": "Comparada con la escala mayor, la escala menor tiene la tercera, la sexta y la séptima medio tono más abajo.",
+     "cap": "La menor",
+     "items": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "say": "Por eso esos tres grados llevan bemol.",
+     "cap": "♭3 · ♭6 · ♭7",
+     "items": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "♭3 · ♭6 · ♭7"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "items": [
+    {
+     "top": "Im7",
+     "bottom": "Am7",
+     "chord": "Am7"
+    },
+    {
+     "top": "IIm7(♭5)",
+     "bottom": "Bm7(♭5)",
+     "chord": "Bm7(b5)"
+    },
+    {
+     "top": "♭IIImaj7",
+     "bottom": "Cmaj7",
+     "chord": "Cmaj7"
+    },
+    {
+     "top": "IVm7",
+     "bottom": "Dm7",
+     "chord": "Dm7"
+    },
+    {
+     "top": "Vm7",
+     "bottom": "Em7",
+     "chord": "Em7"
+    },
+    {
+     "top": "♭VImaj7",
+     "bottom": "Fmaj7",
+     "chord": "Fmaj7"
+    },
+    {
+     "top": "♭VII7",
+     "bottom": "G7",
+     "chord": "G7"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Lo mismo pasa con los acordes: los que se construyen sobre esos grados llevan bemol.",
+     "cap": "♭III · ♭VI · ♭VII",
+     "items": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "say": "El sufijo dice el tipo de acorde: el primero, el cuarto y el quinto son menores con séptima.",
+     "cap": "Im7 · IVm7 · Vm7",
+     "items": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "say": "El segundo es semidisminuido, y el séptimo bemol, un dominante.",
+     "cap": "IIm7(♭5) · ♭VII7",
+     "items": [
+      1,
+      6
+     ]
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "dur": 1.0,
+     "cap": "Los acordes de La menor"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "items": [
+    {
+     "top": "i",
+     "bottom": "Am",
+     "chord": "Am"
+    },
+    {
+     "top": "iv",
+     "bottom": "Dm",
+     "chord": "Dm"
+    },
+    {
+     "top": "v",
+     "bottom": "Em",
+     "chord": "Em"
+    }
+   ],
+   "segs": [
+    {
+     "say": "También es muy común escribir en minúscula los acordes menores.",
+     "cap": "Minúscula = acorde menor",
+     "item": 0
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2
+     ],
+     "dur": 1.0,
+     "cap": "Minúscula = acorde menor"
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "♭III · ♭VI · ♭VII",
+     "text": "medio tono abajo",
+     "texto": true
+    },
+    {
+     "symbol": "Sufijo",
+     "text": "tipo de acorde",
+     "texto": true
+    },
+    {
+     "symbol": "i · iv · v",
+     "text": "minúscula = menor",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen: el bemol dice que el grado está medio tono más abajo que en la escala mayor.",
+     "cap": "♭III · ♭VI · ♭VII",
+     "rows": [
+      0
+     ]
+    },
+    {
+     "say": "El sufijo dice el tipo de acorde, y la minúscula, que es menor.",
+     "cap": "Sufijo · minúscula",
+     "rows": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "La menor armónica",
+   "segs": [
+    {
+     "say": "En otro minutito: la escala menor armónica. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: la menor armónica\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}

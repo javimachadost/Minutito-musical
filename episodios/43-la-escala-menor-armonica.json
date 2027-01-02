@@ -1,0 +1,334 @@
+{
+ "id": "la-escala-menor-armonica",
+ "topic": "La escala menor armónica",
+ "label": "Escalas",
+ "ig_caption": "La escala menor armónica 🎹\n\n• Es la escala menor natural con el 7.º grado medio tono más arriba\n• En La: Sol → Sol♯, la sensible, que queda a medio tono de la tónica\n• Así el V grado pasa de Vm7 a V7: en La menor, de Em7 a E7, que resuelve con fuerza en Am\n• Entre el 6.º y el 7.º grado queda un salto de tono y medio, su sonido característico\n\nGuardalo y tocala desde La.",
+ "hashtags": [
+  "teoriamusical",
+  "escalas",
+  "escalamenor",
+  "menorarmonica",
+  "armonia",
+  "aprendemusica",
+  "musicos",
+  "piano"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [
+    "La menor armónica"
+   ],
+   "simbolos_texto": true,
+   "headline": "La menor armónica",
+   "segs": [
+    {
+     "say": "¿Qué cambia si subís una sola nota de la escala menor?",
+     "cap": "¿Una sola nota?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "La",
+     "bottom": "",
+     "note": "A3"
+    },
+    {
+     "top": "Si",
+     "bottom": "",
+     "note": "B3"
+    },
+    {
+     "top": "Do",
+     "bottom": "",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "",
+     "note": "E4"
+    },
+    {
+     "top": "Fa",
+     "bottom": "",
+     "note": "F4"
+    },
+    {
+     "top": "Sol",
+     "bottom": "",
+     "note": "G4"
+    },
+    {
+     "top": "La",
+     "bottom": "",
+     "note": "A4"
+    }
+   ],
+   "segs": [
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "La menor natural"
+    },
+    {
+     "say": "Su séptimo grado es [Sol], a un tono entero de la tónica.",
+     "cap": "La menor natural",
+     "item": 6
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "La",
+     "bottom": "",
+     "note": "A3"
+    },
+    {
+     "top": "Si",
+     "bottom": "",
+     "note": "B3"
+    },
+    {
+     "top": "Do",
+     "bottom": "",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "",
+     "note": "E4"
+    },
+    {
+     "top": "Fa",
+     "bottom": "",
+     "note": "F4"
+    },
+    {
+     "top": "Sol♯",
+     "bottom": "",
+     "note": "G#4",
+     "azul": true
+    },
+    {
+     "top": "La",
+     "bottom": "",
+     "note": "A4"
+    }
+   ],
+   "segs": [
+    {
+     "say": "La menor armónica sube ese séptimo grado medio tono: [Sol] sostenido.",
+     "cap": "7.º grado: Sol → Sol♯",
+     "item": 6
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "La menor armónica"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "items": [
+    {
+     "top": "Sol♯",
+     "bottom": "",
+     "note": "G#4"
+    },
+    {
+     "top": "La",
+     "bottom": "",
+     "note": "A4"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Ahora [Sol] sostenido queda a medio tono de [La]: es la sensible, que pide resolver.",
+     "cap": "Sol♯ → La: la sensible",
+     "item": 0
+    },
+    {
+     "play_items": [
+      0,
+      1
+     ],
+     "dur": 0.8,
+     "cap": "Sol♯ → La: la sensible"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "items": [
+    {
+     "top": "Vm7",
+     "bottom": "Em7",
+     "chord": "Em7"
+    },
+    {
+     "top": "V7",
+     "bottom": "E7",
+     "chord": "E7"
+    },
+    {
+     "top": "Im",
+     "bottom": "Am",
+     "chord": "Am"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Y el acorde del quinto grado cambia: de menor séptima pasa a dominante. En [La] menor, de {Em7} a {E7}.",
+     "cap": "V grado: Em7 → E7",
+     "items": [
+      0,
+      1
+     ]
+    },
+    {
+     "play_items": [
+      0,
+      1
+     ],
+     "dur": 1.1,
+     "cap": "V grado: Em7 → E7"
+    },
+    {
+     "play_items": [
+      1,
+      2
+     ],
+     "dur": 1.1,
+     "cap": "E7 → Am"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "items": [
+    {
+     "top": "Fa",
+     "bottom": "",
+     "note": "F4"
+    },
+    {
+     "top": "Sol♯",
+     "bottom": "",
+     "note": "G#4"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Entre el sexto y el séptimo grado queda un salto de tono y medio: ese es su sonido tan característico.",
+     "cap": "Fa → Sol♯: tono y medio",
+     "items": [
+      0,
+      1
+     ]
+    },
+    {
+     "play_items": [
+      0,
+      1
+     ],
+     "dur": 0.8,
+     "cap": "Fa → Sol♯: tono y medio"
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "7.º grado",
+     "text": "sube ½ tono",
+     "texto": true
+    },
+    {
+     "symbol": "V grado",
+     "text": "V7",
+     "texto": true
+    },
+    {
+     "symbol": "6.º → 7.º",
+     "text": "tono y medio",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen: el séptimo grado sube medio tono, y el acorde del quinto grado pasa a ser dominante.",
+     "cap": "7.º sube ½ · V = V7",
+     "rows": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "Y entre el sexto y el séptimo queda un salto de tono y medio.",
+     "cap": "6.º → 7.º: tono y medio",
+     "rows": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "Las funciones",
+   "segs": [
+    {
+     "say": "En otro minutito: las funciones en mayor y en menor. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: las funciones\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}

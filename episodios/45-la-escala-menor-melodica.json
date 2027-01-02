@@ -1,0 +1,400 @@
+{
+ "id": "la-escala-menor-melodica",
+ "topic": "La escala menor melódica",
+ "label": "Escalas",
+ "ig_caption": "La escala menor melódica 🎹\n\n• La menor armónica tiene un salto de tono y medio entre el 6.º y el 7.º grado (Fa → Sol♯)\n• La menor melódica sube también el 6.º grado: Fa → Fa♯, y el salto desaparece\n• Suena como La mayor, pero con la 3.ª menor (Do)\n• Receta: T · St · T · T · T · T · St\n• En la clásica, bajando se toca como la escala menor natural; en el jazz y la música popular, igual en los dos sentidos\n\nGuardalo y tocala desde La.",
+ "hashtags": [
+  "teoriamusical",
+  "escalas",
+  "escalamenor",
+  "menormelodica",
+  "jazz",
+  "aprendemusica",
+  "musicos",
+  "piano"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [
+    "La menor melódica"
+   ],
+   "simbolos_texto": true,
+   "headline": "La menor melódica",
+   "segs": [
+    {
+     "say": "¿Una escala menor que suena casi mayor?",
+     "cap": "¿Casi mayor?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "La",
+     "bottom": "",
+     "note": "A3"
+    },
+    {
+     "top": "Si",
+     "bottom": "",
+     "note": "B3"
+    },
+    {
+     "top": "Do",
+     "bottom": "",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "",
+     "note": "E4"
+    },
+    {
+     "top": "Fa",
+     "bottom": "",
+     "note": "F4"
+    },
+    {
+     "top": "Sol♯",
+     "bottom": "",
+     "note": "G#4",
+     "azul": true
+    },
+    {
+     "top": "La",
+     "bottom": "",
+     "note": "A4"
+    }
+   ],
+   "segs": [
+    {
+     "say": "En la escala menor armónica, de [Fa] a [Sol] sostenido hay un salto de tono y medio.",
+     "cap": "Menor armónica: Fa → Sol♯",
+     "items": [
+      5,
+      6
+     ]
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "Menor armónica: Fa → Sol♯"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "La",
+     "bottom": "",
+     "note": "A3"
+    },
+    {
+     "top": "Si",
+     "bottom": "",
+     "note": "B3"
+    },
+    {
+     "top": "Do",
+     "bottom": "",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "",
+     "note": "E4"
+    },
+    {
+     "top": "Fa♯",
+     "bottom": "",
+     "note": "F#4",
+     "azul": true
+    },
+    {
+     "top": "Sol♯",
+     "bottom": "",
+     "note": "G#4",
+     "azul": true
+    },
+    {
+     "top": "La",
+     "bottom": "",
+     "note": "A4"
+    }
+   ],
+   "segs": [
+    {
+     "say": "La menor melódica sube también el sexto grado: [Fa] sostenido.",
+     "cap": "6.º grado: Fa → Fa♯",
+     "item": 5
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "dur": 0.5,
+     "cap": "La menor melódica"
+    },
+    {
+     "say": "El salto desaparece, y la escala sube sin saltos: más suave.",
+     "cap": "Sin saltos: más suave",
+     "item": -1
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "La",
+     "bottom": "",
+     "note": "A3"
+    },
+    {
+     "top": "Si",
+     "bottom": "",
+     "note": "B3"
+    },
+    {
+     "top": "Do",
+     "bottom": "",
+     "note": "C4",
+     "azul": true
+    },
+    {
+     "top": "Re",
+     "bottom": "",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "",
+     "note": "E4"
+    },
+    {
+     "top": "Fa♯",
+     "bottom": "",
+     "note": "F#4"
+    },
+    {
+     "top": "Sol♯",
+     "bottom": "",
+     "note": "G#4"
+    },
+    {
+     "top": "La",
+     "bottom": "",
+     "note": "A4"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Suena como [La] mayor, pero con la tercera menor: [Do].",
+     "cap": "Como La mayor, con 3.ª menor",
+     "item": 2
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "items": [
+    {
+     "top": "T",
+     "bottom": ""
+    },
+    {
+     "top": "St",
+     "bottom": ""
+    },
+    {
+     "top": "T",
+     "bottom": ""
+    },
+    {
+     "top": "T",
+     "bottom": ""
+    },
+    {
+     "top": "T",
+     "bottom": ""
+    },
+    {
+     "top": "T",
+     "bottom": ""
+    },
+    {
+     "top": "St",
+     "bottom": ""
+    }
+   ],
+   "segs": [
+    {
+     "say": "Su receta es: @tono, @semitono, @tono, @tono, @tono, @tono, @semitono.",
+     "cap": "T · St · T · T · T · T · St",
+     "pausa": 1.0,
+     "items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "melodico": true,
+   "pentagrama_completo": true,
+   "teclado_completo": true,
+   "items": [
+    {
+     "top": "La",
+     "bottom": "",
+     "note": "A3"
+    },
+    {
+     "top": "Si",
+     "bottom": "",
+     "note": "B3"
+    },
+    {
+     "top": "Do",
+     "bottom": "",
+     "note": "C4"
+    },
+    {
+     "top": "Re",
+     "bottom": "",
+     "note": "D4"
+    },
+    {
+     "top": "Mi",
+     "bottom": "",
+     "note": "E4"
+    },
+    {
+     "top": "Fa♯",
+     "bottom": "",
+     "note": "F#4",
+     "azul": true
+    },
+    {
+     "top": "Sol♯",
+     "bottom": "",
+     "note": "G#4",
+     "azul": true
+    },
+    {
+     "top": "La",
+     "bottom": "",
+     "note": "A4"
+    }
+   ],
+   "segs": [
+    {
+     "say": "En la música clásica, bajando se toca como la escala menor natural.",
+     "cap": "Clásica: baja como la natural",
+     "item": -1
+    },
+    {
+     "say": "En el jazz y la música popular se utiliza igual en los dos sentidos.",
+     "cap": "Jazz: igual en los dos sentidos",
+     "item": -1
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "6.º y 7.º",
+     "text": "suben ½ tono",
+     "texto": true
+    },
+    {
+     "symbol": "Suena",
+     "text": "mayor con 3.ª menor",
+     "texto": true
+    },
+    {
+     "symbol": "Receta",
+     "text": "T·St·T·T·T·T·St",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen: el sexto y el séptimo grado suben medio tono.",
+     "cap": "Suben el 6.º y el 7.º",
+     "rows": [
+      0
+     ]
+    },
+    {
+     "say": "Suena como una escala mayor con la tercera menor, y su receta es tono, semitono, tono, tono, tono, tono, semitono.",
+     "cap": "Mayor con 3.ª menor",
+     "rows": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "Cuatríadas",
+   "segs": [
+    {
+     "say": "En otro minutito: las cuatríadas de la escala menor melódica. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: las cuatríadas\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}

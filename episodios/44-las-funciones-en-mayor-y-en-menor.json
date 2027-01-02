@@ -1,0 +1,285 @@
+{
+ "id": "las-funciones-en-mayor-y-en-menor",
+ "topic": "Las funciones en mayor y en menor",
+ "label": "Armonía",
+ "ig_caption": "Las funciones en mayor y en menor 🎹\n\n• Tónica (I): reposo · Subdominante (IV): movimiento · Dominante (V7): tensión\n• En Do mayor: Imaj7 · IVmaj7 · V7 · Imaj7\n• En menor natural, el V es Vm7 y le falta tensión\n• Con la escala menor armónica el V pasa a V7 (en La menor, Em7 → E7, con Sol♯)\n• Ahora sí: Im7 · IVm7 · V7 · Im7\n\nGuardalo y probalo en tu tonalidad favorita.",
+ "hashtags": [
+  "teoriamusical",
+  "armonia",
+  "funciones",
+  "tonica",
+  "dominante",
+  "aprendemusica",
+  "musicos",
+  "piano"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "symbols": [
+    "I · IV · V7"
+   ],
+   "simbolos_texto": true,
+   "headline": "Las funciones",
+   "segs": [
+    {
+     "say": "¿Por qué algunos acordes suenan a reposo y otros a tensión?",
+     "cap": "¿Reposo o tensión?"
+    },
+    {
+     "say": "¡Te lo explico en un minutito!",
+     "cap": "¡Te lo explico en un minutito!"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "items": [
+    {
+     "top": "I",
+     "bottom": "tónica",
+     "chord": "Cmaj7"
+    },
+    {
+     "top": "IV",
+     "bottom": "subdominante",
+     "chord": "Fmaj7"
+    },
+    {
+     "top": "V7",
+     "bottom": "dominante",
+     "chord": "G7"
+    }
+   ],
+   "segs": [
+    {
+     "say": "El primer grado es la tónica: el reposo, la casa.",
+     "cap": "I · tónica: reposo",
+     "item": 0
+    },
+    {
+     "say": "El cuarto grado es la subdominante, que da movimiento, y el quinto, la dominante, que crea tensión.",
+     "cap": "IV · subdominante · V7 · dominante",
+     "items": [
+      1,
+      2
+     ]
+    },
+    {
+     "play_items": [
+      1,
+      2
+     ],
+     "dur": 1.1,
+     "cap": "IV · subdominante · V7 · dominante"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "items": [
+    {
+     "top": "Imaj7",
+     "bottom": "",
+     "chord": "Cmaj7"
+    },
+    {
+     "top": "IVmaj7",
+     "bottom": "",
+     "chord": "Fmaj7"
+    },
+    {
+     "top": "V7",
+     "bottom": "",
+     "chord": "G7"
+    },
+    {
+     "top": "Imaj7",
+     "bottom": "",
+     "chord": "Cmaj7"
+    }
+   ],
+   "segs": [
+    {
+     "say": "En [Do] mayor: reposo, movimiento, tensión, y de vuelta a casa.",
+     "cap": "Reposo · movimiento · tensión · casa",
+     "item": -1
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "dur": 1.1,
+     "cap": "I · IV · V7 · I"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "items": [
+    {
+     "top": "Im7",
+     "bottom": "",
+     "chord": "Am7"
+    },
+    {
+     "top": "IVm7",
+     "bottom": "",
+     "chord": "Dm7"
+    },
+    {
+     "top": "Vm7",
+     "bottom": "",
+     "chord": "Em7"
+    },
+    {
+     "top": "Im7",
+     "bottom": "",
+     "chord": "Am7"
+    }
+   ],
+   "segs": [
+    {
+     "say": "En [La] menor natural, los mismos grados son menores con séptima.",
+     "cap": "En menor: Im7 · IVm7 · Vm7",
+     "item": -1
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "dur": 1.1,
+     "cap": "Im7 · IVm7 · Vm7 · Im7"
+    },
+    {
+     "say": "Pero al quinto grado le falta tensión.",
+     "cap": "Vm7: le falta tensión",
+     "item": 2
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "items": [
+    {
+     "top": "Vm7",
+     "bottom": "Em7",
+     "chord": "Em7"
+    },
+    {
+     "top": "V7",
+     "bottom": "E7",
+     "chord": "E7"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Como en la escala menor armónica, subimos el [Sol] a [Sol] sostenido, y {Em7} pasa a {E7}.",
+     "cap": "Sol → Sol♯: Em7 → E7",
+     "items": [
+      0,
+      1
+     ]
+    },
+    {
+     "play_items": [
+      0,
+      1
+     ],
+     "dur": 1.1,
+     "cap": "Em7 → E7"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "items": [
+    {
+     "top": "Im7",
+     "bottom": "",
+     "chord": "Am7"
+    },
+    {
+     "top": "IVm7",
+     "bottom": "",
+     "chord": "Dm7"
+    },
+    {
+     "top": "V7",
+     "bottom": "",
+     "chord": "E7"
+    },
+    {
+     "top": "Im7",
+     "bottom": "",
+     "chord": "Am7"
+    }
+   ],
+   "segs": [
+    {
+     "say": "Ahora sí: el dominante resuelve con fuerza en la tónica menor.",
+     "cap": "Ahora sí: V7 → Im7",
+     "item": -1
+    },
+    {
+     "play_items": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "dur": 1.1,
+     "cap": "Im7 · IVm7 · V7 · Im7"
+    }
+   ]
+  },
+  {
+   "type": "summary",
+   "rows": [
+    {
+     "symbol": "Tónica",
+     "text": "I · reposo",
+     "texto": true
+    },
+    {
+     "symbol": "Subdominante",
+     "text": "IV · movimiento",
+     "texto": true
+    },
+    {
+     "symbol": "Dominante",
+     "text": "V7 · tensión",
+     "texto": true
+    }
+   ],
+   "segs": [
+    {
+     "say": "En resumen: la tónica es reposo, la subdominante, movimiento, y la dominante, tensión.",
+     "cap": "Reposo · movimiento · tensión",
+     "rows": [
+      0,
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "sub": "¡En otro minutito!",
+   "headline": "Menor melódica",
+   "segs": [
+    {
+     "say": "En otro minutito: la escala menor melódica. ¡Seguí a Minutito Musical para no perdértelo!",
+     "cap": "En otro minutito: la menor melódica\nSeguí a @minutitomusical"
+    }
+   ]
+  }
+ ]
+}
