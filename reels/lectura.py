@@ -115,19 +115,23 @@ def audio(sc, escuchar):
     return out
 
 
-def dibujar(layer, d, sc, seg, seg_t, t_scene):
+def dibujar(layer, d, sc, seg, seg_t, t_scene, **kw):
     # para leer de corrido, el pentagrama y las figuras van con trazo casi recto (sin perder la tiza)
     from . import pizarra
     k0 = pizarra.WOBBLE_K; pizarra.WOBBLE_K = 0.3
     try:
-        return _dibujar(layer, d, sc, seg, seg_t, t_scene)
+        return _dibujar(layer, d, sc, seg, seg_t, t_scene, **kw)
     finally:
         pizarra.WOBBLE_K = k0
 
 
-def _dibujar(layer, d, sc, seg, seg_t, t_scene):
-    """seg: None (solo la partitura) o dict(modo='leer'|'escuchar')."""
-    from .pizarra import staff, write, line, circle, TIZA, AMARILLA, GRIS, TITLE, HAND, ease, BASE_CLAVE, W
+def _dibujar(layer, d, sc, seg, seg_t, t_scene, caja=None, col_base=None, col_on=None, tb_directo=None, marcar=(), linea=True):
+    """seg: None (solo la partitura) o dict(modo='leer'|'escuchar').
+    Para mostrar el comienzo de una canción en otra escena (intervalos): caja = (x0, y0, x1, y1) → un solo renglón
+    ahí adentro; col_base / col_on = color de las figuras y de la que suena; tb_directo = tiempo (en tiempos) de lo
+    que suena; marcar = índices de las notas (sin contar silencios) que se encierran con un círculo rojo."""
+    from .pizarra import staff, write, line, circle, TIZA, AMARILLA, GRIS, TITLE, HAND, ease, BASE_CLAVE, W, ROJA
+    COL_B = col_base or TIZA; COL_ON = col_on or AMARILLA
     from .ritmo import _silencio, BANDERAS
     num, den, largo = compas(sc["compas"])
     beat, nc, cuenta, pasada = tiempos(sc)
@@ -136,6 +140,7 @@ def _dibujar(layer, d, sc, seg, seg_t, t_scene):
     tb = None  # posición del sonido en tiempos (desde el principio de la melodía)
     if seg and seg_t >= cuenta: tb = (seg_t - cuenta) / beat
     contando = seg and seg_t < cuenta
+    if caja is not None: tb, contando = tb_directo, False
     PR = por_renglon(sc["compas"])
     # pentagrama un poco más chico que el de las explicaciones, para leer de corrido; si la melodía es densa y pide
     # más renglones, un poco más chico todavía para que entren
@@ -149,6 +154,7 @@ def _dibujar(layer, d, sc, seg, seg_t, t_scene):
     for n_max in (2, 3, 4, 99):
         ok = [o for o in opciones if len(o[2]) <= min(n_max, {250: 3, 225: 4}.get(o[0], 99))]  # que entre en la pantalla
         if ok: alto, sep, filas = ok[0]; break
+    if caja is not None: alto, sep, filas = caja[3] - caja[1], 0, [list(range(nc))]
     renglones = len(filas)
     # espaciado como en una partitura: cada figura ocupa más lugar cuanto más dura, pero no en proporción exacta
     # (las corcheas necesitan aire para no pisarse); todos los compases miden lo mismo
@@ -161,7 +167,9 @@ def _dibujar(layer, d, sc, seg, seg_t, t_scene):
     ULTIMO = dict(g=None, notas=[], barras=[])
     for rg in range(renglones):
         y0 = {1: 700, 2: 600, 3: 470}.get(renglones, 300) + rg * (alto + sep)
-        izq, bottom, g, _ = staff(layer, d, (50, y0, 1030, y0 + alto), None, {}, [], AMARILLA, t_scene - 0.15 * rg,
+        X0, X1 = 50, 1030
+        if caja is not None: y0, X0, X1 = caja[1], caja[0], caja[2]
+        izq, bottom, g, _ = staff(layer, d, (X0, y0, X1, y0 + alto), None, {}, [], AMARILLA, t_scene - 0.15 * rg,
                                   seed=21 + rg * 9, clave=sc.get("clave", "sol"))
         al0 = ease((t_scene - 0.5 - 0.15 * rg) / 0.4)
         x_ini = izq + g * 0.3
@@ -169,7 +177,7 @@ def _dibujar(layer, d, sc, seg, seg_t, t_scene):
             write(layer, str(num), TITLE, g * 2.3, TIZA, x_ini + g * 0.6, bottom - 3 * g, alpha=int(255 * al0))
             write(layer, str(den), TITLE, g * 2.3, TIZA, x_ini + g * 0.6, bottom - 1 * g, alpha=int(255 * al0))
             x_ini += g * 1.8
-        fin = 1030 - g * 0.2
+        fin = X1 - g * 0.2
         cs = filas[rg]
         # cada compás mide según lo que tiene adentro (como en una partitura grabada: cuatro corcheas piden más lugar
         # que una redonda), y lleva un margen fijo antes y después de la barra para que ninguna figura la toque
@@ -194,7 +202,7 @@ def _dibujar(layer, d, sc, seg, seg_t, t_scene):
         # la línea que avanza (amarilla) mientras se lee o se escucha
         # recorrido continuo: pasa por cada figura en el momento en que empieza y sigue de largo por las barras
         # de compás sin saltar; al final del renglón llega justo antes de la barra
-        if tb is not None and 0 <= tb < nc * largo and int(tb // largo) in cs:
+        if linea and tb is not None and 0 <= tb < nc * largo and int(tb // largo) in cs:
             es_r = [e for e in ev if e["compas"] in cs]
             ts = [e["inicio"] for e in es_r] + [(cs[-1] + 1) * largo]
             xs = [xe(e) - g * 0.9 for e in es_r] + [x_c[cs[-1]][0] + x_c[cs[-1]][1] - g * 0.7]
@@ -205,7 +213,7 @@ def _dibujar(layer, d, sc, seg, seg_t, t_scene):
             if e["compas"] not in cs: continue
             x = xe(e); e["x"] = x; ULTIMO["notas"].append((rg, x, e))
             on = tb is not None and e["inicio"] <= tb < e["inicio"] + e["dur"]
-            col = AMARILLA if on else TIZA
+            col = COL_ON if on else COL_B
             al = al0
             if e["silencio"]:
                 _silencio(layer, e["fig"], g * 0.85, col, x, bottom - 2 * g, int(255 * al), d=d)
@@ -232,7 +240,7 @@ def _dibujar(layer, d, sc, seg, seg_t, t_scene):
                 largo_p = 3.5 * g
                 if arriba: sx, sy = x + rx - 3, y - largo_p
                 else: sx, sy = x - rx + 3, y + largo_p
-                line(d, (sx, y), (sx, sy), col, 5, 100 + e["idx"], 1.0, int(255 * al))
+                line(d, (sx, y), (sx, sy), col, 5, 100 + e["idx"], 1.0, int(255 * al))  # (col: la figura entera cambia de color)
                 e["stem"] = (sx, sy)
             # el nombre de la nota, cuando se escucha (y queda)
             if seg and seg.get("modo") == "escuchar" and tb is not None and tb >= e["inicio"]:
@@ -246,14 +254,21 @@ def _dibujar(layer, d, sc, seg, seg_t, t_scene):
             yb = (min(ys) - 3.4 * g) if arriba else (max(ys) + 3.4 * g)
             for e, sx in zip(es, xs):
                 on = tb is not None and e["inicio"] <= tb < e["inicio"] + e["dur"]
-                line(d, (sx, e["y"]), (sx, yb), AMARILLA if on else TIZA, 5, 500 + e["idx"], 1.0, int(255 * al0))
+                line(d, (sx, e["y"]), (sx, yb), COL_ON if on else COL_B, 5, 500 + e["idx"], 1.0, int(255 * al0))
             if len(es) == 1:
                 s_ = 1 if arriba else -1
-                line(d, (xs[0], yb), (xs[0] + g * 0.9, yb + s_ * g * 1.2), TIZA, 6, 400 + es[0]["idx"], 1.0, int(255 * al0))
+                line(d, (xs[0], yb), (xs[0] + g * 0.9, yb + s_ * g * 1.2), COL_B, 6, 400 + es[0]["idx"], 1.0, int(255 * al0))
             else:
                 h = g * 0.42  # la barra: un trazo grueso y parejo
                 y0b, y1b = (yb, yb + h) if arriba else (yb - h, yb)
-                d.polygon([(xs[0], y0b), (xs[-1], y0b), (xs[-1], y1b), (xs[0], y1b)], fill=TIZA + (int(235 * al0),))
+                d.polygon([(xs[0], y0b), (xs[-1], y0b), (xs[-1], y1b), (xs[0], y1b)], fill=COL_B + (int(235 * al0),))
+        if marcar:  # el intervalo que hay que recordar: un círculo rojo que encierra sus dos notas
+            notas_ = [e for e in ev if not e["silencio"] and "x" in e and "y" in e]
+            sel = [notas_[i] for i in marcar if i < len(notas_)]
+            if sel:
+                xa, xb = min(e["x"] for e in sel), max(e["x"] for e in sel); ya, yb_ = min(e["y"] for e in sel), max(e["y"] for e in sel)
+                cx_, cy_ = (xa + xb) / 2, (ya + yb_) / 2
+                circle(d, cx_, cy_, (xb - xa) / 2 + g * 1.6, (yb_ - ya) / 2 + g * 1.5, ROJA, 7, 777, ease(seg_t / 0.6) if seg_t is not None else 1)
     # la cuenta antes de cada pasada: 1, 2, 3, 4 grandes
     if contando:
         paso = 60.0 / sc["tempo"] * (4 / den)

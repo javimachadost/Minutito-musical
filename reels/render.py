@@ -234,21 +234,24 @@ def compile_spec(spec):
                             r["sound"] = r["keys"]
                             if sc.get("timbre"): r["timbre"] = sc["timbre"]
                 it_ = sc["items"][r["item"]] if 0 <= r["item"] < len(sc["items"]) else {}
-                if g.get("play") and it_.get("duraciones"):
-                    # el comienzo de una canción: primero la melodía con su ritmo (notas en celeste) y después,
-                    # en amarillo, el intervalo que hay que recordar, dos veces
-                    seg_ = 60 / it_.get("tempo", 100)
-                    mel = [(m, d_ * seg_) for m, d_ in zip(notes_midi(it_["notes"]), it_["duraciones"])]
-                    r["melodia"] = mel; r["azules"] = sorted({m for m, _ in mel}); r["keys"] = r["azules"]
+                if g.get("play") and it_.get("melodia"):
+                    # el comienzo de una canción, escrito con sus figuras (reels/lectura.py): primero suena la melodía
+                    # (cada nota se pinta de celeste mientras suena) y después, con un círculo rojo, el intervalo
+                    # que hay que recordar, dos veces
+                    from . import lectura as lec_
+                    ev_ = lec_.parse(it_["melodia"], it_.get("compas", "4/4"))
+                    beat_ = 60 / it_.get("tempo", 100) * (4 / lec_.compas(it_.get("compas", "4/4"))[1])
+                    from .theory import Note as Note_
+                    mel = [(None if e_["silencio"] else Note_(*parse_note(e_["nota"])).midi, e_["dur"] * beat_) for e_ in ev_]
+                    notas_ = [m for m, _ in mel if m is not None]
+                    r["melodia"] = mel; r["keys"] = sorted(set(notas_)); r["beat"] = beat_
                     r["dur"] = sum(d_ for _, d_ in mel) + 0.6
                     segs.append(r)
-                    if it_.get("intervalo"):
-                        a_, b_ = notes_midi(it_["intervalo"])
-                        r = dict(cap=g.get("cap_intervalo", "El intervalo, dos veces"), item=r["item"], keys=sorted([a_, b_]),
-                                 sound=[a_, b_], melodia=[(a_, 0.6), (b_, 1.0), (a_, 0.6), (b_, 1.2)])
-                        r["dur"] = 3.6
-                    else:
-                        continue
+                    i_, j_ = it_.get("marcar", [0, 1])
+                    a_, b_ = notas_[i_], notas_[j_]
+                    r = dict(cap=g.get("cap_intervalo", "El intervalo, dos veces"), item=r["item"], keys=sorted({a_, b_}),
+                             sound=[a_, b_], melodia=[(a_, 0.6), (b_, 1.0), (a_, 0.6), (b_, 1.2)], marcar_notas=[i_, j_], intervalo=True)
+                    r["dur"] = 4.4
                 if r.get("say") is None: r.pop("say", None)
                 segs.append(r)
             ks = [k for g in segs for k in g.get("keys", [])]
@@ -586,8 +589,9 @@ def build(spec, out_path, workdir, preview_times=None):
                     for i, m in enumerate(g["sound"]):
                         s_ = sonido.guitarra_distorsion([m], 1.0, vel=0.45); o_ = int(i * paso * SR); c[o_:o_ + len(s_)] += s_[:len(c) - o_]
                 elif g.get("melodia"):  # nota por nota, con el ritmo de la canción
-                    c = np.zeros(int((sum(d_ for _, d_ in g["melodia"]) + 1.5) * SR), np.float32); t_ = 0.0
+                    c = np.zeros(int((sum(d_ for _, d_ in g["melodia"]) + 2.5) * SR), np.float32); t_ = 0.8 if g.get("intervalo") else 0.0
                     for m, d_ in g["melodia"]:
+                        if m is None: t_ += d_; continue  # silencio
                         s_ = chord_audio([m], max(0.35, d_ * 1.15), vel=0.5); o_ = int(t_ * SR)
                         n_ = min(len(s_), len(c) - o_); c[o_:o_ + n_] += s_[:n_]; t_ += d_
                 else:

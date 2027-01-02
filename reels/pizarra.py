@@ -681,13 +681,13 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
             write(layer, "○ " + lbl, HAND, 40, dcol, W / 2, regions[-1][3] + (125 if visual[-1] in ("teclado", "guitarra", "bajo") else 80), ease(seg_t / 0.4) if not pg.get("diff") else 1)
     elif t == "grid":
         items = sc["items"]; li = g.get("item", -1); n = len(items); cw = min(320, 960 / n); x0 = W / 2 - cw * n / 2
-        if g.get("melodia"):  # una canción o un intervalo nota por nota: cada nota aparece (y se pinta) cuando suena
-            t_on, tocadas = 0.0, set()
+        cur_mel = items[li] if 0 <= li < len(items) and items[li].get("melodia") else None
+        if g.get("melodia"):  # lo que suena ahora se pinta de celeste en el teclado, mientras dura
+            t_on, suenan = (0.8 if g.get("intervalo") else 0.0), set()
             for m_, d_ in g["melodia"]:
-                if seg_t >= t_on: tocadas.add(m_)
+                if m_ is not None and t_on <= seg_t < t_on + d_: suenan.add(m_)
                 t_on += d_
-            a = {m_: v_ for m_, v_ in a.items() if m_ in tocadas}
-            g = dict(g, azules=[m_ for m_ in g.get("azules", []) if m_ in tocadas])
+            g = dict(g, azules=sorted(suenan))
         ts = fit(max((it["top"] for it in items), key=len), TITLE, 96, cw - 10)
         bs = min(fit(it.get("bottom", "") or "x", HAND, 46 if cw > 120 else 36, cw - 16) for it in items)
         if sc.get("lista"):  # desafío: las opciones una debajo de la otra, centradas en la pizarra
@@ -744,7 +744,15 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
         visual = sc.get("visual") or ["pentagrama", "teclado"]
         if isinstance(visual, str): visual = [visual]
         for v, box in zip(visual, _regions(len(visual), guitarra=any(v in AFINACIONES for v in visual))):
-            if v == "pentagrama" and sc.get("compas"):  # un fragmento con figuras, cifra de compás y barras
+            if v == "pentagrama" and cur_mel is not None:  # el comienzo de una canción, con sus figuras
+                from . import lectura as lec_
+                sc_m = dict(compas=cur_mel.get("compas", "4/4"), tempo=cur_mel.get("tempo", 100), melodia=cur_mel["melodia"])
+                tb_ = None
+                if g.get("melodia") and not g.get("intervalo"): tb_ = seg_t / g.get("beat", 0.6)
+                lec_.dibujar(layer, d, sc_m, None, seg_t, scene_t, caja=(box[0], box[1] + 10, box[2], box[3] - 10),
+                             col_base=AMARILLA, col_on=CELESTE, tb_directo=tb_, linea=False,
+                             marcar=g.get("marcar_notas", ()) if g.get("intervalo") else ())
+            elif v == "pentagrama" and sc.get("compas"):  # un fragmento con figuras, cifra de compás y barras
                 staff_compas(layer, d, box, items, li, k, scene_t, clave=sc.get("clave", "sol"),
                              armadura=sc.get("armadura", 0), compas=sc["compas"])
             elif v == "pentagrama":
