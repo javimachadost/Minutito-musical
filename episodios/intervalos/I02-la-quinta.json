@@ -101,11 +101,19 @@
      "bottom": "Los Picapiedras",
      "notes": [
       "G4",
+      "C4",
+      "C5",
+      "A4",
+      "G4",
       "C4"
      ],
      "duraciones": [
       1,
-      2
+      1.5,
+      0.5,
+      0.5,
+      1,
+      1.5
      ],
      "tempo": 110,
      "intervalo": [
@@ -116,7 +124,7 @@
    ],
    "segs": [
     {
-     "say": "Subiendo, es el comienzo de Estrellita, ¿dónde estás?",
+     "say": "Subiendo, es el comienzo de Estrellita. Fijate en el salto de la segunda a la tercera nota.",
      "cap": "Subiendo: «Estrellita»",
      "item": 0,
      "mudo": true
@@ -124,7 +132,8 @@
     {
      "item": 0,
      "play": true,
-     "cap": "«Estre-lli-ta, ¿dón-de…»"
+     "cap": "«Estre-lli-ta, ¿dón-de…»",
+     "cap_intervalo": "De la 2ª a la 3ª nota: Do → Sol"
     },
     {
      "say": "Y bajando, es el comienzo del tema de Los Picapiedras.",
@@ -135,7 +144,8 @@
     {
      "item": 1,
      "play": true,
-     "cap": "Los Picapiedras"
+     "cap": "Los Picapiedras",
+     "cap_intervalo": "Las dos primeras notas: Sol → Do"
     }
    ]
   },

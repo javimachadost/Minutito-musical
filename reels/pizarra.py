@@ -681,6 +681,13 @@ def draw_frame(spec, sc, segs_t, T, scene_start, scene_end, total):
             write(layer, "○ " + lbl, HAND, 40, dcol, W / 2, regions[-1][3] + (125 if visual[-1] in ("teclado", "guitarra", "bajo") else 80), ease(seg_t / 0.4) if not pg.get("diff") else 1)
     elif t == "grid":
         items = sc["items"]; li = g.get("item", -1); n = len(items); cw = min(320, 960 / n); x0 = W / 2 - cw * n / 2
+        if g.get("melodia"):  # una canción o un intervalo nota por nota: cada nota aparece (y se pinta) cuando suena
+            t_on, tocadas = 0.0, set()
+            for m_, d_ in g["melodia"]:
+                if seg_t >= t_on: tocadas.add(m_)
+                t_on += d_
+            a = {m_: v_ for m_, v_ in a.items() if m_ in tocadas}
+            g = dict(g, azules=[m_ for m_ in g.get("azules", []) if m_ in tocadas])
         ts = fit(max((it["top"] for it in items), key=len), TITLE, 96, cw - 10)
         bs = min(fit(it.get("bottom", "") or "x", HAND, 46 if cw > 120 else 36, cw - 16) for it in items)
         if sc.get("lista"):  # desafío: las opciones una debajo de la otra, centradas en la pizarra
