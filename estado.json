@@ -366,6 +366,14 @@
       "serie": "lectura",
       "permalink": "https://www.instagram.com/reel/DhqKglVvrfp/",
       "media_id": "18159976528561663"
+    },
+    {
+      "id": "los-modos-de-la-escala-mayor",
+      "tema": "Los modos de la escala mayor",
+      "fecha": "2027-01-02",
+      "estado": "pendiente",
+      "duracion_s": 72.8,
+      "serie": "principal"
     }
   ]
 }
