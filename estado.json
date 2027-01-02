@@ -381,9 +381,11 @@
       "id": "lectura-4",
       "tema": "Lectura 4",
       "fecha": "2027-01-02",
-      "estado": "pendiente",
+      "estado": "publicado",
       "duracion_s": 58.8,
-      "serie": "lectura"
+      "serie": "lectura",
+      "permalink": "https://www.instagram.com/reel/Dhr4LQMB0Kc/",
+      "media_id": "18125740696748184"
     }
   ]
 }
